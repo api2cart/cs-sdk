@@ -1096,7 +1096,7 @@ namespace Org.OpenAPITools.Model
         /// </summary>
         /// <value>Report request id</value>
         /*
-        <example>105245017661</example>
+        <example>019bbcbc-1a21-77c9-9de6-0726d1379c91fff</example>
         */
         [DataMember(Name = "report_request_id", EmitDefaultValue = false)]
         public string ReportRequestId { get; set; }

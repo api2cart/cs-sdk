@@ -399,7 +399,7 @@ namespace Example
             var productType = BICYCLE;  // string? | A categorization for the product (optional) 
             var findValue = Demo category 1;  // string? | Entity search that is specified by some value (optional) 
             var findWhere = email;  // string? | Counts categories that are searched specified by field (optional) 
-            var reportRequestId = 105245017661;  // string? | Report request id (optional) 
+            var reportRequestId = 019bbcbc-1a21-77c9-9de6-0726d1379c91fff;  // string? | Report request id (optional) 
             var disableReportCache = false;  // bool? | Disable report cache for current request (optional)  (default to false)
 
             try
@@ -1053,7 +1053,7 @@ namespace Example
             var responseFields = {result{id,name,parent_id,modified_at{value},images}};  // string? | Set this parameter to choose which entity fields to retrieve. Use comma-separated field names in curly braces, nested to match the response structure, e.g. {result{product{id,name}}}. The wildcard * returns every field at a level: {*} gives the whole response, {result{product{*}}} all product fields. (optional) 
             var varParams = id,parent_id,name;  // string? | Important! Parameter deprecated, use response_fields instead. Set this parameter in order to choose which entity fields you want to retrieve (optional)  (default to "id,parent_id,name,description")
             var exclude = id,parent_id,name;  // string? | Important! Parameter deprecated, use response_fields instead. Set this parameter in order to choose which entity fields you want to ignore. Works only if parameter `params` equal force_all (optional) 
-            var reportRequestId = 105245017661;  // string? | Report request id (optional) 
+            var reportRequestId = 019bbcbc-1a21-77c9-9de6-0726d1379c91fff;  // string? | Report request id (optional) 
             var disableReportCache = false;  // bool? | Disable report cache for current request (optional)  (default to false)
             var useLatestApiVersion = true;  // bool? | Use the latest platform API version (optional)  (default to false)
 
@@ -1181,7 +1181,7 @@ namespace Example
             var responseFields = {result{categories_count,category{id,parent_id,modified_at{value},images}}};  // string? | Set this parameter to choose which entity fields to retrieve. Use comma-separated field names in curly braces, nested to match the response structure, e.g. {result{product{id,name}}}. The wildcard * returns every field at a level: {*} gives the whole response, {result{product{*}}} all product fields. (optional) 
             var varParams = id,parent_id,name;  // string? | Important! Parameter deprecated, use response_fields instead. Set this parameter in order to choose which entity fields you want to retrieve (optional)  (default to "id,parent_id,name,description")
             var exclude = id,parent_id,name;  // string? | Important! Parameter deprecated, use response_fields instead. Set this parameter in order to choose which entity fields you want to ignore. Works only if parameter `params` equal force_all (optional) 
-            var reportRequestId = 105245017661;  // string? | Report request id (optional) 
+            var reportRequestId = 019bbcbc-1a21-77c9-9de6-0726d1379c91fff;  // string? | Report request id (optional) 
             var disableReportCache = false;  // bool? | Disable report cache for current request (optional)  (default to false)
             var disableCache = false;  // bool? | Disable cache for current request (optional)  (default to false)
             var useLatestApiVersion = true;  // bool? | Use the latest platform API version (optional)  (default to false)

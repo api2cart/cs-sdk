@@ -5845,7 +5845,7 @@ paths:
           type: string
         style: form
       - description: Report request id
-        example: "105245017661"
+        example: 019bbcbc-1a21-77c9-9de6-0726d1379c91fff
         explode: true
         in: query
         name: report_request_id
@@ -5992,7 +5992,7 @@ paths:
           type: string
         style: form
       - description: Report request id
-        example: "105245017661"
+        example: 019bbcbc-1a21-77c9-9de6-0726d1379c91fff
         explode: true
         in: query
         name: report_request_id
@@ -6196,7 +6196,7 @@ paths:
           type: string
         style: form
       - description: Report request id
-        example: "105245017661"
+        example: 019bbcbc-1a21-77c9-9de6-0726d1379c91fff
         explode: true
         in: query
         name: report_request_id
@@ -10395,7 +10395,7 @@ paths:
           type: string
         style: form
       - description: Report request id
-        example: "105245017661"
+        example: 019bbcbc-1a21-77c9-9de6-0726d1379c91fff
         explode: true
         in: query
         name: report_request_id
@@ -10666,7 +10666,7 @@ paths:
           type: string
         style: form
       - description: Report request id
-        example: "105245017661"
+        example: 019bbcbc-1a21-77c9-9de6-0726d1379c91fff
         explode: true
         in: query
         name: report_request_id
@@ -11052,7 +11052,7 @@ paths:
           type: string
         style: form
       - description: Report request id
-        example: "105245017661"
+        example: 019bbcbc-1a21-77c9-9de6-0726d1379c91fff
         explode: true
         in: query
         name: report_request_id
@@ -12210,7 +12210,7 @@ paths:
           type: string
         style: form
       - description: Report request id
-        example: "105245017661"
+        example: 019bbcbc-1a21-77c9-9de6-0726d1379c91fff
         explode: true
         in: query
         name: report_request_id
@@ -14226,7 +14226,7 @@ paths:
           type: string
         style: form
       - description: Report request id
-        example: "105245017661"
+        example: 019bbcbc-1a21-77c9-9de6-0726d1379c91fff
         explode: true
         in: query
         name: report_request_id
@@ -14420,7 +14420,7 @@ paths:
           type: string
         style: form
       - description: Report request id
-        example: "105245017661"
+        example: 019bbcbc-1a21-77c9-9de6-0726d1379c91fff
         explode: true
         in: query
         name: report_request_id
@@ -40581,7 +40581,7 @@ components:
         lang_id: 3
         unit_price: 10.5
         buyitnow_price: 65.9
-        report_request_id: "105245017661"
+        report_request_id: 019bbcbc-1a21-77c9-9de6-0726d1379c91fff
         delivery_code: 24uurs-23
         backorder_status: "true"
         categories_ids: "23,56"
@@ -41053,7 +41053,7 @@ components:
           $ref: '#/components/schemas/ProductAdd_manufacturer_info'
         report_request_id:
           description: Report request id
-          example: "105245017661"
+          example: 019bbcbc-1a21-77c9-9de6-0726d1379c91fff
           type: string
           name: report_request_id
         disable_report_cache:
