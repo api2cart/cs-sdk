@@ -389,6 +389,15 @@ namespace Org.OpenAPITools.Test.Model
         }
 
         /// <summary>
+        /// Test the property 'AdvancedPrices'
+        /// </summary>
+        [Fact]
+        public void AdvancedPricesTest()
+        {
+            // TODO unit test for the property 'AdvancedPrices'
+        }
+
+        /// <summary>
         /// Test the property 'MeasureUnit'
         /// </summary>
         [Fact]

@@ -19,6 +19,7 @@ Name | Type | Description | Notes
 **SpecialPrice** | **decimal** |  | [optional] 
 **CostPrice** | **decimal** |  | [optional] 
 **RetailPrice** | **decimal** |  | [optional] 
+**OldPrice** | **decimal** |  | [optional] 
 **AdvancedPrices** | [**List&lt;ProductUpdateBatchPayloadInnerAdvancedPricesInner&gt;**](ProductUpdateBatchPayloadInnerAdvancedPricesInner.md) | If an empty array is passed, all entries will be deleted when the &#39;nested_items_update_behaviour&#39; parameter is set to &#39;replace&#39;. | [optional] 
 **Quantity** | **decimal** |  | [optional] 
 **ReserveQuantity** | **decimal** |  | [optional] 

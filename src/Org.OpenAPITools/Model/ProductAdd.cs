@@ -67,6 +67,7 @@ namespace Org.OpenAPITools.Model
         /// <param name="costPrice">Defines new product&#39;s cost price.</param>
         /// <param name="fixedCostShippingPrice">Specifies product&#39;s fixed cost shipping price.</param>
         /// <param name="tierPrices">Defines product&#39;s tier prices.</param>
+        /// <param name="advancedPrices">Defines product&#39;s advanced prices.</param>
         /// <param name="groupPrices">Defines product&#39;s group prices.</param>
         /// <param name="buyitnowPrice">Defines buy it now value.</param>
         /// <param name="reservePrice">Defines reserve price value.</param>
@@ -168,8 +169,12 @@ namespace Org.OpenAPITools.Model
         /// <param name="personalizationQuestions">Defines personalization questions for the listing as an array of question objects. Each question object supports the following fields: question_id (integer, nullable), question_text (string, 1-45 chars), instructions (string, nullable), question_type (string), required (boolean), max_allowed_characters (integer, nullable), max_allowed_files (integer, nullable), options (array, nullable). Cannot be used together with &lt;strong&gt;personalization_details&lt;/strong&gt;..</param>
         /// <param name="manufacturerIds">A comma-separated list of manufacturer IDs. Retrieve the IDs from the cart.info method..</param>
         /// <param name="responsiblePersonIds">A comma-separated list of responsible person IDs. Retrieve the IDs from the cart.info method..</param>
+        /// <param name="gpsrManufacturerType">Who the manufacturer of the product is under the EU General Product Safety Regulation (GPSR): &lt;code&gt;seller&lt;/code&gt; - the shop itself, &lt;code&gt;economic_operator&lt;/code&gt; - the economic operator passed in manufacturer_ids. When manufacturer_ids is passed without this parameter, economic_operator is set..</param>
+        /// <param name="gpsrResponsiblePersonType">Who the EU responsible person for the product is under the EU General Product Safety Regulation (GPSR): &lt;code&gt;seller&lt;/code&gt; - the shop itself, only for a shop with its legal address in the EU, &lt;code&gt;economic_operator&lt;/code&gt; - the economic operator passed in responsible_person_ids. When responsible_person_ids is passed without this parameter, economic_operator is set..</param>
+        /// <param name="gpsrSerialNumber">The serial number, batch number or lot identifier that traces the product under the EU General Product Safety Regulation (GPSR), up to 255 characters..</param>
+        /// <param name="gpsrSafetyWarnings">Safety warnings and safety information of the product under the EU General Product Safety Regulation (GPSR), shown to buyers on the product page, up to 102,400 characters..</param>
         /// <param name="idempotencyKey">A unique identifier associated with a specific request. Repeated requests with the same &lt;strong&gt;idempotency_key&lt;/strong&gt; return a cached response without re-executing the business logic. &lt;strong&gt;Please note that the cache lifetime is 15 minutes.&lt;/strong&gt;.</param>
-        public ProductAdd(string name = default(string), string model = default(string), string description = default(string), decimal price = default(decimal), string sku = default(string), string shortDescription = default(string), string type = @"simple", string status = default(string), string visible = default(string), string categoryId = default(string), string categoriesIds = default(string), string productClass = default(string), string productType = default(string), bool isVirtual = false, bool downloadable = false, bool isSupply = true, bool availableForView = true, bool availableForSale = true, string storeId = default(string), string storesIds = default(string), string langId = default(string), decimal oldPrice = default(decimal), decimal specialPrice = default(decimal), decimal wholesalePrice = default(decimal), decimal costPrice = default(decimal), decimal fixedCostShippingPrice = default(decimal), List<ProductAddTierPricesInner> tierPrices = default(List<ProductAddTierPricesInner>), List<ProductAddGroupPricesInner> groupPrices = default(List<ProductAddGroupPricesInner>), decimal buyitnowPrice = default(decimal), decimal reservePrice = default(decimal), string measureUnit = default(string), decimal unitPrice = default(decimal), bool pricesIncTax = false, decimal retailPrice = default(decimal), decimal quantity = 0M, bool inStock = default(bool), bool manageStock = default(bool), string warehouseId = default(string), string backorderStatus = default(string), decimal minOrderQuantity = default(decimal), decimal maxOrderQuantity = default(decimal), decimal lowStockThreshold = default(decimal), decimal weight = 0M, string weightUnit = default(string), decimal width = default(decimal), decimal height = default(decimal), decimal length = default(decimal), string dimensionsUnit = default(string), string barcode = default(string), string upc = default(string), string ean = default(string), string isbn = default(string), string gtin = default(string), string mpn = default(string), string asin = default(string), string productReference = default(string), string externalProductLink = default(string), string harmonizedSystemCode = default(string), string countryOfOrigin = default(string), string manufacturer = default(string), string manufacturerId = default(string), ProductAddManufacturerInfo manufacturerInfo = default(ProductAddManufacturerInfo), string brandName = default(string), string imageUrl = default(string), string imageName = default(string), List<string> additionalImageUrls = default(List<string>), List<ProductAddFilesInner> files = default(List<ProductAddFilesInner>), ProductAddSizeChart sizeChart = default(ProductAddSizeChart), string relatedProductsIds = default(string), string upSellProductsIds = default(string), string crossSellProductsIds = default(string), string attributeSetName = @"Default", string attributeName = default(string), string searchKeywords = default(string), string tags = default(string), List<string> materials = default(List<string>), List<ProductAddCertificationsInner> certifications = default(List<ProductAddCertificationsInner>), List<ProductAddSpecificsInner> specifics = default(List<ProductAddSpecificsInner>), string availFrom = default(string), string spriceCreate = default(string), string spriceModified = default(string), string spriceExpire = default(string), string createdAt = default(string), bool autoRenew = false, string whenMade = @"made_to_order", string metaTitle = default(string), string metaKeywords = default(string), string metaDescription = default(string), string url = default(string), string seoUrl = default(string), string taxClassId = default(string), bool taxable = true, ProductAddSalesTax salesTax = default(ProductAddSalesTax), string condition = default(string), string conditionDescription = default(string), bool allowDisplayCondition = default(bool), List<string> paymentMethods = default(List<string>), string paypalEmail = default(string), int shippingTemplateId = 0, int processingProfileId = default(int), List<ProductAddShippingDetailsInner> shippingDetails = default(List<ProductAddShippingDetailsInner>), bool isFreeShipping = default(bool), string deliveryCode = default(string), string deliveryType = default(string), int deliveryTime = default(int), string deliveryOptionIds = default(string), ProductAddPackageDetails packageDetails = default(ProductAddPackageDetails), List<ProductAddLogisticInfoInner> logisticInfo = default(List<ProductAddLogisticInfoInner>), string listingDuration = default(string), string listingType = @"FixedPrice", string categoryType = default(string), bool returnAccepted = default(bool), ProductAddSellerProfiles sellerProfiles = default(ProductAddSellerProfiles), string auctionConfidentialityLevel = default(string), ProductAddBestOffer bestOffer = default(ProductAddBestOffer), string productionPartnerIds = default(string), string marketplaceItemProperties = default(string), string economicOperatorId = default(string), bool clearCache = true, int viewedCount = 0, int orderedCount = 0, string vendorId = default(string), int shopSectionId = default(int), int returnPolicyId = default(int), ProductAddPersonalizationDetails personalizationDetails = default(ProductAddPersonalizationDetails), List<ProductAddPersonalizationQuestionsInner> personalizationQuestions = default(List<ProductAddPersonalizationQuestionsInner>), string manufacturerIds = default(string), string responsiblePersonIds = default(string), string idempotencyKey = default(string))
+        public ProductAdd(string name = default(string), string model = default(string), string description = default(string), decimal price = default(decimal), string sku = default(string), string shortDescription = default(string), string type = @"simple", string status = default(string), string visible = default(string), string categoryId = default(string), string categoriesIds = default(string), string productClass = default(string), string productType = default(string), bool isVirtual = false, bool downloadable = false, bool isSupply = true, bool availableForView = true, bool availableForSale = true, string storeId = default(string), string storesIds = default(string), string langId = default(string), decimal oldPrice = default(decimal), decimal specialPrice = default(decimal), decimal wholesalePrice = default(decimal), decimal costPrice = default(decimal), decimal fixedCostShippingPrice = default(decimal), List<ProductAddTierPricesInner> tierPrices = default(List<ProductAddTierPricesInner>), List<ProductAddAdvancedPricesInner> advancedPrices = default(List<ProductAddAdvancedPricesInner>), List<ProductAddGroupPricesInner> groupPrices = default(List<ProductAddGroupPricesInner>), decimal buyitnowPrice = default(decimal), decimal reservePrice = default(decimal), string measureUnit = default(string), decimal unitPrice = default(decimal), bool pricesIncTax = false, decimal retailPrice = default(decimal), decimal quantity = 0M, bool inStock = default(bool), bool manageStock = default(bool), string warehouseId = default(string), string backorderStatus = default(string), decimal minOrderQuantity = default(decimal), decimal maxOrderQuantity = default(decimal), decimal lowStockThreshold = default(decimal), decimal weight = 0M, string weightUnit = default(string), decimal width = default(decimal), decimal height = default(decimal), decimal length = default(decimal), string dimensionsUnit = default(string), string barcode = default(string), string upc = default(string), string ean = default(string), string isbn = default(string), string gtin = default(string), string mpn = default(string), string asin = default(string), string productReference = default(string), string externalProductLink = default(string), string harmonizedSystemCode = default(string), string countryOfOrigin = default(string), string manufacturer = default(string), string manufacturerId = default(string), ProductAddManufacturerInfo manufacturerInfo = default(ProductAddManufacturerInfo), string brandName = default(string), string imageUrl = default(string), string imageName = default(string), List<string> additionalImageUrls = default(List<string>), List<ProductAddFilesInner> files = default(List<ProductAddFilesInner>), ProductAddSizeChart sizeChart = default(ProductAddSizeChart), string relatedProductsIds = default(string), string upSellProductsIds = default(string), string crossSellProductsIds = default(string), string attributeSetName = @"Default", string attributeName = default(string), string searchKeywords = default(string), string tags = default(string), List<string> materials = default(List<string>), List<ProductAddCertificationsInner> certifications = default(List<ProductAddCertificationsInner>), List<ProductAddSpecificsInner> specifics = default(List<ProductAddSpecificsInner>), string availFrom = default(string), string spriceCreate = default(string), string spriceModified = default(string), string spriceExpire = default(string), string createdAt = default(string), bool autoRenew = false, string whenMade = @"made_to_order", string metaTitle = default(string), string metaKeywords = default(string), string metaDescription = default(string), string url = default(string), string seoUrl = default(string), string taxClassId = default(string), bool taxable = true, ProductAddSalesTax salesTax = default(ProductAddSalesTax), string condition = default(string), string conditionDescription = default(string), bool allowDisplayCondition = default(bool), List<string> paymentMethods = default(List<string>), string paypalEmail = default(string), int shippingTemplateId = 0, int processingProfileId = default(int), List<ProductAddShippingDetailsInner> shippingDetails = default(List<ProductAddShippingDetailsInner>), bool isFreeShipping = default(bool), string deliveryCode = default(string), string deliveryType = default(string), int deliveryTime = default(int), string deliveryOptionIds = default(string), ProductAddPackageDetails packageDetails = default(ProductAddPackageDetails), List<ProductAddLogisticInfoInner> logisticInfo = default(List<ProductAddLogisticInfoInner>), string listingDuration = default(string), string listingType = @"FixedPrice", string categoryType = default(string), bool returnAccepted = default(bool), ProductAddSellerProfiles sellerProfiles = default(ProductAddSellerProfiles), string auctionConfidentialityLevel = default(string), ProductAddBestOffer bestOffer = default(ProductAddBestOffer), string productionPartnerIds = default(string), string marketplaceItemProperties = default(string), string economicOperatorId = default(string), bool clearCache = true, int viewedCount = 0, int orderedCount = 0, string vendorId = default(string), int shopSectionId = default(int), int returnPolicyId = default(int), ProductAddPersonalizationDetails personalizationDetails = default(ProductAddPersonalizationDetails), List<ProductAddPersonalizationQuestionsInner> personalizationQuestions = default(List<ProductAddPersonalizationQuestionsInner>), string manufacturerIds = default(string), string responsiblePersonIds = default(string), string gpsrManufacturerType = default(string), string gpsrResponsiblePersonType = default(string), string gpsrSerialNumber = default(string), string gpsrSafetyWarnings = default(string), string idempotencyKey = default(string))
         {
             // to ensure "name" is required (not null)
             if (name == null)
@@ -214,6 +219,7 @@ namespace Org.OpenAPITools.Model
             this.CostPrice = costPrice;
             this.FixedCostShippingPrice = fixedCostShippingPrice;
             this.TierPrices = tierPrices;
+            this.AdvancedPrices = advancedPrices;
             this.GroupPrices = groupPrices;
             this.BuyitnowPrice = buyitnowPrice;
             this.ReservePrice = reservePrice;
@@ -318,6 +324,10 @@ namespace Org.OpenAPITools.Model
             this.PersonalizationQuestions = personalizationQuestions;
             this.ManufacturerIds = manufacturerIds;
             this.ResponsiblePersonIds = responsiblePersonIds;
+            this.GpsrManufacturerType = gpsrManufacturerType;
+            this.GpsrResponsiblePersonType = gpsrResponsiblePersonType;
+            this.GpsrSerialNumber = gpsrSerialNumber;
+            this.GpsrSafetyWarnings = gpsrSafetyWarnings;
             this.IdempotencyKey = idempotencyKey;
         }
 
@@ -587,6 +597,13 @@ namespace Org.OpenAPITools.Model
         /// <value>Defines product&#39;s tier prices</value>
         [DataMember(Name = "tier_prices", EmitDefaultValue = false)]
         public List<ProductAddTierPricesInner> TierPrices { get; set; }
+
+        /// <summary>
+        /// Defines product&#39;s advanced prices
+        /// </summary>
+        /// <value>Defines product&#39;s advanced prices</value>
+        [DataMember(Name = "advanced_prices", EmitDefaultValue = false)]
+        public List<ProductAddAdvancedPricesInner> AdvancedPrices { get; set; }
 
         /// <summary>
         /// Defines product&#39;s group prices
@@ -1547,6 +1564,46 @@ namespace Org.OpenAPITools.Model
         public string ResponsiblePersonIds { get; set; }
 
         /// <summary>
+        /// Who the manufacturer of the product is under the EU General Product Safety Regulation (GPSR): &lt;code&gt;seller&lt;/code&gt; - the shop itself, &lt;code&gt;economic_operator&lt;/code&gt; - the economic operator passed in manufacturer_ids. When manufacturer_ids is passed without this parameter, economic_operator is set.
+        /// </summary>
+        /// <value>Who the manufacturer of the product is under the EU General Product Safety Regulation (GPSR): &lt;code&gt;seller&lt;/code&gt; - the shop itself, &lt;code&gt;economic_operator&lt;/code&gt; - the economic operator passed in manufacturer_ids. When manufacturer_ids is passed without this parameter, economic_operator is set.</value>
+        /*
+        <example>economic_operator</example>
+        */
+        [DataMember(Name = "gpsr_manufacturer_type", EmitDefaultValue = false)]
+        public string GpsrManufacturerType { get; set; }
+
+        /// <summary>
+        /// Who the EU responsible person for the product is under the EU General Product Safety Regulation (GPSR): &lt;code&gt;seller&lt;/code&gt; - the shop itself, only for a shop with its legal address in the EU, &lt;code&gt;economic_operator&lt;/code&gt; - the economic operator passed in responsible_person_ids. When responsible_person_ids is passed without this parameter, economic_operator is set.
+        /// </summary>
+        /// <value>Who the EU responsible person for the product is under the EU General Product Safety Regulation (GPSR): &lt;code&gt;seller&lt;/code&gt; - the shop itself, only for a shop with its legal address in the EU, &lt;code&gt;economic_operator&lt;/code&gt; - the economic operator passed in responsible_person_ids. When responsible_person_ids is passed without this parameter, economic_operator is set.</value>
+        /*
+        <example>economic_operator</example>
+        */
+        [DataMember(Name = "gpsr_responsible_person_type", EmitDefaultValue = false)]
+        public string GpsrResponsiblePersonType { get; set; }
+
+        /// <summary>
+        /// The serial number, batch number or lot identifier that traces the product under the EU General Product Safety Regulation (GPSR), up to 255 characters.
+        /// </summary>
+        /// <value>The serial number, batch number or lot identifier that traces the product under the EU General Product Safety Regulation (GPSR), up to 255 characters.</value>
+        /*
+        <example>LOT-2026-11</example>
+        */
+        [DataMember(Name = "gpsr_serial_number", EmitDefaultValue = false)]
+        public string GpsrSerialNumber { get; set; }
+
+        /// <summary>
+        /// Safety warnings and safety information of the product under the EU General Product Safety Regulation (GPSR), shown to buyers on the product page, up to 102,400 characters.
+        /// </summary>
+        /// <value>Safety warnings and safety information of the product under the EU General Product Safety Regulation (GPSR), shown to buyers on the product page, up to 102,400 characters.</value>
+        /*
+        <example>Not suitable for children under 3 years: contains small parts.</example>
+        */
+        [DataMember(Name = "gpsr_safety_warnings", EmitDefaultValue = false)]
+        public string GpsrSafetyWarnings { get; set; }
+
+        /// <summary>
         /// A unique identifier associated with a specific request. Repeated requests with the same &lt;strong&gt;idempotency_key&lt;/strong&gt; return a cached response without re-executing the business logic. &lt;strong&gt;Please note that the cache lifetime is 15 minutes.&lt;/strong&gt;
         /// </summary>
         /// <value>A unique identifier associated with a specific request. Repeated requests with the same &lt;strong&gt;idempotency_key&lt;/strong&gt; return a cached response without re-executing the business logic. &lt;strong&gt;Please note that the cache lifetime is 15 minutes.&lt;/strong&gt;</value>
@@ -1591,6 +1648,7 @@ namespace Org.OpenAPITools.Model
             sb.Append("  CostPrice: ").Append(CostPrice).Append("\n");
             sb.Append("  FixedCostShippingPrice: ").Append(FixedCostShippingPrice).Append("\n");
             sb.Append("  TierPrices: ").Append(TierPrices).Append("\n");
+            sb.Append("  AdvancedPrices: ").Append(AdvancedPrices).Append("\n");
             sb.Append("  GroupPrices: ").Append(GroupPrices).Append("\n");
             sb.Append("  BuyitnowPrice: ").Append(BuyitnowPrice).Append("\n");
             sb.Append("  ReservePrice: ").Append(ReservePrice).Append("\n");
@@ -1692,6 +1750,10 @@ namespace Org.OpenAPITools.Model
             sb.Append("  PersonalizationQuestions: ").Append(PersonalizationQuestions).Append("\n");
             sb.Append("  ManufacturerIds: ").Append(ManufacturerIds).Append("\n");
             sb.Append("  ResponsiblePersonIds: ").Append(ResponsiblePersonIds).Append("\n");
+            sb.Append("  GpsrManufacturerType: ").Append(GpsrManufacturerType).Append("\n");
+            sb.Append("  GpsrResponsiblePersonType: ").Append(GpsrResponsiblePersonType).Append("\n");
+            sb.Append("  GpsrSerialNumber: ").Append(GpsrSerialNumber).Append("\n");
+            sb.Append("  GpsrSafetyWarnings: ").Append(GpsrSafetyWarnings).Append("\n");
             sb.Append("  IdempotencyKey: ").Append(IdempotencyKey).Append("\n");
             sb.Append("}\n");
             return sb.ToString();

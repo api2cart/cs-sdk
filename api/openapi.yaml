@@ -8697,7 +8697,7 @@ paths:
           type: string
         style: form
       - description: Retrieves orders specified by return status
-        example: RETURNED
+        example: returned
         explode: true
         in: query
         name: return_status
@@ -38646,11 +38646,22 @@ components:
           personalization_instructions: personalization_instructions
           is_personalizable: true
           personalization_is_required: true
-          personalization_char_count_max: 8
+          personalization_char_count_max: 3
         additional_image_urls:
         - https://openapi-generator.tech
         - https://openapi-generator.tech
         taxable: false
+        advanced_prices:
+        - start_time: 2000-01-23T04:56:07.000+00:00
+          quantity: 5.637376656633329
+          group_id: 5
+          expire_time: 2000-01-23T04:56:07.000+00:00
+          value: 1.4658129805029452
+        - start_time: 2000-01-23T04:56:07.000+00:00
+          quantity: 5.637376656633329
+          group_id: 5
+          expire_time: 2000-01-23T04:56:07.000+00:00
+          value: 1.4658129805029452
         image_url: https://docs.api2cart.com/img/logo.png
         old_price: 99.9
         country_of_origin: "123456"
@@ -38658,14 +38669,14 @@ components:
         listing_type: Auction
         mpn: "9770317847001"
         logistic_info:
-        - shipping_fee: 5.025004791520295
-          logistic_id: 4.965218492984954
+        - shipping_fee: 6.683562403749608
+          logistic_id: 9.369310271410669
           is_free: true
-          size_id: 9.965781217890562
-        - shipping_fee: 5.025004791520295
-          logistic_id: 4.965218492984954
+          size_id: 8.762042012749001
+        - shipping_fee: 6.683562403749608
+          logistic_id: 9.369310271410669
           is_free: true
-          size_id: 9.965781217890562
+          size_id: 8.762042012749001
         external_product_link: http://example.com/t-shirt
         is_supply: false
         tags: "tag1,tag2"
@@ -38683,8 +38694,8 @@ components:
           - options
           - options
           required: true
-          max_allowed_characters: 923
-          max_allowed_files: 6
+          max_allowed_characters: 713
+          max_allowed_files: 2
         - question_text: question_text
           instructions: instructions
           question_type: text_input
@@ -38695,8 +38706,8 @@ components:
           - options
           - options
           required: true
-          max_allowed_characters: 923
-          max_allowed_files: 6
+          max_allowed_characters: 713
+          max_allowed_files: 2
         - question_text: question_text
           instructions: instructions
           question_type: text_input
@@ -38707,8 +38718,8 @@ components:
           - options
           - options
           required: true
-          max_allowed_characters: 923
-          max_allowed_files: 6
+          max_allowed_characters: 713
+          max_allowed_files: 2
         - question_text: question_text
           instructions: instructions
           question_type: text_input
@@ -38719,8 +38730,8 @@ components:
           - options
           - options
           required: true
-          max_allowed_characters: 923
-          max_allowed_files: 6
+          max_allowed_characters: 713
+          max_allowed_files: 2
         - question_text: question_text
           instructions: instructions
           question_type: text_input
@@ -38731,9 +38742,10 @@ components:
           - options
           - options
           required: true
-          max_allowed_characters: 923
-          max_allowed_files: 6
+          max_allowed_characters: 713
+          max_allowed_files: 2
         weight_unit: lb
+        gpsr_manufacturer_type: economic_operator
         responsible_person_ids: "1,2,3"
         vendor_id: "1"
         condition_description: "Almost perfect condition, a few scratches"
@@ -38742,10 +38754,10 @@ components:
         short_description: Short description. This is very short description
         shipping_details:
         - shipping_service: shipping_service
-          shipping_cost: 1.2315135367772556
+          shipping_cost: 6.84685269835264
           shipping_type: shipping_type
         - shipping_service: shipping_service
-          shipping_cost: 1.2315135367772556
+          shipping_cost: 6.84685269835264
           shipping_type: shipping_type
         created_at: 2014-08-09 13:13:13
         delivery_option_ids: "6956548250505111111,6956548250505111112"
@@ -38795,13 +38807,13 @@ components:
           values:
           - values
           - values
-          scale_id: 5
+          scale_id: 9
           name: name
           used_for_variations: false
           booking_details:
-            time_strict_value: 4.145608029883936
-            session_gap: 3
-            sessions_count: 2
+            time_strict_value: 1.0246457001441578
+            session_gap: 7
+            sessions_count: 1
             time_strict_type: days
             availabilities:
             - times:
@@ -38825,9 +38837,9 @@ components:
             - date: date
               day: sunday
             type: date
-            session_duration: 9
+            session_duration: 4
           food_details:
-            calories: 2.3021358869347655
+            calories: 3.616076749251911
           value: value
           input_value: input_value
         - group_products_details:
@@ -38838,13 +38850,13 @@ components:
           values:
           - values
           - values
-          scale_id: 5
+          scale_id: 9
           name: name
           used_for_variations: false
           booking_details:
-            time_strict_value: 4.145608029883936
-            session_gap: 3
-            sessions_count: 2
+            time_strict_value: 1.0246457001441578
+            session_gap: 7
+            sessions_count: 1
             time_strict_type: days
             availabilities:
             - times:
@@ -38868,9 +38880,9 @@ components:
             - date: date
               day: sunday
             type: date
-            session_duration: 9
+            session_duration: 4
           food_details:
-            calories: 2.3021358869347655
+            calories: 3.616076749251911
           value: value
           input_value: input_value
         ordered_count: 15
@@ -38891,6 +38903,8 @@ components:
         visible: search
         shipping_template_id: 40256592690
         meta_title: "category,test"
+        gpsr_safety_warnings: "Not suitable for children under 3 years: contains small\
+          \ parts."
         product_reference: "5901234123457"
         stores_ids: "1,2"
         weight: 23.69
@@ -38907,10 +38921,11 @@ components:
         sprice_expire: 2018-08-25 23:56:12
         reserve_price: 65.9
         best_offer:
-          auto_accept_price: 6.683562403749608
-          minimum_offer_price: 9.369310271410669
+          auto_accept_price: 6.438423552598547
+          minimum_offer_price: 9.018348186070783
         is_virtual: false
         downloadable: true
+        gpsr_responsible_person_type: economic_operator
         isbn: "9783161484100"
         allow_display_condition: false
         manufacturer_ids: "1,2,3"
@@ -38919,15 +38934,16 @@ components:
         size_chart:
           id: id
           url: url
+        gpsr_serial_number: LOT-2026-11
         package_details:
-          package_width: 6.84685269835264
+          package_width: 4.965218492984954
           shipping_package: shipping_package
-          package_depth: 1.0246457001441578
-          package_length: 1.4894159098541704
+          package_depth: 7.457744773683766
+          package_length: 1.1730742509559433
           weigh_unit: weigh_unit
           measure_unit: measure_unit
-          weight_major: 7.457744773683766
-          weight_minor: 1.1730742509559433
+          weight_major: 5.025004791520295
+          weight_minor: 9.965781217890562
         sprice_modified: 2018-12-05 13:46:20
         available_for_sale: false
         gtin: "12345678912345"
@@ -38955,14 +38971,14 @@ components:
         buyitnow_price: 65.9
         group_prices:
         - group_id: group_id
-          price: 1.4658129805029452
-          qty: 5
+          price: 2.3021358869347655
+          qty: 7
         - group_id: group_id
-          price: 1.4658129805029452
-          qty: 5
+          price: 2.3021358869347655
+          qty: 7
         product_type: BICYCLE
         sales_tax:
-          tax_percent: 7.386281948385884
+          tax_percent: 1.4894159098541704
           tax_state: tax_state
           shipping_inc_in_tax: true
         delivery_code: 24uurs-23
@@ -39114,6 +39130,11 @@ components:
           description: Defines product's tier prices
           items:
             $ref: '#/components/schemas/ProductAdd_tier_prices_inner'
+          type: array
+        advanced_prices:
+          description: Defines product's advanced prices
+          items:
+            $ref: '#/components/schemas/ProductAdd_advanced_prices_inner'
           type: array
         group_prices:
           description: Defines product's group prices
@@ -39678,6 +39699,38 @@ components:
           example: "1,2,3"
           type: string
           name: responsible_person_ids
+        gpsr_manufacturer_type:
+          description: "Who the manufacturer of the product is under the EU General\
+            \ Product Safety Regulation (GPSR): <code>seller</code> - the shop itself,\
+            \ <code>economic_operator</code> - the economic operator passed in manufacturer_ids.\
+            \ When manufacturer_ids is passed without this parameter, economic_operator\
+            \ is set."
+          example: economic_operator
+          type: string
+          name: gpsr_manufacturer_type
+        gpsr_responsible_person_type:
+          description: "Who the EU responsible person for the product is under the\
+            \ EU General Product Safety Regulation (GPSR): <code>seller</code> - the\
+            \ shop itself, only for a shop with its legal address in the EU, <code>economic_operator</code>\
+            \ - the economic operator passed in responsible_person_ids. When responsible_person_ids\
+            \ is passed without this parameter, economic_operator is set."
+          example: economic_operator
+          type: string
+          name: gpsr_responsible_person_type
+        gpsr_serial_number:
+          description: "The serial number, batch number or lot identifier that traces\
+            \ the product under the EU General Product Safety Regulation (GPSR), up\
+            \ to 255 characters."
+          example: LOT-2026-11
+          type: string
+          name: gpsr_serial_number
+        gpsr_safety_warnings:
+          description: "Safety warnings and safety information of the product under\
+            \ the EU General Product Safety Regulation (GPSR), shown to buyers on\
+            \ the product page, up to 102,400 characters."
+          example: "Not suitable for children under 3 years: contains small parts."
+          type: string
+          name: gpsr_safety_warnings
         idempotency_key:
           description: A unique identifier associated with a specific request. Repeated
             requests with the same <strong>idempotency_key</strong> return a cached
@@ -40335,8 +40388,19 @@ components:
           personalization_instructions: personalization_instructions
           is_personalizable: true
           personalization_is_required: true
-          personalization_char_count_max: 8
+          personalization_char_count_max: 3
         taxable: false
+        advanced_prices:
+        - start_time: 2000-01-23T04:56:07.000+00:00
+          quantity: 5.637376656633329
+          group_id: 5
+          expire_time: 2000-01-23T04:56:07.000+00:00
+          value: 1.4658129805029452
+        - start_time: 2000-01-23T04:56:07.000+00:00
+          quantity: 5.637376656633329
+          group_id: 5
+          expire_time: 2000-01-23T04:56:07.000+00:00
+          value: 1.4658129805029452
         old_price: 99.9
         country_of_origin: "123456"
         upc: "9770317847001"
@@ -40357,8 +40421,8 @@ components:
           - options
           - options
           required: true
-          max_allowed_characters: 923
-          max_allowed_files: 6
+          max_allowed_characters: 713
+          max_allowed_files: 2
         - question_text: question_text
           instructions: instructions
           question_type: text_input
@@ -40369,8 +40433,8 @@ components:
           - options
           - options
           required: true
-          max_allowed_characters: 923
-          max_allowed_files: 6
+          max_allowed_characters: 713
+          max_allowed_files: 2
         - question_text: question_text
           instructions: instructions
           question_type: text_input
@@ -40381,8 +40445,8 @@ components:
           - options
           - options
           required: true
-          max_allowed_characters: 923
-          max_allowed_files: 6
+          max_allowed_characters: 713
+          max_allowed_files: 2
         - question_text: question_text
           instructions: instructions
           question_type: text_input
@@ -40393,8 +40457,8 @@ components:
           - options
           - options
           required: true
-          max_allowed_characters: 923
-          max_allowed_files: 6
+          max_allowed_characters: 713
+          max_allowed_files: 2
         - question_text: question_text
           instructions: instructions
           question_type: text_input
@@ -40405,9 +40469,10 @@ components:
           - options
           - options
           required: true
-          max_allowed_characters: 923
-          max_allowed_files: 6
+          max_allowed_characters: 713
+          max_allowed_files: 2
         weight_unit: lb
+        gpsr_manufacturer_type: economic_operator
         responsible_person_ids: "1,2,3"
         vendor_id: "1"
         harmonized_system_code: "123456"
@@ -40452,13 +40517,13 @@ components:
           values:
           - values
           - values
-          scale_id: 5
+          scale_id: 9
           name: name
           used_for_variations: false
           booking_details:
-            time_strict_value: 4.145608029883936
-            session_gap: 3
-            sessions_count: 2
+            time_strict_value: 1.0246457001441578
+            session_gap: 7
+            sessions_count: 1
             time_strict_type: days
             availabilities:
             - times:
@@ -40482,9 +40547,9 @@ components:
             - date: date
               day: sunday
             type: date
-            session_duration: 9
+            session_duration: 4
           food_details:
-            calories: 2.3021358869347655
+            calories: 3.616076749251911
           value: value
           input_value: input_value
         - group_products_details:
@@ -40495,13 +40560,13 @@ components:
           values:
           - values
           - values
-          scale_id: 5
+          scale_id: 9
           name: name
           used_for_variations: false
           booking_details:
-            time_strict_value: 4.145608029883936
-            session_gap: 3
-            sessions_count: 2
+            time_strict_value: 1.0246457001441578
+            session_gap: 7
+            sessions_count: 1
             time_strict_type: days
             availabilities:
             - times:
@@ -40525,9 +40590,9 @@ components:
             - date: date
               day: sunday
             type: date
-            session_duration: 9
+            session_duration: 4
           food_details:
-            calories: 2.3021358869347655
+            calories: 3.616076749251911
           value: value
           input_value: input_value
         seo_url: some seo url
@@ -40549,6 +40614,8 @@ components:
         shipping_template_id: 40256592690
         meta_title: "category,test"
         reindex: false
+        gpsr_safety_warnings: "Not suitable for children under 3 years: contains small\
+          \ parts."
         stores_ids: "1,2"
         weight: 23.69
         brand_name: Abidas
@@ -40562,19 +40629,21 @@ components:
         check_process_status: false
         is_virtual: false
         downloadable: true
+        gpsr_responsible_person_type: economic_operator
         isbn: "9783161484100"
         manufacturer_ids: "1,2,3"
         description: New product description
         search_keywords: "key1,key2,key3"
+        gpsr_serial_number: LOT-2026-11
         package_details:
-          package_width: 6.84685269835264
+          package_width: 4.965218492984954
           shipping_package: shipping_package
-          package_depth: 1.0246457001441578
-          package_length: 1.4894159098541704
+          package_depth: 7.457744773683766
+          package_length: 1.1730742509559433
           weigh_unit: weigh_unit
           measure_unit: measure_unit
-          weight_major: 7.457744773683766
-          weight_minor: 1.1730742509559433
+          weight_major: 5.025004791520295
+          weight_minor: 9.965781217890562
         gtin: "12345678912345"
         quantity: 6
         length: 56.12
@@ -40666,6 +40735,11 @@ components:
           description: Defines product's tier prices
           items:
             $ref: '#/components/schemas/ProductAdd_tier_prices_inner'
+          type: array
+        advanced_prices:
+          description: Defines product's advanced prices
+          items:
+            $ref: '#/components/schemas/ProductAdd_advanced_prices_inner'
           type: array
         reserve_price:
           description: Defines reserve price value
@@ -41144,6 +41218,38 @@ components:
           example: 90bfddc5-a6d0-4986-9253-407b3a6850ca
           type: string
           name: economic_operator_id
+        gpsr_manufacturer_type:
+          description: "Who the manufacturer of the product is under the EU General\
+            \ Product Safety Regulation (GPSR): <code>seller</code> - the shop itself,\
+            \ <code>economic_operator</code> - the economic operator passed in manufacturer_ids.\
+            \ When manufacturer_ids is passed without this parameter, economic_operator\
+            \ is set."
+          example: economic_operator
+          type: string
+          name: gpsr_manufacturer_type
+        gpsr_responsible_person_type:
+          description: "Who the EU responsible person for the product is under the\
+            \ EU General Product Safety Regulation (GPSR): <code>seller</code> - the\
+            \ shop itself, only for a shop with its legal address in the EU, <code>economic_operator</code>\
+            \ - the economic operator passed in responsible_person_ids. When responsible_person_ids\
+            \ is passed without this parameter, economic_operator is set."
+          example: economic_operator
+          type: string
+          name: gpsr_responsible_person_type
+        gpsr_serial_number:
+          description: "The serial number, batch number or lot identifier that traces\
+            \ the product under the EU General Product Safety Regulation (GPSR), up\
+            \ to 255 characters."
+          example: LOT-2026-11
+          type: string
+          name: gpsr_serial_number
+        gpsr_safety_warnings:
+          description: "Safety warnings and safety information of the product under\
+            \ the EU General Product Safety Regulation (GPSR), shown to buyers on\
+            \ the product page, up to 102,400 characters."
+          example: "Not suitable for children under 3 years: contains small parts."
+          type: string
+          name: gpsr_safety_warnings
         idempotency_key:
           description: A unique identifier associated with a specific request. Repeated
             requests with the same <strong>idempotency_key</strong> return a cached
@@ -44599,11 +44705,11 @@ components:
       example:
         group_prices:
         - group_id: group_id
-          price: 1.4658129805029452
-          qty: 5
+          price: 2.3021358869347655
+          qty: 7
         - group_id: group_id
-          price: 1.4658129805029452
-          qty: 5
+          price: 2.3021358869347655
+          qty: 7
         store_id: "1"
         product_id: 10
         idempotency_key: 098f6bcd4621d373cade4e832627b4f6
@@ -45093,6 +45199,17 @@ components:
         height: 56.12
         meta_title: "category,test"
         taxable: false
+        advanced_prices:
+        - start_time: 2000-01-23T04:56:07.000+00:00
+          quantity: 5.637376656633329
+          group_id: 5
+          expire_time: 2000-01-23T04:56:07.000+00:00
+          value: 1.4658129805029452
+        - start_time: 2000-01-23T04:56:07.000+00:00
+          quantity: 5.637376656633329
+          group_id: 5
+          expire_time: 2000-01-23T04:56:07.000+00:00
+          value: 1.4658129805029452
         old_price: 99.9
         stores_ids: "1,2"
         country_of_origin: "123456"
@@ -45133,6 +45250,7 @@ components:
         lang_id: 3
         unit_price: 10.5
         prices_inc_tax: true
+        min_order_quantity: 1
         url: /product_variant_slug
         measure_unit: Piece
         special_price: 56.9
@@ -45144,6 +45262,7 @@ components:
         - attribute_name: attribute_name
           attribute_value: attribute_value
           attribute_price: 0.8008281904610115
+        max_order_quantity: 1
         backorder_status: "true"
         available_for_view: false
         warehouse_id: "1"
@@ -45265,6 +45384,11 @@ components:
           items:
             $ref: '#/components/schemas/ProductAdd_tier_prices_inner'
           type: array
+        advanced_prices:
+          description: Defines product's advanced prices
+          items:
+            $ref: '#/components/schemas/ProductAdd_advanced_prices_inner'
+          type: array
         measure_unit:
           description: Unit for the price per unit. Must be in allowed list
           example: Piece
@@ -45308,6 +45432,18 @@ components:
           example: false
           type: boolean
           name: manage_stock
+        min_order_quantity:
+          description: "The minimum quantity an order must contain, to be eligible\
+            \ to purchase this product."
+          example: 1
+          type: number
+          name: min_order_quantity
+        max_order_quantity:
+          description: The maximum quantity an order can contain when purchasing the
+            product.
+          example: 1
+          type: number
+          name: max_order_quantity
         low_stock_threshold:
           description: Specify the quantity threshold below which the product is considered
             low in stock
@@ -45951,6 +46087,17 @@ components:
         taxable: false
         meta_title: "category,test"
         reindex: false
+        advanced_prices:
+        - start_time: 2000-01-23T04:56:07.000+00:00
+          quantity: 5.637376656633329
+          group_id: 5
+          expire_time: 2000-01-23T04:56:07.000+00:00
+          value: 1.4658129805029452
+        - start_time: 2000-01-23T04:56:07.000+00:00
+          quantity: 5.637376656633329
+          group_id: 5
+          expire_time: 2000-01-23T04:56:07.000+00:00
+          value: 1.4658129805029452
         old_price: 99.9
         country_of_origin: "123456"
         weight: 23.69
@@ -46194,6 +46341,11 @@ components:
           example: 2018-08-25 23:56:12
           type: string
           name: sprice_expire
+        advanced_prices:
+          description: Defines product's advanced prices
+          items:
+            $ref: '#/components/schemas/ProductAdd_advanced_prices_inner'
+          type: array
         measure_unit:
           description: Unit for the price per unit. Must be in allowed list
           example: Piece
@@ -46330,36 +46482,18 @@ components:
         clear_cache: false
         reindex: false
         payload:
-        - is_virtual: true
-          short_description: short_description
-          downloadable: true
-          seo_url: seo_url
-          isbn: isbn
-          reserve_quantity: 2.3021358869347655
-          description: description
-          reduce_quantity: 9.301444243932576
+        - seo_url: seo_url
+          reserve_quantity: 7.061401241503109
+          reduce_quantity: 3.616076749251911
           in_stock: true
-          meta_keywords:
-          - meta_keywords
-          - meta_keywords
-          up_sell_products_ids:
-          - up_sell_products_ids
-          - up_sell_products_ids
           retail_price: 5.962133916683182
-          increase_quantity: 7.061401241503109
+          increase_quantity: 9.301444243932576
           price: 0.8008281904610115
-          related_products_ids:
-          - related_products_ids
-          - related_products_ids
           product_id: product_id
           is_free_shipping: true
           id: id
           sku: sku
-          cost_price: 1.4658129805029452
-          height: 2.027123023002322
-          store_id: store_id
-          manage_stock: true
-          gtin: gtin
+          height: 4.145608029883936
           manufacturer_id: manufacturer_id
           images:
           - name: name
@@ -46375,7 +46509,6 @@ components:
           product_images_ids:
           - product_images_ids
           - product_images_ids
-          quantity: 5.637376656633329
           visible: visible
           meta_title: meta_title
           advanced_prices:
@@ -46385,20 +46518,41 @@ components:
           - quantity: 9.301444243932576
             group_id: 7
             value: 2.3021358869347655
-          length: 4.145608029883936
-          tax_class_id: tax_class_id
+          old_price: 5.637376656633329
           stores_ids:
           - stores_ids
           - stores_ids
           upc: upc
-          weight: 3.616076749251911
-          lang_id: lang_id
+          weight: 2.027123023002322
           mpn: mpn
           is_default: true
           meta_description: meta_description
-          special_price: 6.027456183070403
           name: name
-          width: 7.386281948385884
+          status: status
+          is_virtual: true
+          short_description: short_description
+          downloadable: true
+          isbn: isbn
+          description: description
+          meta_keywords:
+          - meta_keywords
+          - meta_keywords
+          up_sell_products_ids:
+          - up_sell_products_ids
+          - up_sell_products_ids
+          related_products_ids:
+          - related_products_ids
+          - related_products_ids
+          cost_price: 1.4658129805029452
+          store_id: store_id
+          manage_stock: true
+          gtin: gtin
+          quantity: 2.3021358869347655
+          length: 7.386281948385884
+          tax_class_id: tax_class_id
+          lang_id: lang_id
+          special_price: 6.027456183070403
+          width: 1.2315135367772556
           cross_sell_products_ids:
           - cross_sell_products_ids
           - cross_sell_products_ids
@@ -46406,38 +46560,19 @@ components:
           categories_ids:
           - categories_ids
           - categories_ids
-          status: status
           warehouse_id: warehouse_id
-        - is_virtual: true
-          short_description: short_description
-          downloadable: true
-          seo_url: seo_url
-          isbn: isbn
-          reserve_quantity: 2.3021358869347655
-          description: description
-          reduce_quantity: 9.301444243932576
+        - seo_url: seo_url
+          reserve_quantity: 7.061401241503109
+          reduce_quantity: 3.616076749251911
           in_stock: true
-          meta_keywords:
-          - meta_keywords
-          - meta_keywords
-          up_sell_products_ids:
-          - up_sell_products_ids
-          - up_sell_products_ids
           retail_price: 5.962133916683182
-          increase_quantity: 7.061401241503109
+          increase_quantity: 9.301444243932576
           price: 0.8008281904610115
-          related_products_ids:
-          - related_products_ids
-          - related_products_ids
           product_id: product_id
           is_free_shipping: true
           id: id
           sku: sku
-          cost_price: 1.4658129805029452
-          height: 2.027123023002322
-          store_id: store_id
-          manage_stock: true
-          gtin: gtin
+          height: 4.145608029883936
           manufacturer_id: manufacturer_id
           images:
           - name: name
@@ -46453,7 +46588,6 @@ components:
           product_images_ids:
           - product_images_ids
           - product_images_ids
-          quantity: 5.637376656633329
           visible: visible
           meta_title: meta_title
           advanced_prices:
@@ -46463,20 +46597,41 @@ components:
           - quantity: 9.301444243932576
             group_id: 7
             value: 2.3021358869347655
-          length: 4.145608029883936
-          tax_class_id: tax_class_id
+          old_price: 5.637376656633329
           stores_ids:
           - stores_ids
           - stores_ids
           upc: upc
-          weight: 3.616076749251911
-          lang_id: lang_id
+          weight: 2.027123023002322
           mpn: mpn
           is_default: true
           meta_description: meta_description
-          special_price: 6.027456183070403
           name: name
-          width: 7.386281948385884
+          status: status
+          is_virtual: true
+          short_description: short_description
+          downloadable: true
+          isbn: isbn
+          description: description
+          meta_keywords:
+          - meta_keywords
+          - meta_keywords
+          up_sell_products_ids:
+          - up_sell_products_ids
+          - up_sell_products_ids
+          related_products_ids:
+          - related_products_ids
+          - related_products_ids
+          cost_price: 1.4658129805029452
+          store_id: store_id
+          manage_stock: true
+          gtin: gtin
+          quantity: 2.3021358869347655
+          length: 7.386281948385884
+          tax_class_id: tax_class_id
+          lang_id: lang_id
+          special_price: 6.027456183070403
+          width: 1.2315135367772556
           cross_sell_products_ids:
           - cross_sell_products_ids
           - cross_sell_products_ids
@@ -46484,38 +46639,19 @@ components:
           categories_ids:
           - categories_ids
           - categories_ids
-          status: status
           warehouse_id: warehouse_id
-        - is_virtual: true
-          short_description: short_description
-          downloadable: true
-          seo_url: seo_url
-          isbn: isbn
-          reserve_quantity: 2.3021358869347655
-          description: description
-          reduce_quantity: 9.301444243932576
+        - seo_url: seo_url
+          reserve_quantity: 7.061401241503109
+          reduce_quantity: 3.616076749251911
           in_stock: true
-          meta_keywords:
-          - meta_keywords
-          - meta_keywords
-          up_sell_products_ids:
-          - up_sell_products_ids
-          - up_sell_products_ids
           retail_price: 5.962133916683182
-          increase_quantity: 7.061401241503109
+          increase_quantity: 9.301444243932576
           price: 0.8008281904610115
-          related_products_ids:
-          - related_products_ids
-          - related_products_ids
           product_id: product_id
           is_free_shipping: true
           id: id
           sku: sku
-          cost_price: 1.4658129805029452
-          height: 2.027123023002322
-          store_id: store_id
-          manage_stock: true
-          gtin: gtin
+          height: 4.145608029883936
           manufacturer_id: manufacturer_id
           images:
           - name: name
@@ -46531,7 +46667,6 @@ components:
           product_images_ids:
           - product_images_ids
           - product_images_ids
-          quantity: 5.637376656633329
           visible: visible
           meta_title: meta_title
           advanced_prices:
@@ -46541,20 +46676,41 @@ components:
           - quantity: 9.301444243932576
             group_id: 7
             value: 2.3021358869347655
-          length: 4.145608029883936
-          tax_class_id: tax_class_id
+          old_price: 5.637376656633329
           stores_ids:
           - stores_ids
           - stores_ids
           upc: upc
-          weight: 3.616076749251911
-          lang_id: lang_id
+          weight: 2.027123023002322
           mpn: mpn
           is_default: true
           meta_description: meta_description
-          special_price: 6.027456183070403
           name: name
-          width: 7.386281948385884
+          status: status
+          is_virtual: true
+          short_description: short_description
+          downloadable: true
+          isbn: isbn
+          description: description
+          meta_keywords:
+          - meta_keywords
+          - meta_keywords
+          up_sell_products_ids:
+          - up_sell_products_ids
+          - up_sell_products_ids
+          related_products_ids:
+          - related_products_ids
+          - related_products_ids
+          cost_price: 1.4658129805029452
+          store_id: store_id
+          manage_stock: true
+          gtin: gtin
+          quantity: 2.3021358869347655
+          length: 7.386281948385884
+          tax_class_id: tax_class_id
+          lang_id: lang_id
+          special_price: 6.027456183070403
+          width: 1.2315135367772556
           cross_sell_products_ids:
           - cross_sell_products_ids
           - cross_sell_products_ids
@@ -46562,38 +46718,19 @@ components:
           categories_ids:
           - categories_ids
           - categories_ids
-          status: status
           warehouse_id: warehouse_id
-        - is_virtual: true
-          short_description: short_description
-          downloadable: true
-          seo_url: seo_url
-          isbn: isbn
-          reserve_quantity: 2.3021358869347655
-          description: description
-          reduce_quantity: 9.301444243932576
+        - seo_url: seo_url
+          reserve_quantity: 7.061401241503109
+          reduce_quantity: 3.616076749251911
           in_stock: true
-          meta_keywords:
-          - meta_keywords
-          - meta_keywords
-          up_sell_products_ids:
-          - up_sell_products_ids
-          - up_sell_products_ids
           retail_price: 5.962133916683182
-          increase_quantity: 7.061401241503109
+          increase_quantity: 9.301444243932576
           price: 0.8008281904610115
-          related_products_ids:
-          - related_products_ids
-          - related_products_ids
           product_id: product_id
           is_free_shipping: true
           id: id
           sku: sku
-          cost_price: 1.4658129805029452
-          height: 2.027123023002322
-          store_id: store_id
-          manage_stock: true
-          gtin: gtin
+          height: 4.145608029883936
           manufacturer_id: manufacturer_id
           images:
           - name: name
@@ -46609,7 +46746,6 @@ components:
           product_images_ids:
           - product_images_ids
           - product_images_ids
-          quantity: 5.637376656633329
           visible: visible
           meta_title: meta_title
           advanced_prices:
@@ -46619,20 +46755,41 @@ components:
           - quantity: 9.301444243932576
             group_id: 7
             value: 2.3021358869347655
-          length: 4.145608029883936
-          tax_class_id: tax_class_id
+          old_price: 5.637376656633329
           stores_ids:
           - stores_ids
           - stores_ids
           upc: upc
-          weight: 3.616076749251911
-          lang_id: lang_id
+          weight: 2.027123023002322
           mpn: mpn
           is_default: true
           meta_description: meta_description
-          special_price: 6.027456183070403
           name: name
-          width: 7.386281948385884
+          status: status
+          is_virtual: true
+          short_description: short_description
+          downloadable: true
+          isbn: isbn
+          description: description
+          meta_keywords:
+          - meta_keywords
+          - meta_keywords
+          up_sell_products_ids:
+          - up_sell_products_ids
+          - up_sell_products_ids
+          related_products_ids:
+          - related_products_ids
+          - related_products_ids
+          cost_price: 1.4658129805029452
+          store_id: store_id
+          manage_stock: true
+          gtin: gtin
+          quantity: 2.3021358869347655
+          length: 7.386281948385884
+          tax_class_id: tax_class_id
+          lang_id: lang_id
+          special_price: 6.027456183070403
+          width: 1.2315135367772556
           cross_sell_products_ids:
           - cross_sell_products_ids
           - cross_sell_products_ids
@@ -46640,38 +46797,19 @@ components:
           categories_ids:
           - categories_ids
           - categories_ids
-          status: status
           warehouse_id: warehouse_id
-        - is_virtual: true
-          short_description: short_description
-          downloadable: true
-          seo_url: seo_url
-          isbn: isbn
-          reserve_quantity: 2.3021358869347655
-          description: description
-          reduce_quantity: 9.301444243932576
+        - seo_url: seo_url
+          reserve_quantity: 7.061401241503109
+          reduce_quantity: 3.616076749251911
           in_stock: true
-          meta_keywords:
-          - meta_keywords
-          - meta_keywords
-          up_sell_products_ids:
-          - up_sell_products_ids
-          - up_sell_products_ids
           retail_price: 5.962133916683182
-          increase_quantity: 7.061401241503109
+          increase_quantity: 9.301444243932576
           price: 0.8008281904610115
-          related_products_ids:
-          - related_products_ids
-          - related_products_ids
           product_id: product_id
           is_free_shipping: true
           id: id
           sku: sku
-          cost_price: 1.4658129805029452
-          height: 2.027123023002322
-          store_id: store_id
-          manage_stock: true
-          gtin: gtin
+          height: 4.145608029883936
           manufacturer_id: manufacturer_id
           images:
           - name: name
@@ -46687,7 +46825,6 @@ components:
           product_images_ids:
           - product_images_ids
           - product_images_ids
-          quantity: 5.637376656633329
           visible: visible
           meta_title: meta_title
           advanced_prices:
@@ -46697,20 +46834,41 @@ components:
           - quantity: 9.301444243932576
             group_id: 7
             value: 2.3021358869347655
-          length: 4.145608029883936
-          tax_class_id: tax_class_id
+          old_price: 5.637376656633329
           stores_ids:
           - stores_ids
           - stores_ids
           upc: upc
-          weight: 3.616076749251911
-          lang_id: lang_id
+          weight: 2.027123023002322
           mpn: mpn
           is_default: true
           meta_description: meta_description
-          special_price: 6.027456183070403
           name: name
-          width: 7.386281948385884
+          status: status
+          is_virtual: true
+          short_description: short_description
+          downloadable: true
+          isbn: isbn
+          description: description
+          meta_keywords:
+          - meta_keywords
+          - meta_keywords
+          up_sell_products_ids:
+          - up_sell_products_ids
+          - up_sell_products_ids
+          related_products_ids:
+          - related_products_ids
+          - related_products_ids
+          cost_price: 1.4658129805029452
+          store_id: store_id
+          manage_stock: true
+          gtin: gtin
+          quantity: 2.3021358869347655
+          length: 7.386281948385884
+          tax_class_id: tax_class_id
+          lang_id: lang_id
+          special_price: 6.027456183070403
+          width: 1.2315135367772556
           cross_sell_products_ids:
           - cross_sell_products_ids
           - cross_sell_products_ids
@@ -46718,7 +46876,6 @@ components:
           categories_ids:
           - categories_ids
           - categories_ids
-          status: status
           warehouse_id: warehouse_id
         idempotency_key: idempotency_key
         nested_items_update_behaviour: replace
@@ -46898,11 +47055,11 @@ components:
       example:
         group_prices:
         - group_id: group_id
-          price: 1.4658129805029452
-          qty: 5
+          price: 2.3021358869347655
+          qty: 7
         - group_id: group_id
-          price: 1.4658129805029452
-          qty: 5
+          price: 2.3021358869347655
+          qty: 7
         store_id: "1"
         product_id: 10
         id: 10
@@ -54103,11 +54260,34 @@ components:
           type: number
         price:
           type: number
+    ProductAdd_advanced_prices_inner:
+      example:
+        start_time: 2000-01-23T04:56:07.000+00:00
+        quantity: 5.637376656633329
+        group_id: 5
+        expire_time: 2000-01-23T04:56:07.000+00:00
+        value: 1.4658129805029452
+      properties:
+        value:
+          type: number
+        group_id:
+          type: integer
+        quantity:
+          type: number
+        start_time:
+          format: date-time
+          type: string
+        expire_time:
+          format: date-time
+          type: string
+      required:
+      - quantity
+      - value
     ProductAdd_group_prices_inner:
       example:
         group_id: group_id
-        price: 1.4658129805029452
-        qty: 5
+        price: 2.3021358869347655
+        qty: 7
       properties:
         group_id:
           type: string
@@ -54214,7 +54394,7 @@ components:
       - id
     ProductAdd_specifics_inner_food_details:
       example:
-        calories: 2.3021358869347655
+        calories: 3.616076749251911
       properties:
         calories:
           type: number
@@ -54304,9 +54484,9 @@ components:
       - day
     ProductAdd_specifics_inner_booking_details:
       example:
-        time_strict_value: 4.145608029883936
-        session_gap: 3
-        sessions_count: 2
+        time_strict_value: 1.0246457001441578
+        session_gap: 7
+        sessions_count: 1
         time_strict_type: days
         availabilities:
         - times:
@@ -54330,7 +54510,7 @@ components:
         - date: date
           day: sunday
         type: date
-        session_duration: 9
+        session_duration: 4
       properties:
         location:
           minLength: 1
@@ -54382,13 +54562,13 @@ components:
         values:
         - values
         - values
-        scale_id: 5
+        scale_id: 9
         name: name
         used_for_variations: false
         booking_details:
-          time_strict_value: 4.145608029883936
-          session_gap: 3
-          sessions_count: 2
+          time_strict_value: 1.0246457001441578
+          session_gap: 7
+          sessions_count: 1
           time_strict_type: days
           availabilities:
           - times:
@@ -54412,9 +54592,9 @@ components:
           - date: date
             day: sunday
           type: date
-          session_duration: 9
+          session_duration: 4
         food_details:
-          calories: 2.3021358869347655
+          calories: 3.616076749251911
         value: value
         input_value: input_value
       properties:
@@ -54457,7 +54637,7 @@ components:
         >sales_tax[<b>tax_percent</b>] = decimal (##.###)</br>sales_tax[<b>tax_state</b>]\
         \ = string</br>sales_tax[<b>shipping_inc_in_tax</b>] = bool</br></code></div></div>"
       example:
-        tax_percent: 7.386281948385884
+        tax_percent: 1.4894159098541704
         tax_state: tax_state
         shipping_inc_in_tax: true
       properties:
@@ -54470,7 +54650,7 @@ components:
     ProductAdd_shipping_details_inner:
       example:
         shipping_service: shipping_service
-        shipping_cost: 1.2315135367772556
+        shipping_cost: 6.84685269835264
         shipping_type: shipping_type
       properties:
         shipping_type:
@@ -54492,14 +54672,14 @@ components:
         \ = decimal</br>package_details[<b>shipping_package</b>] = string</br> See\
         \ cart.info method, param `eBay_shipping_package_details`</code></div></div>"
       example:
-        package_width: 6.84685269835264
+        package_width: 4.965218492984954
         shipping_package: shipping_package
-        package_depth: 1.0246457001441578
-        package_length: 1.4894159098541704
+        package_depth: 7.457744773683766
+        package_length: 1.1730742509559433
         weigh_unit: weigh_unit
         measure_unit: measure_unit
-        weight_major: 7.457744773683766
-        weight_minor: 1.1730742509559433
+        weight_major: 5.025004791520295
+        weight_minor: 9.965781217890562
       properties:
         measure_unit:
           type: string
@@ -54519,10 +54699,10 @@ components:
           type: string
     ProductAdd_logistic_info_inner:
       example:
-        shipping_fee: 5.025004791520295
-        logistic_id: 4.965218492984954
+        shipping_fee: 6.683562403749608
+        logistic_id: 9.369310271410669
         is_free: true
-        size_id: 9.965781217890562
+        size_id: 8.762042012749001
       properties:
         logistic_id:
           type: number
@@ -54559,8 +54739,8 @@ components:
         >best_offer[<b>minimum_offer_price</b>] = decimal</br>best_offer[<b>auto_accept_price</b>]\
         \ = decimal</br></code></div></div>"
       example:
-        auto_accept_price: 6.683562403749608
-        minimum_offer_price: 9.369310271410669
+        auto_accept_price: 6.438423552598547
+        minimum_offer_price: 9.018348186070783
       properties:
         minimum_offer_price:
           type: number
@@ -54579,7 +54759,7 @@ components:
         personalization_instructions: personalization_instructions
         is_personalizable: true
         personalization_is_required: true
-        personalization_char_count_max: 8
+        personalization_char_count_max: 3
       properties:
         is_personalizable:
           type: boolean
@@ -54607,8 +54787,8 @@ components:
         - options
         - options
         required: true
-        max_allowed_characters: 923
-        max_allowed_files: 6
+        max_allowed_characters: 713
+        max_allowed_files: 2
       properties:
         question_text:
           maxLength: 45
@@ -55639,36 +55819,18 @@ components:
           type: string
     ProductVariantUpdateBatch_payload_inner:
       example:
-        is_virtual: true
-        short_description: short_description
-        downloadable: true
         seo_url: seo_url
-        isbn: isbn
-        reserve_quantity: 2.3021358869347655
-        description: description
-        reduce_quantity: 9.301444243932576
+        reserve_quantity: 7.061401241503109
+        reduce_quantity: 3.616076749251911
         in_stock: true
-        meta_keywords:
-        - meta_keywords
-        - meta_keywords
-        up_sell_products_ids:
-        - up_sell_products_ids
-        - up_sell_products_ids
         retail_price: 5.962133916683182
-        increase_quantity: 7.061401241503109
+        increase_quantity: 9.301444243932576
         price: 0.8008281904610115
-        related_products_ids:
-        - related_products_ids
-        - related_products_ids
         product_id: product_id
         is_free_shipping: true
         id: id
         sku: sku
-        cost_price: 1.4658129805029452
-        height: 2.027123023002322
-        store_id: store_id
-        manage_stock: true
-        gtin: gtin
+        height: 4.145608029883936
         manufacturer_id: manufacturer_id
         images:
         - name: name
@@ -55684,7 +55846,6 @@ components:
         product_images_ids:
         - product_images_ids
         - product_images_ids
-        quantity: 5.637376656633329
         visible: visible
         meta_title: meta_title
         advanced_prices:
@@ -55694,20 +55855,41 @@ components:
         - quantity: 9.301444243932576
           group_id: 7
           value: 2.3021358869347655
-        length: 4.145608029883936
-        tax_class_id: tax_class_id
+        old_price: 5.637376656633329
         stores_ids:
         - stores_ids
         - stores_ids
         upc: upc
-        weight: 3.616076749251911
-        lang_id: lang_id
+        weight: 2.027123023002322
         mpn: mpn
         is_default: true
         meta_description: meta_description
-        special_price: 6.027456183070403
         name: name
-        width: 7.386281948385884
+        status: status
+        is_virtual: true
+        short_description: short_description
+        downloadable: true
+        isbn: isbn
+        description: description
+        meta_keywords:
+        - meta_keywords
+        - meta_keywords
+        up_sell_products_ids:
+        - up_sell_products_ids
+        - up_sell_products_ids
+        related_products_ids:
+        - related_products_ids
+        - related_products_ids
+        cost_price: 1.4658129805029452
+        store_id: store_id
+        manage_stock: true
+        gtin: gtin
+        quantity: 2.3021358869347655
+        length: 7.386281948385884
+        tax_class_id: tax_class_id
+        lang_id: lang_id
+        special_price: 6.027456183070403
+        width: 1.2315135367772556
         cross_sell_products_ids:
         - cross_sell_products_ids
         - cross_sell_products_ids
@@ -55715,7 +55897,6 @@ components:
         categories_ids:
         - categories_ids
         - categories_ids
-        status: status
         warehouse_id: warehouse_id
       properties:
         id:
@@ -55747,6 +55928,8 @@ components:
         cost_price:
           type: number
         retail_price:
+          type: number
+        old_price:
           type: number
         advanced_prices:
           description: "If an empty array is passed, all entries will be deleted when\

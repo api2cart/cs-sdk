@@ -62,6 +62,7 @@ namespace Org.OpenAPITools.Model
         /// <param name="spriceModified">Defines the date of special price modification.</param>
         /// <param name="spriceExpire">Defines the term of special price offer duration.</param>
         /// <param name="tierPrices">Defines product&#39;s tier prices.</param>
+        /// <param name="advancedPrices">Defines product&#39;s advanced prices.</param>
         /// <param name="measureUnit">Unit for the price per unit. Must be in allowed list.</param>
         /// <param name="unitPrice">Defines new product&#39;s unit price.</param>
         /// <param name="pricesIncTax">Indicates whether prices include tax. (default to false).</param>
@@ -70,6 +71,8 @@ namespace Org.OpenAPITools.Model
         /// <param name="inStock">Set stock status.</param>
         /// <param name="backorderStatus">Set backorder status.</param>
         /// <param name="manageStock">Defines inventory tracking for product variant.</param>
+        /// <param name="minOrderQuantity">The minimum quantity an order must contain, to be eligible to purchase this product..</param>
+        /// <param name="maxOrderQuantity">The maximum quantity an order can contain when purchasing the product..</param>
         /// <param name="lowStockThreshold">Specify the quantity threshold below which the product is considered low in stock.</param>
         /// <param name="weight">Weight (default to 0M).</param>
         /// <param name="width">Defines product&#39;s width.</param>
@@ -100,7 +103,7 @@ namespace Org.OpenAPITools.Model
         /// <param name="marketplaceItemProperties">String containing the JSON representation of the supplied data.</param>
         /// <param name="clearCache">Is cache clear required (default to true).</param>
         /// <param name="idempotencyKey">A unique identifier associated with a specific request. Repeated requests with the same &lt;strong&gt;idempotency_key&lt;/strong&gt; return a cached response without re-executing the business logic. &lt;strong&gt;Please note that the cache lifetime is 15 minutes.&lt;/strong&gt;.</param>
-        public ProductVariantAdd(string productId = default(string), List<ProductVariantAddAttributesInner> attributes = default(List<ProductVariantAddAttributesInner>), string name = default(string), string model = default(string), string description = default(string), string shortDescription = default(string), bool availableForView = true, bool availableForSale = true, string status = default(string), bool isVirtual = false, bool isDefault = default(bool), string storeId = default(string), string storesIds = default(string), string langId = default(string), decimal price = default(decimal), decimal oldPrice = default(decimal), decimal costPrice = default(decimal), decimal specialPrice = default(decimal), string spriceCreate = default(string), string spriceModified = default(string), string spriceExpire = default(string), List<ProductAddTierPricesInner> tierPrices = default(List<ProductAddTierPricesInner>), string measureUnit = default(string), decimal unitPrice = default(decimal), bool pricesIncTax = false, decimal quantity = 0M, string warehouseId = default(string), bool inStock = default(bool), string backorderStatus = default(string), bool manageStock = default(bool), decimal lowStockThreshold = default(decimal), decimal weight = 0M, decimal width = default(decimal), decimal height = default(decimal), decimal length = default(decimal), string weightUnit = default(string), string sku = default(string), string barcode = default(string), string gtin = default(string), string upc = default(string), string ean = default(string), string mpn = default(string), string isbn = default(string), string seoUrl = default(string), string manufacturer = default(string), string createdAt = default(string), string metaTitle = default(string), string metaKeywords = default(string), string metaDescription = default(string), string url = default(string), string taxClassId = default(string), bool taxable = true, decimal fixedCostShippingPrice = default(decimal), bool isFreeShipping = default(bool), string countryOfOrigin = default(string), string harmonizedSystemCode = default(string), int processingProfileId = default(int), string marketplaceItemProperties = default(string), bool clearCache = true, string idempotencyKey = default(string))
+        public ProductVariantAdd(string productId = default(string), List<ProductVariantAddAttributesInner> attributes = default(List<ProductVariantAddAttributesInner>), string name = default(string), string model = default(string), string description = default(string), string shortDescription = default(string), bool availableForView = true, bool availableForSale = true, string status = default(string), bool isVirtual = false, bool isDefault = default(bool), string storeId = default(string), string storesIds = default(string), string langId = default(string), decimal price = default(decimal), decimal oldPrice = default(decimal), decimal costPrice = default(decimal), decimal specialPrice = default(decimal), string spriceCreate = default(string), string spriceModified = default(string), string spriceExpire = default(string), List<ProductAddTierPricesInner> tierPrices = default(List<ProductAddTierPricesInner>), List<ProductAddAdvancedPricesInner> advancedPrices = default(List<ProductAddAdvancedPricesInner>), string measureUnit = default(string), decimal unitPrice = default(decimal), bool pricesIncTax = false, decimal quantity = 0M, string warehouseId = default(string), bool inStock = default(bool), string backorderStatus = default(string), bool manageStock = default(bool), decimal minOrderQuantity = default(decimal), decimal maxOrderQuantity = default(decimal), decimal lowStockThreshold = default(decimal), decimal weight = 0M, decimal width = default(decimal), decimal height = default(decimal), decimal length = default(decimal), string weightUnit = default(string), string sku = default(string), string barcode = default(string), string gtin = default(string), string upc = default(string), string ean = default(string), string mpn = default(string), string isbn = default(string), string seoUrl = default(string), string manufacturer = default(string), string createdAt = default(string), string metaTitle = default(string), string metaKeywords = default(string), string metaDescription = default(string), string url = default(string), string taxClassId = default(string), bool taxable = true, decimal fixedCostShippingPrice = default(decimal), bool isFreeShipping = default(bool), string countryOfOrigin = default(string), string harmonizedSystemCode = default(string), int processingProfileId = default(int), string marketplaceItemProperties = default(string), bool clearCache = true, string idempotencyKey = default(string))
         {
             // to ensure "model" is required (not null)
             if (model == null)
@@ -129,6 +132,7 @@ namespace Org.OpenAPITools.Model
             this.SpriceModified = spriceModified;
             this.SpriceExpire = spriceExpire;
             this.TierPrices = tierPrices;
+            this.AdvancedPrices = advancedPrices;
             this.MeasureUnit = measureUnit;
             this.UnitPrice = unitPrice;
             this.PricesIncTax = pricesIncTax;
@@ -137,6 +141,8 @@ namespace Org.OpenAPITools.Model
             this.InStock = inStock;
             this.BackorderStatus = backorderStatus;
             this.ManageStock = manageStock;
+            this.MinOrderQuantity = minOrderQuantity;
+            this.MaxOrderQuantity = maxOrderQuantity;
             this.LowStockThreshold = lowStockThreshold;
             this.Weight = weight;
             this.Width = width;
@@ -384,6 +390,13 @@ namespace Org.OpenAPITools.Model
         public List<ProductAddTierPricesInner> TierPrices { get; set; }
 
         /// <summary>
+        /// Defines product&#39;s advanced prices
+        /// </summary>
+        /// <value>Defines product&#39;s advanced prices</value>
+        [DataMember(Name = "advanced_prices", EmitDefaultValue = false)]
+        public List<ProductAddAdvancedPricesInner> AdvancedPrices { get; set; }
+
+        /// <summary>
         /// Unit for the price per unit. Must be in allowed list
         /// </summary>
         /// <value>Unit for the price per unit. Must be in allowed list</value>
@@ -462,6 +475,26 @@ namespace Org.OpenAPITools.Model
         */
         [DataMember(Name = "manage_stock", EmitDefaultValue = true)]
         public bool ManageStock { get; set; }
+
+        /// <summary>
+        /// The minimum quantity an order must contain, to be eligible to purchase this product.
+        /// </summary>
+        /// <value>The minimum quantity an order must contain, to be eligible to purchase this product.</value>
+        /*
+        <example>1</example>
+        */
+        [DataMember(Name = "min_order_quantity", EmitDefaultValue = false)]
+        public decimal MinOrderQuantity { get; set; }
+
+        /// <summary>
+        /// The maximum quantity an order can contain when purchasing the product.
+        /// </summary>
+        /// <value>The maximum quantity an order can contain when purchasing the product.</value>
+        /*
+        <example>1</example>
+        */
+        [DataMember(Name = "max_order_quantity", EmitDefaultValue = false)]
+        public decimal MaxOrderQuantity { get; set; }
 
         /// <summary>
         /// Specify the quantity threshold below which the product is considered low in stock
@@ -793,6 +826,7 @@ namespace Org.OpenAPITools.Model
             sb.Append("  SpriceModified: ").Append(SpriceModified).Append("\n");
             sb.Append("  SpriceExpire: ").Append(SpriceExpire).Append("\n");
             sb.Append("  TierPrices: ").Append(TierPrices).Append("\n");
+            sb.Append("  AdvancedPrices: ").Append(AdvancedPrices).Append("\n");
             sb.Append("  MeasureUnit: ").Append(MeasureUnit).Append("\n");
             sb.Append("  UnitPrice: ").Append(UnitPrice).Append("\n");
             sb.Append("  PricesIncTax: ").Append(PricesIncTax).Append("\n");
@@ -801,6 +835,8 @@ namespace Org.OpenAPITools.Model
             sb.Append("  InStock: ").Append(InStock).Append("\n");
             sb.Append("  BackorderStatus: ").Append(BackorderStatus).Append("\n");
             sb.Append("  ManageStock: ").Append(ManageStock).Append("\n");
+            sb.Append("  MinOrderQuantity: ").Append(MinOrderQuantity).Append("\n");
+            sb.Append("  MaxOrderQuantity: ").Append(MaxOrderQuantity).Append("\n");
             sb.Append("  LowStockThreshold: ").Append(LowStockThreshold).Append("\n");
             sb.Append("  Weight: ").Append(Weight).Append("\n");
             sb.Append("  Width: ").Append(Width).Append("\n");

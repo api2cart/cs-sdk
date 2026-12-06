@@ -287,6 +287,7 @@ docs/Product.md
 docs/ProductAdd.md
 docs/ProductAdd200Response.md
 docs/ProductAdd200ResponseResult.md
+docs/ProductAddAdvancedPricesInner.md
 docs/ProductAddBatch.md
 docs/ProductAddBatchPayloadInner.md
 docs/ProductAddBatchPayloadInnerAdvancedPricesInner.md
@@ -769,6 +770,7 @@ src/Org.OpenAPITools.Test/Model/PluginListTests.cs
 src/Org.OpenAPITools.Test/Model/PluginTests.cs
 src/Org.OpenAPITools.Test/Model/ProductAdd200ResponseResultTests.cs
 src/Org.OpenAPITools.Test/Model/ProductAdd200ResponseTests.cs
+src/Org.OpenAPITools.Test/Model/ProductAddAdvancedPricesInnerTests.cs
 src/Org.OpenAPITools.Test/Model/ProductAddBatchPayloadInnerAdvancedPricesInnerTests.cs
 src/Org.OpenAPITools.Test/Model/ProductAddBatchPayloadInnerImagesInnerTests.cs
 src/Org.OpenAPITools.Test/Model/ProductAddBatchPayloadInnerSalesTaxTests.cs
@@ -1267,6 +1269,7 @@ src/Org.OpenAPITools/Model/Product.cs
 src/Org.OpenAPITools/Model/ProductAdd.cs
 src/Org.OpenAPITools/Model/ProductAdd200Response.cs
 src/Org.OpenAPITools/Model/ProductAdd200ResponseResult.cs
+src/Org.OpenAPITools/Model/ProductAddAdvancedPricesInner.cs
 src/Org.OpenAPITools/Model/ProductAddBatch.cs
 src/Org.OpenAPITools/Model/ProductAddBatchPayloadInner.cs
 src/Org.OpenAPITools/Model/ProductAddBatchPayloadInnerAdvancedPricesInner.cs

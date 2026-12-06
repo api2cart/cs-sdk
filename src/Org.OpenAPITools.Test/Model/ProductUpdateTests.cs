@@ -200,6 +200,15 @@ namespace Org.OpenAPITools.Test.Model
         }
 
         /// <summary>
+        /// Test the property 'AdvancedPrices'
+        /// </summary>
+        [Fact]
+        public void AdvancedPricesTest()
+        {
+            // TODO unit test for the property 'AdvancedPrices'
+        }
+
+        /// <summary>
         /// Test the property 'ReservePrice'
         /// </summary>
         [Fact]
@@ -953,6 +962,42 @@ namespace Org.OpenAPITools.Test.Model
         public void EconomicOperatorIdTest()
         {
             // TODO unit test for the property 'EconomicOperatorId'
+        }
+
+        /// <summary>
+        /// Test the property 'GpsrManufacturerType'
+        /// </summary>
+        [Fact]
+        public void GpsrManufacturerTypeTest()
+        {
+            // TODO unit test for the property 'GpsrManufacturerType'
+        }
+
+        /// <summary>
+        /// Test the property 'GpsrResponsiblePersonType'
+        /// </summary>
+        [Fact]
+        public void GpsrResponsiblePersonTypeTest()
+        {
+            // TODO unit test for the property 'GpsrResponsiblePersonType'
+        }
+
+        /// <summary>
+        /// Test the property 'GpsrSerialNumber'
+        /// </summary>
+        [Fact]
+        public void GpsrSerialNumberTest()
+        {
+            // TODO unit test for the property 'GpsrSerialNumber'
+        }
+
+        /// <summary>
+        /// Test the property 'GpsrSafetyWarnings'
+        /// </summary>
+        [Fact]
+        public void GpsrSafetyWarningsTest()
+        {
+            // TODO unit test for the property 'GpsrSafetyWarnings'
         }
 
         /// <summary>

@@ -1086,7 +1086,7 @@ namespace Example
             var financialStatus = paid;  // string? | Retrieves orders specified by financial status (optional) 
             var financialStatusIds = new List<string>?(); // List<string>? | Retrieves orders specified by financial status ids (optional) 
             var fulfillmentStatus = fulfilled;  // string? | Create order with fulfillment status (optional) 
-            var returnStatus = RETURNED;  // string? | Retrieves orders specified by return status (optional) 
+            var returnStatus = returned;  // string? | Retrieves orders specified by return status (optional) 
             var fulfillmentChannel = local;  // string? | Retrieves order with a fulfillment channel (optional) 
             var shippingMethod = flatrate_flatrate;  // string? | Retrieve entities according to shipping method (optional) 
             var skipOrderIds = 24,25;  // string? | Skipped orders by ids (optional) 

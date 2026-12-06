@@ -55,6 +55,7 @@ namespace Org.OpenAPITools.Model
         /// <param name="specialPrice">specialPrice.</param>
         /// <param name="costPrice">costPrice.</param>
         /// <param name="retailPrice">retailPrice.</param>
+        /// <param name="oldPrice">oldPrice.</param>
         /// <param name="advancedPrices">If an empty array is passed, all entries will be deleted when the &#39;nested_items_update_behaviour&#39; parameter is set to &#39;replace&#39;..</param>
         /// <param name="quantity">quantity.</param>
         /// <param name="reserveQuantity">reserveQuantity.</param>
@@ -88,7 +89,7 @@ namespace Org.OpenAPITools.Model
         /// <param name="relatedProductsIds">If an empty array is passed, all entries will be deleted when the &#39;nested_items_update_behaviour&#39; parameter is set to &#39;replace&#39;..</param>
         /// <param name="upSellProductsIds">If an empty array is passed, all entries will be deleted when the &#39;nested_items_update_behaviour&#39; parameter is set to &#39;replace&#39;..</param>
         /// <param name="crossSellProductsIds">If an empty array is passed, all entries will be deleted when the &#39;nested_items_update_behaviour&#39; parameter is set to &#39;replace&#39;..</param>
-        public ProductVariantUpdateBatchPayloadInner(string id = default(string), string productId = default(string), string name = default(string), string description = default(string), string shortDescription = default(string), string sku = default(string), string upc = default(string), string mpn = default(string), string gtin = default(string), string isbn = default(string), string status = default(string), decimal price = default(decimal), decimal specialPrice = default(decimal), decimal costPrice = default(decimal), decimal retailPrice = default(decimal), List<ProductUpdateBatchPayloadInnerAdvancedPricesInner> advancedPrices = default(List<ProductUpdateBatchPayloadInnerAdvancedPricesInner>), decimal quantity = default(decimal), decimal reserveQuantity = default(decimal), decimal increaseQuantity = default(decimal), decimal reduceQuantity = default(decimal), string warehouseId = default(string), string manufacturerId = default(string), decimal weight = default(decimal), decimal height = default(decimal), decimal length = default(decimal), decimal width = default(decimal), string storeId = default(string), string langId = default(string), string taxClassId = default(string), string backorderStatus = default(string), string visible = default(string), bool isDefault = default(bool), bool inStock = default(bool), bool isVirtual = default(bool), bool downloadable = default(bool), bool manageStock = default(bool), bool isFreeShipping = default(bool), string seoUrl = default(string), string metaTitle = default(string), string metaDescription = default(string), List<string> metaKeywords = default(List<string>), List<string> categoriesIds = default(List<string>), List<string> storesIds = default(List<string>), List<ProductAddBatchPayloadInnerImagesInner> images = default(List<ProductAddBatchPayloadInnerImagesInner>), List<string> productImagesIds = default(List<string>), List<string> relatedProductsIds = default(List<string>), List<string> upSellProductsIds = default(List<string>), List<string> crossSellProductsIds = default(List<string>))
+        public ProductVariantUpdateBatchPayloadInner(string id = default(string), string productId = default(string), string name = default(string), string description = default(string), string shortDescription = default(string), string sku = default(string), string upc = default(string), string mpn = default(string), string gtin = default(string), string isbn = default(string), string status = default(string), decimal price = default(decimal), decimal specialPrice = default(decimal), decimal costPrice = default(decimal), decimal retailPrice = default(decimal), decimal oldPrice = default(decimal), List<ProductUpdateBatchPayloadInnerAdvancedPricesInner> advancedPrices = default(List<ProductUpdateBatchPayloadInnerAdvancedPricesInner>), decimal quantity = default(decimal), decimal reserveQuantity = default(decimal), decimal increaseQuantity = default(decimal), decimal reduceQuantity = default(decimal), string warehouseId = default(string), string manufacturerId = default(string), decimal weight = default(decimal), decimal height = default(decimal), decimal length = default(decimal), decimal width = default(decimal), string storeId = default(string), string langId = default(string), string taxClassId = default(string), string backorderStatus = default(string), string visible = default(string), bool isDefault = default(bool), bool inStock = default(bool), bool isVirtual = default(bool), bool downloadable = default(bool), bool manageStock = default(bool), bool isFreeShipping = default(bool), string seoUrl = default(string), string metaTitle = default(string), string metaDescription = default(string), List<string> metaKeywords = default(List<string>), List<string> categoriesIds = default(List<string>), List<string> storesIds = default(List<string>), List<ProductAddBatchPayloadInnerImagesInner> images = default(List<ProductAddBatchPayloadInnerImagesInner>), List<string> productImagesIds = default(List<string>), List<string> relatedProductsIds = default(List<string>), List<string> upSellProductsIds = default(List<string>), List<string> crossSellProductsIds = default(List<string>))
         {
             // to ensure "id" is required (not null)
             if (id == null)
@@ -115,6 +116,7 @@ namespace Org.OpenAPITools.Model
             this.SpecialPrice = specialPrice;
             this.CostPrice = costPrice;
             this.RetailPrice = retailPrice;
+            this.OldPrice = oldPrice;
             this.AdvancedPrices = advancedPrices;
             this.Quantity = quantity;
             this.ReserveQuantity = reserveQuantity;
@@ -239,6 +241,12 @@ namespace Org.OpenAPITools.Model
         /// </summary>
         [DataMember(Name = "retail_price", EmitDefaultValue = false)]
         public decimal RetailPrice { get; set; }
+
+        /// <summary>
+        /// Gets or Sets OldPrice
+        /// </summary>
+        [DataMember(Name = "old_price", EmitDefaultValue = false)]
+        public decimal OldPrice { get; set; }
 
         /// <summary>
         /// If an empty array is passed, all entries will be deleted when the &#39;nested_items_update_behaviour&#39; parameter is set to &#39;replace&#39;.
@@ -467,6 +475,7 @@ namespace Org.OpenAPITools.Model
             sb.Append("  SpecialPrice: ").Append(SpecialPrice).Append("\n");
             sb.Append("  CostPrice: ").Append(CostPrice).Append("\n");
             sb.Append("  RetailPrice: ").Append(RetailPrice).Append("\n");
+            sb.Append("  OldPrice: ").Append(OldPrice).Append("\n");
             sb.Append("  AdvancedPrices: ").Append(AdvancedPrices).Append("\n");
             sb.Append("  Quantity: ").Append(Quantity).Append("\n");
             sb.Append("  ReserveQuantity: ").Append(ReserveQuantity).Append("\n");

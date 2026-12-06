@@ -254,6 +254,15 @@ namespace Org.OpenAPITools.Test.Model
         }
 
         /// <summary>
+        /// Test the property 'AdvancedPrices'
+        /// </summary>
+        [Fact]
+        public void AdvancedPricesTest()
+        {
+            // TODO unit test for the property 'AdvancedPrices'
+        }
+
+        /// <summary>
         /// Test the property 'MeasureUnit'
         /// </summary>
         [Fact]
@@ -323,6 +332,24 @@ namespace Org.OpenAPITools.Test.Model
         public void ManageStockTest()
         {
             // TODO unit test for the property 'ManageStock'
+        }
+
+        /// <summary>
+        /// Test the property 'MinOrderQuantity'
+        /// </summary>
+        [Fact]
+        public void MinOrderQuantityTest()
+        {
+            // TODO unit test for the property 'MinOrderQuantity'
+        }
+
+        /// <summary>
+        /// Test the property 'MaxOrderQuantity'
+        /// </summary>
+        [Fact]
+        public void MaxOrderQuantityTest()
+        {
+            // TODO unit test for the property 'MaxOrderQuantity'
         }
 
         /// <summary>
