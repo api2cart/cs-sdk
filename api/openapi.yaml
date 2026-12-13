@@ -38642,11 +38642,6 @@ components:
         is_free_shipping: true
         sku: bag_01
         height: 56.12
-        personalization_details:
-          personalization_instructions: personalization_instructions
-          is_personalizable: true
-          personalization_is_required: true
-          personalization_char_count_max: 3
         additional_image_urls:
         - https://openapi-generator.tech
         - https://openapi-generator.tech
@@ -38694,8 +38689,8 @@ components:
           - options
           - options
           required: true
-          max_allowed_characters: 713
-          max_allowed_files: 2
+          max_allowed_characters: 364
+          max_allowed_files: 7
         - question_text: question_text
           instructions: instructions
           question_type: text_input
@@ -38706,8 +38701,8 @@ components:
           - options
           - options
           required: true
-          max_allowed_characters: 713
-          max_allowed_files: 2
+          max_allowed_characters: 364
+          max_allowed_files: 7
         - question_text: question_text
           instructions: instructions
           question_type: text_input
@@ -38718,8 +38713,8 @@ components:
           - options
           - options
           required: true
-          max_allowed_characters: 713
-          max_allowed_files: 2
+          max_allowed_characters: 364
+          max_allowed_files: 7
         - question_text: question_text
           instructions: instructions
           question_type: text_input
@@ -38730,8 +38725,8 @@ components:
           - options
           - options
           required: true
-          max_allowed_characters: 713
-          max_allowed_files: 2
+          max_allowed_characters: 364
+          max_allowed_files: 7
         - question_text: question_text
           instructions: instructions
           question_type: text_input
@@ -38742,8 +38737,8 @@ components:
           - options
           - options
           required: true
-          max_allowed_characters: 713
-          max_allowed_files: 2
+          max_allowed_characters: 364
+          max_allowed_files: 7
         weight_unit: lb
         gpsr_manufacturer_type: economic_operator
         responsible_person_ids: "1,2,3"
@@ -39106,7 +39101,7 @@ components:
           type: number
           name: old_price
         special_price:
-          description: Defines product's model that has to be added
+          description: Defines product's special price that has to be added
           example: 56.9
           type: number
           name: special_price
@@ -39673,19 +39668,31 @@ components:
           example: '`12345678`'
           type: integer
           name: return_policy_id
-        personalization_details:
-          $ref: '#/components/schemas/ProductAdd_personalization_details'
         personalization_questions:
           description: "Defines personalization questions for the listing as an array\
             \ of question objects. Each question object supports the following fields:\
             \ question_id (integer, nullable), question_text (string, 1-45 chars),\
-            \ instructions (string, nullable), question_type (string), required (boolean),\
-            \ max_allowed_characters (integer, nullable), max_allowed_files (integer,\
-            \ nullable), options (array, nullable). Cannot be used together with <strong>personalization_details</strong>."
+            \ instructions (string, 1-120 chars, nullable), question_type (string),\
+            \ required (boolean), max_allowed_characters (integer, nullable), max_allowed_files\
+            \ (integer, nullable), options (array, nullable), add_on_price (number,\
+            \ nullable). add_on_price is the price the buyer pays for the answer,\
+            \ in the shop currency, within the limits Etsy sets for it; Etsy accepts\
+            \ it on optional text_input questions only and rounds it to the decimal\
+            \ places of the shop currency. question_id is the ID of a question the\
+            \ listing has: Etsy changes it when the question changes. product.add\
+            \ does not use question_id and returns an error when it is not a positive\
+            \ integer. In product.update a question without question_id, or with a\
+            \ question_id the listing no longer has, is matched with the question\
+            \ of the listing that has the same question_text and question_type, when\
+            \ the listing and the request each have only one such question, and otherwise\
+            \ with a question of the listing that has the same values in all the fields\
+            \ but question_id and add_on_price; a matched question passed without\
+            \ add_on_price keeps its price, and add_on_price null removes the price.\
+            \ An empty array in product.update turns off the personalization of the\
+            \ listing."
           items:
             $ref: '#/components/schemas/ProductAdd_personalization_questions_inner'
           maxItems: 5
-          minItems: 1
           type: array
         manufacturer_ids:
           description: A comma-separated list of manufacturer IDs. Retrieve the IDs
@@ -39761,17 +39768,17 @@ components:
           is_free_shipping: true
           sku: sku
           barcode: barcode
-          height: 6.84685269835264
+          height: 1.1730742509559433
           manufacturer_id: manufacturer_id
           images:
           - name: name
             label: label
-            position: 1
+            position: 5
             type: type
             url: url
           - name: name
             label: label
-            position: 1
+            position: 5
             type: type
             url: url
           visible: visible
@@ -39794,7 +39801,7 @@ components:
           - stores_ids
           upc: upc
           listing_type: listing_type
-          weight: 1.2315135367772556
+          weight: 1.4894159098541704
           mpn: mpn
           external_product_link: external_product_link
           avail_from: avail_from
@@ -39843,21 +39850,23 @@ components:
           manage_stock: true
           gtin: gtin
           quantity: 7.386281948385884
-          length: 1.0246457001441578
+          length: 6.84685269835264
           tax_class_id: tax_class_id
           lang_id: lang_id
+          min_order_quantity: 1
           url: url
           buyitnow_price: 3.616076749251911
           product_type: product_type
           sales_tax:
-            tax_percent: 0.7457744773683765
+            tax_percent: 0.4965218492984954
             taxable: true
           special_price: 5.962133916683182
-          width: 1.4894159098541704
+          width: 7.457744773683766
           cross_sell_products_ids:
           - cross_sell_products_ids
           - cross_sell_products_ids
           asin: asin
+          max_order_quantity: 1
           categories_ids:
           - categories_ids
           - categories_ids
@@ -39877,17 +39886,17 @@ components:
           is_free_shipping: true
           sku: sku
           barcode: barcode
-          height: 6.84685269835264
+          height: 1.1730742509559433
           manufacturer_id: manufacturer_id
           images:
           - name: name
             label: label
-            position: 1
+            position: 5
             type: type
             url: url
           - name: name
             label: label
-            position: 1
+            position: 5
             type: type
             url: url
           visible: visible
@@ -39910,7 +39919,7 @@ components:
           - stores_ids
           upc: upc
           listing_type: listing_type
-          weight: 1.2315135367772556
+          weight: 1.4894159098541704
           mpn: mpn
           external_product_link: external_product_link
           avail_from: avail_from
@@ -39959,21 +39968,23 @@ components:
           manage_stock: true
           gtin: gtin
           quantity: 7.386281948385884
-          length: 1.0246457001441578
+          length: 6.84685269835264
           tax_class_id: tax_class_id
           lang_id: lang_id
+          min_order_quantity: 1
           url: url
           buyitnow_price: 3.616076749251911
           product_type: product_type
           sales_tax:
-            tax_percent: 0.7457744773683765
+            tax_percent: 0.4965218492984954
             taxable: true
           special_price: 5.962133916683182
-          width: 1.4894159098541704
+          width: 7.457744773683766
           cross_sell_products_ids:
           - cross_sell_products_ids
           - cross_sell_products_ids
           asin: asin
+          max_order_quantity: 1
           categories_ids:
           - categories_ids
           - categories_ids
@@ -39993,17 +40004,17 @@ components:
           is_free_shipping: true
           sku: sku
           barcode: barcode
-          height: 6.84685269835264
+          height: 1.1730742509559433
           manufacturer_id: manufacturer_id
           images:
           - name: name
             label: label
-            position: 1
+            position: 5
             type: type
             url: url
           - name: name
             label: label
-            position: 1
+            position: 5
             type: type
             url: url
           visible: visible
@@ -40026,7 +40037,7 @@ components:
           - stores_ids
           upc: upc
           listing_type: listing_type
-          weight: 1.2315135367772556
+          weight: 1.4894159098541704
           mpn: mpn
           external_product_link: external_product_link
           avail_from: avail_from
@@ -40075,21 +40086,23 @@ components:
           manage_stock: true
           gtin: gtin
           quantity: 7.386281948385884
-          length: 1.0246457001441578
+          length: 6.84685269835264
           tax_class_id: tax_class_id
           lang_id: lang_id
+          min_order_quantity: 1
           url: url
           buyitnow_price: 3.616076749251911
           product_type: product_type
           sales_tax:
-            tax_percent: 0.7457744773683765
+            tax_percent: 0.4965218492984954
             taxable: true
           special_price: 5.962133916683182
-          width: 1.4894159098541704
+          width: 7.457744773683766
           cross_sell_products_ids:
           - cross_sell_products_ids
           - cross_sell_products_ids
           asin: asin
+          max_order_quantity: 1
           categories_ids:
           - categories_ids
           - categories_ids
@@ -40109,17 +40122,17 @@ components:
           is_free_shipping: true
           sku: sku
           barcode: barcode
-          height: 6.84685269835264
+          height: 1.1730742509559433
           manufacturer_id: manufacturer_id
           images:
           - name: name
             label: label
-            position: 1
+            position: 5
             type: type
             url: url
           - name: name
             label: label
-            position: 1
+            position: 5
             type: type
             url: url
           visible: visible
@@ -40142,7 +40155,7 @@ components:
           - stores_ids
           upc: upc
           listing_type: listing_type
-          weight: 1.2315135367772556
+          weight: 1.4894159098541704
           mpn: mpn
           external_product_link: external_product_link
           avail_from: avail_from
@@ -40191,21 +40204,23 @@ components:
           manage_stock: true
           gtin: gtin
           quantity: 7.386281948385884
-          length: 1.0246457001441578
+          length: 6.84685269835264
           tax_class_id: tax_class_id
           lang_id: lang_id
+          min_order_quantity: 1
           url: url
           buyitnow_price: 3.616076749251911
           product_type: product_type
           sales_tax:
-            tax_percent: 0.7457744773683765
+            tax_percent: 0.4965218492984954
             taxable: true
           special_price: 5.962133916683182
-          width: 1.4894159098541704
+          width: 7.457744773683766
           cross_sell_products_ids:
           - cross_sell_products_ids
           - cross_sell_products_ids
           asin: asin
+          max_order_quantity: 1
           categories_ids:
           - categories_ids
           - categories_ids
@@ -40225,17 +40240,17 @@ components:
           is_free_shipping: true
           sku: sku
           barcode: barcode
-          height: 6.84685269835264
+          height: 1.1730742509559433
           manufacturer_id: manufacturer_id
           images:
           - name: name
             label: label
-            position: 1
+            position: 5
             type: type
             url: url
           - name: name
             label: label
-            position: 1
+            position: 5
             type: type
             url: url
           visible: visible
@@ -40258,7 +40273,7 @@ components:
           - stores_ids
           upc: upc
           listing_type: listing_type
-          weight: 1.2315135367772556
+          weight: 1.4894159098541704
           mpn: mpn
           external_product_link: external_product_link
           avail_from: avail_from
@@ -40307,21 +40322,23 @@ components:
           manage_stock: true
           gtin: gtin
           quantity: 7.386281948385884
-          length: 1.0246457001441578
+          length: 6.84685269835264
           tax_class_id: tax_class_id
           lang_id: lang_id
+          min_order_quantity: 1
           url: url
           buyitnow_price: 3.616076749251911
           product_type: product_type
           sales_tax:
-            tax_percent: 0.7457744773683765
+            tax_percent: 0.4965218492984954
             taxable: true
           special_price: 5.962133916683182
-          width: 1.4894159098541704
+          width: 7.457744773683766
           cross_sell_products_ids:
           - cross_sell_products_ids
           - cross_sell_products_ids
           asin: asin
+          max_order_quantity: 1
           categories_ids:
           - categories_ids
           - categories_ids
@@ -40384,11 +40401,6 @@ components:
         id: 10
         sku: bag_01
         height: 56.12
-        personalization_details:
-          personalization_instructions: personalization_instructions
-          is_personalizable: true
-          personalization_is_required: true
-          personalization_char_count_max: 3
         taxable: false
         advanced_prices:
         - start_time: 2000-01-23T04:56:07.000+00:00
@@ -40421,8 +40433,8 @@ components:
           - options
           - options
           required: true
-          max_allowed_characters: 713
-          max_allowed_files: 2
+          max_allowed_characters: 364
+          max_allowed_files: 7
         - question_text: question_text
           instructions: instructions
           question_type: text_input
@@ -40433,8 +40445,8 @@ components:
           - options
           - options
           required: true
-          max_allowed_characters: 713
-          max_allowed_files: 2
+          max_allowed_characters: 364
+          max_allowed_files: 7
         - question_text: question_text
           instructions: instructions
           question_type: text_input
@@ -40445,8 +40457,8 @@ components:
           - options
           - options
           required: true
-          max_allowed_characters: 713
-          max_allowed_files: 2
+          max_allowed_characters: 364
+          max_allowed_files: 7
         - question_text: question_text
           instructions: instructions
           question_type: text_input
@@ -40457,8 +40469,8 @@ components:
           - options
           - options
           required: true
-          max_allowed_characters: 713
-          max_allowed_files: 2
+          max_allowed_characters: 364
+          max_allowed_files: 7
         - question_text: question_text
           instructions: instructions
           question_type: text_input
@@ -40469,8 +40481,8 @@ components:
           - options
           - options
           required: true
-          max_allowed_characters: 713
-          max_allowed_files: 2
+          max_allowed_characters: 364
+          max_allowed_files: 7
         weight_unit: lb
         gpsr_manufacturer_type: economic_operator
         responsible_person_ids: "1,2,3"
@@ -40702,7 +40714,10 @@ components:
           type: number
           name: old_price
         special_price:
-          description: Defines new product's special price
+          description: "Defines new product's special price.<br/>On Squarespace, 0\
+            \ sets a sale price of 0 on a product that is on sale and is skipped with\
+            \ a warning on a product that is not on sale; null removes the special\
+            \ price"
           example: 56.9
           type: number
           name: special_price
@@ -41168,19 +41183,31 @@ components:
           example: 12345678
           type: integer
           name: shop_section_id
-        personalization_details:
-          $ref: '#/components/schemas/ProductAdd_personalization_details'
         personalization_questions:
           description: "Defines personalization questions for the listing as an array\
             \ of question objects. Each question object supports the following fields:\
             \ question_id (integer, nullable), question_text (string, 1-45 chars),\
-            \ instructions (string, nullable), question_type (string), required (boolean),\
-            \ max_allowed_characters (integer, nullable), max_allowed_files (integer,\
-            \ nullable), options (array, nullable). Cannot be used together with <strong>personalization_details</strong>."
+            \ instructions (string, 1-120 chars, nullable), question_type (string),\
+            \ required (boolean), max_allowed_characters (integer, nullable), max_allowed_files\
+            \ (integer, nullable), options (array, nullable), add_on_price (number,\
+            \ nullable). add_on_price is the price the buyer pays for the answer,\
+            \ in the shop currency, within the limits Etsy sets for it; Etsy accepts\
+            \ it on optional text_input questions only and rounds it to the decimal\
+            \ places of the shop currency. question_id is the ID of a question the\
+            \ listing has: Etsy changes it when the question changes. product.add\
+            \ does not use question_id and returns an error when it is not a positive\
+            \ integer. In product.update a question without question_id, or with a\
+            \ question_id the listing no longer has, is matched with the question\
+            \ of the listing that has the same question_text and question_type, when\
+            \ the listing and the request each have only one such question, and otherwise\
+            \ with a question of the listing that has the same values in all the fields\
+            \ but question_id and add_on_price; a matched question passed without\
+            \ add_on_price keeps its price, and add_on_price null removes the price.\
+            \ An empty array in product.update turns off the personalization of the\
+            \ listing."
           items:
             $ref: '#/components/schemas/ProductAdd_personalization_questions_inner'
           maxItems: 5
-          minItems: 1
           type: array
         external_product_link:
           description: External product link
@@ -41283,13 +41310,13 @@ components:
           - name: name
             id: id
             label: label
-            position: 7
+            position: 4
             type: type
             url: url
           - name: name
             id: id
             label: label
-            position: 7
+            position: 4
             type: type
             url: url
           visible: visible
@@ -41347,12 +41374,14 @@ components:
           length: 1.0246457001441578
           tax_class_id: tax_class_id
           lang_id: lang_id
+          min_order_quantity: 7
           url: url
           special_price: 6.027456183070403
           width: 1.4894159098541704
           cross_sell_products_ids:
           - cross_sell_products_ids
           - cross_sell_products_ids
+          max_order_quantity: 1
           backorder_status: backorder_status
           categories_ids:
           - categories_ids
@@ -41379,13 +41408,13 @@ components:
           - name: name
             id: id
             label: label
-            position: 7
+            position: 4
             type: type
             url: url
           - name: name
             id: id
             label: label
-            position: 7
+            position: 4
             type: type
             url: url
           visible: visible
@@ -41443,12 +41472,14 @@ components:
           length: 1.0246457001441578
           tax_class_id: tax_class_id
           lang_id: lang_id
+          min_order_quantity: 7
           url: url
           special_price: 6.027456183070403
           width: 1.4894159098541704
           cross_sell_products_ids:
           - cross_sell_products_ids
           - cross_sell_products_ids
+          max_order_quantity: 1
           backorder_status: backorder_status
           categories_ids:
           - categories_ids
@@ -41475,13 +41506,13 @@ components:
           - name: name
             id: id
             label: label
-            position: 7
+            position: 4
             type: type
             url: url
           - name: name
             id: id
             label: label
-            position: 7
+            position: 4
             type: type
             url: url
           visible: visible
@@ -41539,12 +41570,14 @@ components:
           length: 1.0246457001441578
           tax_class_id: tax_class_id
           lang_id: lang_id
+          min_order_quantity: 7
           url: url
           special_price: 6.027456183070403
           width: 1.4894159098541704
           cross_sell_products_ids:
           - cross_sell_products_ids
           - cross_sell_products_ids
+          max_order_quantity: 1
           backorder_status: backorder_status
           categories_ids:
           - categories_ids
@@ -41571,13 +41604,13 @@ components:
           - name: name
             id: id
             label: label
-            position: 7
+            position: 4
             type: type
             url: url
           - name: name
             id: id
             label: label
-            position: 7
+            position: 4
             type: type
             url: url
           visible: visible
@@ -41635,12 +41668,14 @@ components:
           length: 1.0246457001441578
           tax_class_id: tax_class_id
           lang_id: lang_id
+          min_order_quantity: 7
           url: url
           special_price: 6.027456183070403
           width: 1.4894159098541704
           cross_sell_products_ids:
           - cross_sell_products_ids
           - cross_sell_products_ids
+          max_order_quantity: 1
           backorder_status: backorder_status
           categories_ids:
           - categories_ids
@@ -41667,13 +41702,13 @@ components:
           - name: name
             id: id
             label: label
-            position: 7
+            position: 4
             type: type
             url: url
           - name: name
             id: id
             label: label
-            position: 7
+            position: 4
             type: type
             url: url
           visible: visible
@@ -41731,12 +41766,14 @@ components:
           length: 1.0246457001441578
           tax_class_id: tax_class_id
           lang_id: lang_id
+          min_order_quantity: 7
           url: url
           special_price: 6.027456183070403
           width: 1.4894159098541704
           cross_sell_products_ids:
           - cross_sell_products_ids
           - cross_sell_products_ids
+          max_order_quantity: 1
           backorder_status: backorder_status
           categories_ids:
           - categories_ids
@@ -45360,7 +45397,7 @@ components:
           type: number
           name: cost_price
         special_price:
-          description: Specifies variant's model that has to be added
+          description: Defines new product's variant special price
           example: 56.9
           type: number
           name: special_price
@@ -45640,7 +45677,7 @@ components:
           images:
           - name: name
             label: label
-            position: 1
+            position: 5
             type: type
             url: url
           product_images_ids:
@@ -45693,11 +45730,13 @@ components:
           length: 2.027123023002322
           tax_class_id: tax_class_id
           lang_id: lang_id
+          min_order_quantity: 7
           special_price: 5.962133916683182
           width: 9.301444243932576
           cross_sell_products_ids:
           - cross_sell_products_ids
           - cross_sell_products_ids
+          max_order_quantity: 1
           categories_ids:
           - categories_ids
           - categories_ids
@@ -45723,7 +45762,7 @@ components:
           images:
           - name: name
             label: label
-            position: 1
+            position: 5
             type: type
             url: url
           product_images_ids:
@@ -45776,11 +45815,13 @@ components:
           length: 2.027123023002322
           tax_class_id: tax_class_id
           lang_id: lang_id
+          min_order_quantity: 7
           special_price: 5.962133916683182
           width: 9.301444243932576
           cross_sell_products_ids:
           - cross_sell_products_ids
           - cross_sell_products_ids
+          max_order_quantity: 1
           categories_ids:
           - categories_ids
           - categories_ids
@@ -45806,7 +45847,7 @@ components:
           images:
           - name: name
             label: label
-            position: 1
+            position: 5
             type: type
             url: url
           product_images_ids:
@@ -45859,11 +45900,13 @@ components:
           length: 2.027123023002322
           tax_class_id: tax_class_id
           lang_id: lang_id
+          min_order_quantity: 7
           special_price: 5.962133916683182
           width: 9.301444243932576
           cross_sell_products_ids:
           - cross_sell_products_ids
           - cross_sell_products_ids
+          max_order_quantity: 1
           categories_ids:
           - categories_ids
           - categories_ids
@@ -45889,7 +45932,7 @@ components:
           images:
           - name: name
             label: label
-            position: 1
+            position: 5
             type: type
             url: url
           product_images_ids:
@@ -45942,11 +45985,13 @@ components:
           length: 2.027123023002322
           tax_class_id: tax_class_id
           lang_id: lang_id
+          min_order_quantity: 7
           special_price: 5.962133916683182
           width: 9.301444243932576
           cross_sell_products_ids:
           - cross_sell_products_ids
           - cross_sell_products_ids
+          max_order_quantity: 1
           categories_ids:
           - categories_ids
           - categories_ids
@@ -45972,7 +46017,7 @@ components:
           images:
           - name: name
             label: label
-            position: 1
+            position: 5
             type: type
             url: url
           product_images_ids:
@@ -46025,11 +46070,13 @@ components:
           length: 2.027123023002322
           tax_class_id: tax_class_id
           lang_id: lang_id
+          min_order_quantity: 7
           special_price: 5.962133916683182
           width: 9.301444243932576
           cross_sell_products_ids:
           - cross_sell_products_ids
           - cross_sell_products_ids
+          max_order_quantity: 1
           categories_ids:
           - categories_ids
           - categories_ids
@@ -46131,9 +46178,11 @@ components:
         lang_id: 3
         prices_inc_tax: true
         unit_price: 10.5
+        min_order_quantity: 1
         measure_unit: Piece
         special_price: 56.9
         width: 56.12
+        max_order_quantity: 1
         backorder_status: "true"
         warehouse_id: "1"
       properties:
@@ -46295,6 +46344,18 @@ components:
           example: 4
           type: number
           name: reduce_quantity
+        min_order_quantity:
+          description: "The minimum quantity an order must contain, to be eligible\
+            \ to purchase this product."
+          example: 1
+          type: number
+          name: min_order_quantity
+        max_order_quantity:
+          description: The maximum quantity an order can contain when purchasing the
+            product.
+          example: 1
+          type: number
+          name: max_order_quantity
         prices_inc_tax:
           default: false
           description: Indicates whether prices include tax.
@@ -46498,12 +46559,12 @@ components:
           images:
           - name: name
             label: label
-            position: 1
+            position: 5
             type: type
             url: url
           - name: name
             label: label
-            position: 1
+            position: 5
             type: type
             url: url
           product_images_ids:
@@ -46551,11 +46612,13 @@ components:
           length: 7.386281948385884
           tax_class_id: tax_class_id
           lang_id: lang_id
+          min_order_quantity: 1
           special_price: 6.027456183070403
           width: 1.2315135367772556
           cross_sell_products_ids:
           - cross_sell_products_ids
           - cross_sell_products_ids
+          max_order_quantity: 1
           backorder_status: backorder_status
           categories_ids:
           - categories_ids
@@ -46577,12 +46640,12 @@ components:
           images:
           - name: name
             label: label
-            position: 1
+            position: 5
             type: type
             url: url
           - name: name
             label: label
-            position: 1
+            position: 5
             type: type
             url: url
           product_images_ids:
@@ -46630,11 +46693,13 @@ components:
           length: 7.386281948385884
           tax_class_id: tax_class_id
           lang_id: lang_id
+          min_order_quantity: 1
           special_price: 6.027456183070403
           width: 1.2315135367772556
           cross_sell_products_ids:
           - cross_sell_products_ids
           - cross_sell_products_ids
+          max_order_quantity: 1
           backorder_status: backorder_status
           categories_ids:
           - categories_ids
@@ -46656,12 +46721,12 @@ components:
           images:
           - name: name
             label: label
-            position: 1
+            position: 5
             type: type
             url: url
           - name: name
             label: label
-            position: 1
+            position: 5
             type: type
             url: url
           product_images_ids:
@@ -46709,11 +46774,13 @@ components:
           length: 7.386281948385884
           tax_class_id: tax_class_id
           lang_id: lang_id
+          min_order_quantity: 1
           special_price: 6.027456183070403
           width: 1.2315135367772556
           cross_sell_products_ids:
           - cross_sell_products_ids
           - cross_sell_products_ids
+          max_order_quantity: 1
           backorder_status: backorder_status
           categories_ids:
           - categories_ids
@@ -46735,12 +46802,12 @@ components:
           images:
           - name: name
             label: label
-            position: 1
+            position: 5
             type: type
             url: url
           - name: name
             label: label
-            position: 1
+            position: 5
             type: type
             url: url
           product_images_ids:
@@ -46788,11 +46855,13 @@ components:
           length: 7.386281948385884
           tax_class_id: tax_class_id
           lang_id: lang_id
+          min_order_quantity: 1
           special_price: 6.027456183070403
           width: 1.2315135367772556
           cross_sell_products_ids:
           - cross_sell_products_ids
           - cross_sell_products_ids
+          max_order_quantity: 1
           backorder_status: backorder_status
           categories_ids:
           - categories_ids
@@ -46814,12 +46883,12 @@ components:
           images:
           - name: name
             label: label
-            position: 1
+            position: 5
             type: type
             url: url
           - name: name
             label: label
-            position: 1
+            position: 5
             type: type
             url: url
           product_images_ids:
@@ -46867,11 +46936,13 @@ components:
           length: 7.386281948385884
           tax_class_id: tax_class_id
           lang_id: lang_id
+          min_order_quantity: 1
           special_price: 6.027456183070403
           width: 1.2315135367772556
           cross_sell_products_ids:
           - cross_sell_products_ids
           - cross_sell_products_ids
+          max_order_quantity: 1
           backorder_status: backorder_status
           categories_ids:
           - categories_ids
@@ -54746,35 +54817,6 @@ components:
           type: number
         auto_accept_price:
           type: number
-    ProductAdd_personalization_details:
-      description: "<strong>Deprecated.</strong> Use <strong>personalization_questions</strong>\
-        \ instead for setting personalization questions. Defines legacy personalization\
-        \ settings for the listing. To enable personalization, is_personalizable must\
-        \ be set to true. When enabled, additional fields may be used to configure\
-        \ the personalization experience, including whether it is required (personalization_is_required),\
-        \ the maximum character limit (personalization_char_count_max), and buyer\
-        \ instructions (personalization_instructions). All related fields are only\
-        \ applicable if personalization is enabled."
-      example:
-        personalization_instructions: personalization_instructions
-        is_personalizable: true
-        personalization_is_required: true
-        personalization_char_count_max: 3
-      properties:
-        is_personalizable:
-          type: boolean
-        personalization_is_required:
-          type: boolean
-        personalization_char_count_max:
-          type: integer
-          minValue: 1
-          maxValue: 1024
-        personalization_instructions:
-          maxLength: 256
-          minLength: 1
-          type: string
-      required:
-      - is_personalizable
     ProductAdd_personalization_questions_inner:
       example:
         question_text: question_text
@@ -54787,8 +54829,8 @@ components:
         - options
         - options
         required: true
-        max_allowed_characters: 713
-        max_allowed_files: 2
+        max_allowed_characters: 364
+        max_allowed_files: 7
       properties:
         question_text:
           maxLength: 45
@@ -54797,6 +54839,7 @@ components:
         instructions:
           maxLength: 120
           minLength: 1
+          nullable: true
           type: string
         question_type:
           enum:
@@ -54853,7 +54896,7 @@ components:
       - value
     ProductAddBatch_payload_inner_sales_tax:
       example:
-        tax_percent: 0.7457744773683765
+        tax_percent: 0.4965218492984954
         taxable: true
       properties:
         tax_percent:
@@ -54865,7 +54908,7 @@ components:
       example:
         name: name
         label: label
-        position: 1
+        position: 5
         type: type
         url: url
       properties:
@@ -54895,17 +54938,17 @@ components:
         is_free_shipping: true
         sku: sku
         barcode: barcode
-        height: 6.84685269835264
+        height: 1.1730742509559433
         manufacturer_id: manufacturer_id
         images:
         - name: name
           label: label
-          position: 1
+          position: 5
           type: type
           url: url
         - name: name
           label: label
-          position: 1
+          position: 5
           type: type
           url: url
         visible: visible
@@ -54928,7 +54971,7 @@ components:
         - stores_ids
         upc: upc
         listing_type: listing_type
-        weight: 1.2315135367772556
+        weight: 1.4894159098541704
         mpn: mpn
         external_product_link: external_product_link
         avail_from: avail_from
@@ -54977,21 +55020,23 @@ components:
         manage_stock: true
         gtin: gtin
         quantity: 7.386281948385884
-        length: 1.0246457001441578
+        length: 6.84685269835264
         tax_class_id: tax_class_id
         lang_id: lang_id
+        min_order_quantity: 1
         url: url
         buyitnow_price: 3.616076749251911
         product_type: product_type
         sales_tax:
-          tax_percent: 0.7457744773683765
+          tax_percent: 0.4965218492984954
           taxable: true
         special_price: 5.962133916683182
-        width: 1.4894159098541704
+        width: 7.457744773683766
         cross_sell_products_ids:
         - cross_sell_products_ids
         - cross_sell_products_ids
         asin: asin
+        max_order_quantity: 1
         categories_ids:
         - categories_ids
         - categories_ids
@@ -55054,6 +55099,10 @@ components:
           type: number
         manage_stock:
           type: boolean
+        min_order_quantity:
+          type: integer
+        max_order_quantity:
+          type: integer
         product_type:
           type: string
         marketplace_item_properties:
@@ -55208,7 +55257,7 @@ components:
         name: name
         id: id
         label: label
-        position: 7
+        position: 4
         type: type
         url: url
       properties:
@@ -55248,13 +55297,13 @@ components:
         - name: name
           id: id
           label: label
-          position: 7
+          position: 4
           type: type
           url: url
         - name: name
           id: id
           label: label
-          position: 7
+          position: 4
           type: type
           url: url
         visible: visible
@@ -55312,12 +55361,14 @@ components:
         length: 1.0246457001441578
         tax_class_id: tax_class_id
         lang_id: lang_id
+        min_order_quantity: 7
         url: url
         special_price: 6.027456183070403
         width: 1.4894159098541704
         cross_sell_products_ids:
         - cross_sell_products_ids
         - cross_sell_products_ids
+        max_order_quantity: 1
         backorder_status: backorder_status
         categories_ids:
         - categories_ids
@@ -55399,6 +55450,10 @@ components:
           type: string
         manage_stock:
           type: boolean
+        min_order_quantity:
+          type: integer
+        max_order_quantity:
+          type: integer
         in_stock:
           type: boolean
         backorder_status:
@@ -55591,7 +55646,7 @@ components:
         images:
         - name: name
           label: label
-          position: 1
+          position: 5
           type: type
           url: url
         product_images_ids:
@@ -55644,11 +55699,13 @@ components:
         length: 2.027123023002322
         tax_class_id: tax_class_id
         lang_id: lang_id
+        min_order_quantity: 7
         special_price: 5.962133916683182
         width: 9.301444243932576
         cross_sell_products_ids:
         - cross_sell_products_ids
         - cross_sell_products_ids
+        max_order_quantity: 1
         categories_ids:
         - categories_ids
         - categories_ids
@@ -55729,6 +55786,10 @@ components:
           type: number
         manage_stock:
           type: boolean
+        min_order_quantity:
+          type: integer
+        max_order_quantity:
+          type: integer
         in_stock:
           type: boolean
         store_id:
@@ -55835,12 +55896,12 @@ components:
         images:
         - name: name
           label: label
-          position: 1
+          position: 5
           type: type
           url: url
         - name: name
           label: label
-          position: 1
+          position: 5
           type: type
           url: url
         product_images_ids:
@@ -55888,11 +55949,13 @@ components:
         length: 7.386281948385884
         tax_class_id: tax_class_id
         lang_id: lang_id
+        min_order_quantity: 1
         special_price: 6.027456183070403
         width: 1.2315135367772556
         cross_sell_products_ids:
         - cross_sell_products_ids
         - cross_sell_products_ids
+        max_order_quantity: 1
         backorder_status: backorder_status
         categories_ids:
         - categories_ids
@@ -55977,6 +56040,10 @@ components:
           type: boolean
         manage_stock:
           type: boolean
+        min_order_quantity:
+          type: integer
+        max_order_quantity:
+          type: integer
         is_free_shipping:
           type: boolean
         seo_url:

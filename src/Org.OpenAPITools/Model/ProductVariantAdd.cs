@@ -57,7 +57,7 @@ namespace Org.OpenAPITools.Model
         /// <param name="price">Defines new product&#39;s variant price.</param>
         /// <param name="oldPrice">Defines product&#39;s old price.</param>
         /// <param name="costPrice">Defines new product&#39;s cost price.</param>
-        /// <param name="specialPrice">Specifies variant&#39;s model that has to be added.</param>
+        /// <param name="specialPrice">Defines new product&#39;s variant special price.</param>
         /// <param name="spriceCreate">Defines the date of special price creation.</param>
         /// <param name="spriceModified">Defines the date of special price modification.</param>
         /// <param name="spriceExpire">Defines the term of special price offer duration.</param>
@@ -343,9 +343,9 @@ namespace Org.OpenAPITools.Model
         public decimal CostPrice { get; set; }
 
         /// <summary>
-        /// Specifies variant&#39;s model that has to be added
+        /// Defines new product&#39;s variant special price
         /// </summary>
-        /// <value>Specifies variant&#39;s model that has to be added</value>
+        /// <value>Defines new product&#39;s variant special price</value>
         /*
         <example>56.9</example>
         */

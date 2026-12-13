@@ -31,6 +31,8 @@ Name | Type | Description | Notes
 **WarehouseId** | **string** |  | [optional] 
 **Quantity** | **decimal** |  | [optional] 
 **ManageStock** | **bool** |  | [optional] 
+**MinOrderQuantity** | **int** |  | [optional] 
+**MaxOrderQuantity** | **int** |  | [optional] 
 **InStock** | **bool** |  | [optional] 
 **StoreId** | **string** |  | [optional] 
 **LangId** | **string** |  | [optional] 

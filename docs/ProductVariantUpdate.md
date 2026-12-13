@@ -32,6 +32,8 @@ Name | Type | Description | Notes
 **Quantity** | **decimal** | Defines new products&#39; variants quantity. Effective only when manage_stock is true — otherwise the value is ignored. To enable stock tracking and set a quantity in one call, pass manage_stock&#x3D;true together with quantity. | [optional] 
 **IncreaseQuantity** | **decimal** | Defines the incremental changes in product quantity. Effective only when manage_stock is true — otherwise the value is ignored. | [optional] [default to 0M]
 **ReduceQuantity** | **decimal** | Defines the decrement changes in product quantity. Effective only when manage_stock is true. | [optional] [default to 0M]
+**MinOrderQuantity** | **decimal** | The minimum quantity an order must contain, to be eligible to purchase this product. | [optional] 
+**MaxOrderQuantity** | **decimal** | The maximum quantity an order can contain when purchasing the product. | [optional] 
 **PricesIncTax** | **bool** | Indicates whether prices include tax. | [optional] [default to false]
 **Price** | **decimal** | Defines new product&#39;s variant price | [optional] 
 **SpecialPrice** | **decimal** | Defines new product&#39;s variant special price | [optional] 

@@ -21,7 +21,7 @@ Name | Type | Description | Notes
 **Price** | **decimal** | Defines new product&#39;s variant price | [optional] 
 **OldPrice** | **decimal** | Defines product&#39;s old price | [optional] 
 **CostPrice** | **decimal** | Defines new product&#39;s cost price | [optional] 
-**SpecialPrice** | **decimal** | Specifies variant&#39;s model that has to be added | [optional] 
+**SpecialPrice** | **decimal** | Defines new product&#39;s variant special price | [optional] 
 **SpriceCreate** | **string** | Defines the date of special price creation | [optional] 
 **SpriceModified** | **string** | Defines the date of special price modification | [optional] 
 **SpriceExpire** | **string** | Defines the term of special price offer duration | [optional] 

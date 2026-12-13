@@ -109,7 +109,7 @@ namespace Org.OpenAPITools.Model
         /// <summary>
         /// Gets or Sets Instructions
         /// </summary>
-        [DataMember(Name = "instructions", EmitDefaultValue = false)]
+        [DataMember(Name = "instructions", EmitDefaultValue = true)]
         public string Instructions { get; set; }
 
         /// <summary>

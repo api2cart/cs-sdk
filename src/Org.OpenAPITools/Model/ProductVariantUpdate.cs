@@ -63,6 +63,8 @@ namespace Org.OpenAPITools.Model
         /// <param name="quantity">Defines new products&#39; variants quantity. Effective only when manage_stock is true — otherwise the value is ignored. To enable stock tracking and set a quantity in one call, pass manage_stock&#x3D;true together with quantity..</param>
         /// <param name="increaseQuantity">Defines the incremental changes in product quantity. Effective only when manage_stock is true — otherwise the value is ignored. (default to 0M).</param>
         /// <param name="reduceQuantity">Defines the decrement changes in product quantity. Effective only when manage_stock is true. (default to 0M).</param>
+        /// <param name="minOrderQuantity">The minimum quantity an order must contain, to be eligible to purchase this product..</param>
+        /// <param name="maxOrderQuantity">The maximum quantity an order can contain when purchasing the product..</param>
         /// <param name="pricesIncTax">Indicates whether prices include tax. (default to false).</param>
         /// <param name="price">Defines new product&#39;s variant price.</param>
         /// <param name="specialPrice">Defines new product&#39;s variant special price.</param>
@@ -96,7 +98,7 @@ namespace Org.OpenAPITools.Model
         /// <param name="clearCache">Is cache clear required (default to true).</param>
         /// <param name="processingProfileId">The numeric ID of the processing profile (readiness state) for physical products in Etsy. You can find possible values in the \&quot;cart.info\&quot; API method response, in the field processing_profiles[]-&gt;readiness_state_id..</param>
         /// <param name="idempotencyKey">A unique identifier associated with a specific request. Repeated requests with the same &lt;strong&gt;idempotency_key&lt;/strong&gt; return a cached response without re-executing the business logic. &lt;strong&gt;Please note that the cache lifetime is 15 minutes.&lt;/strong&gt;.</param>
-        public ProductVariantUpdate(string id = default(string), string productId = default(string), string storeId = default(string), string langId = default(string), List<ProductVariantUpdateOptionsInner> options = default(List<ProductVariantUpdateOptionsInner>), string name = default(string), string description = default(string), string shortDescription = default(string), string model = default(string), string sku = default(string), string visible = default(string), string status = default(string), string backorderStatus = default(string), decimal lowStockThreshold = default(decimal), bool availableForSale = true, bool avail = true, bool isDefault = default(bool), bool isFreeShipping = default(bool), bool taxable = default(bool), string taxClassId = default(string), bool isVirtual = false, bool manageStock = default(bool), bool inStock = default(bool), string warehouseId = default(string), decimal reserveQuantity = default(decimal), decimal quantity = default(decimal), decimal increaseQuantity = 0M, decimal reduceQuantity = 0M, bool pricesIncTax = false, decimal price = default(decimal), decimal specialPrice = default(decimal), decimal retailPrice = default(decimal), decimal oldPrice = default(decimal), decimal costPrice = default(decimal), decimal fixedCostShippingPrice = default(decimal), string spriceCreate = default(string), string spriceExpire = default(string), List<ProductAddAdvancedPricesInner> advancedPrices = default(List<ProductAddAdvancedPricesInner>), string measureUnit = default(string), decimal unitPrice = default(decimal), decimal weight = 0M, string barcode = default(string), decimal width = default(decimal), string weightUnit = default(string), decimal height = default(decimal), decimal length = default(decimal), string gtin = default(string), string upc = default(string), string mpn = default(string), string ean = default(string), string isbn = default(string), string harmonizedSystemCode = default(string), string countryOfOrigin = default(string), string metaTitle = default(string), string metaDescription = default(string), string metaKeywords = default(string), string manufacturer = default(string), bool reindex = true, bool clearCache = true, int processingProfileId = default(int), string idempotencyKey = default(string))
+        public ProductVariantUpdate(string id = default(string), string productId = default(string), string storeId = default(string), string langId = default(string), List<ProductVariantUpdateOptionsInner> options = default(List<ProductVariantUpdateOptionsInner>), string name = default(string), string description = default(string), string shortDescription = default(string), string model = default(string), string sku = default(string), string visible = default(string), string status = default(string), string backorderStatus = default(string), decimal lowStockThreshold = default(decimal), bool availableForSale = true, bool avail = true, bool isDefault = default(bool), bool isFreeShipping = default(bool), bool taxable = default(bool), string taxClassId = default(string), bool isVirtual = false, bool manageStock = default(bool), bool inStock = default(bool), string warehouseId = default(string), decimal reserveQuantity = default(decimal), decimal quantity = default(decimal), decimal increaseQuantity = 0M, decimal reduceQuantity = 0M, decimal minOrderQuantity = default(decimal), decimal maxOrderQuantity = default(decimal), bool pricesIncTax = false, decimal price = default(decimal), decimal specialPrice = default(decimal), decimal retailPrice = default(decimal), decimal oldPrice = default(decimal), decimal costPrice = default(decimal), decimal fixedCostShippingPrice = default(decimal), string spriceCreate = default(string), string spriceExpire = default(string), List<ProductAddAdvancedPricesInner> advancedPrices = default(List<ProductAddAdvancedPricesInner>), string measureUnit = default(string), decimal unitPrice = default(decimal), decimal weight = 0M, string barcode = default(string), decimal width = default(decimal), string weightUnit = default(string), decimal height = default(decimal), decimal length = default(decimal), string gtin = default(string), string upc = default(string), string mpn = default(string), string ean = default(string), string isbn = default(string), string harmonizedSystemCode = default(string), string countryOfOrigin = default(string), string metaTitle = default(string), string metaDescription = default(string), string metaKeywords = default(string), string manufacturer = default(string), bool reindex = true, bool clearCache = true, int processingProfileId = default(int), string idempotencyKey = default(string))
         {
             this.Id = id;
             this.ProductId = productId;
@@ -126,6 +128,8 @@ namespace Org.OpenAPITools.Model
             this.Quantity = quantity;
             this.IncreaseQuantity = increaseQuantity;
             this.ReduceQuantity = reduceQuantity;
+            this.MinOrderQuantity = minOrderQuantity;
+            this.MaxOrderQuantity = maxOrderQuantity;
             this.PricesIncTax = pricesIncTax;
             this.Price = price;
             this.SpecialPrice = specialPrice;
@@ -437,6 +441,26 @@ namespace Org.OpenAPITools.Model
         */
         [DataMember(Name = "reduce_quantity", EmitDefaultValue = false)]
         public decimal ReduceQuantity { get; set; }
+
+        /// <summary>
+        /// The minimum quantity an order must contain, to be eligible to purchase this product.
+        /// </summary>
+        /// <value>The minimum quantity an order must contain, to be eligible to purchase this product.</value>
+        /*
+        <example>1</example>
+        */
+        [DataMember(Name = "min_order_quantity", EmitDefaultValue = false)]
+        public decimal MinOrderQuantity { get; set; }
+
+        /// <summary>
+        /// The maximum quantity an order can contain when purchasing the product.
+        /// </summary>
+        /// <value>The maximum quantity an order can contain when purchasing the product.</value>
+        /*
+        <example>1</example>
+        */
+        [DataMember(Name = "max_order_quantity", EmitDefaultValue = false)]
+        public decimal MaxOrderQuantity { get; set; }
 
         /// <summary>
         /// Indicates whether prices include tax.
@@ -801,6 +825,8 @@ namespace Org.OpenAPITools.Model
             sb.Append("  Quantity: ").Append(Quantity).Append("\n");
             sb.Append("  IncreaseQuantity: ").Append(IncreaseQuantity).Append("\n");
             sb.Append("  ReduceQuantity: ").Append(ReduceQuantity).Append("\n");
+            sb.Append("  MinOrderQuantity: ").Append(MinOrderQuantity).Append("\n");
+            sb.Append("  MaxOrderQuantity: ").Append(MaxOrderQuantity).Append("\n");
             sb.Append("  PricesIncTax: ").Append(PricesIncTax).Append("\n");
             sb.Append("  Price: ").Append(Price).Append("\n");
             sb.Append("  SpecialPrice: ").Append(SpecialPrice).Append("\n");

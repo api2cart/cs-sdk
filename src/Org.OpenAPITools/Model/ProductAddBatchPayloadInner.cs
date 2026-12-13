@@ -61,6 +61,8 @@ namespace Org.OpenAPITools.Model
         /// <param name="bestOffer">bestOffer.</param>
         /// <param name="quantity">quantity.</param>
         /// <param name="manageStock">manageStock.</param>
+        /// <param name="minOrderQuantity">minOrderQuantity.</param>
+        /// <param name="maxOrderQuantity">maxOrderQuantity.</param>
         /// <param name="productType">productType.</param>
         /// <param name="marketplaceItemProperties">marketplaceItemProperties.</param>
         /// <param name="specifics">specifics.</param>
@@ -109,7 +111,7 @@ namespace Org.OpenAPITools.Model
         /// <param name="images">images.</param>
         /// <param name="tags">tags.</param>
         /// <param name="files">files.</param>
-        public ProductAddBatchPayloadInner(string name = default(string), string description = default(string), string shortDescription = default(string), string sku = default(string), string model = default(string), string asin = default(string), string upc = default(string), string ean = default(string), string gtin = default(string), string mpn = default(string), string isbn = default(string), string barcode = default(string), decimal price = default(decimal), decimal oldPrice = default(decimal), decimal costPrice = default(decimal), decimal specialPrice = default(decimal), string spriceCreate = default(string), string spriceExpire = default(string), string availFrom = default(string), List<ProductAddBatchPayloadInnerAdvancedPricesInner> advancedPrices = default(List<ProductAddBatchPayloadInnerAdvancedPricesInner>), decimal fixedCostShippingPrice = default(decimal), decimal buyitnowPrice = default(decimal), decimal reservePrice = default(decimal), decimal bestOffer = default(decimal), decimal quantity = default(decimal), bool manageStock = default(bool), string productType = default(string), Object marketplaceItemProperties = default(Object), Object specifics = default(Object), bool isFreeShipping = default(bool), bool taxable = default(bool), string status = default(string), string condition = default(string), string conditionDescription = default(string), string visible = default(string), bool availableForView = default(bool), bool availableForSale = default(bool), bool isVirtual = default(bool), bool inStock = default(bool), string type = default(string), string listingType = default(string), string listingDuration = default(string), bool downloadable = default(bool), decimal weight = default(decimal), decimal length = default(decimal), decimal width = default(decimal), decimal height = default(decimal), string weightUnit = default(string), string dimensionsUnit = default(string), string storeId = default(string), string langId = default(string), string categoryId = default(string), string warehouseId = default(string), List<string> categoriesIds = default(List<string>), List<string> relatedProductsIds = default(List<string>), List<string> upSellProductsIds = default(List<string>), List<string> crossSellProductsIds = default(List<string>), List<string> storesIds = default(List<string>), string taxClassId = default(string), ProductAddBatchPayloadInnerSalesTax salesTax = default(ProductAddBatchPayloadInnerSalesTax), string metaTitle = default(string), string metaDescription = default(string), List<string> metaKeywords = default(List<string>), List<string> searchKeywords = default(List<string>), string harmonizedSystemCode = default(string), string url = default(string), string seoUrl = default(string), string externalProductLink = default(string), string manufacturer = default(string), string manufacturerId = default(string), string backorderStatus = default(string), List<ProductAddBatchPayloadInnerImagesInner> images = default(List<ProductAddBatchPayloadInnerImagesInner>), List<string> tags = default(List<string>), List<ProductAddFilesInner> files = default(List<ProductAddFilesInner>))
+        public ProductAddBatchPayloadInner(string name = default(string), string description = default(string), string shortDescription = default(string), string sku = default(string), string model = default(string), string asin = default(string), string upc = default(string), string ean = default(string), string gtin = default(string), string mpn = default(string), string isbn = default(string), string barcode = default(string), decimal price = default(decimal), decimal oldPrice = default(decimal), decimal costPrice = default(decimal), decimal specialPrice = default(decimal), string spriceCreate = default(string), string spriceExpire = default(string), string availFrom = default(string), List<ProductAddBatchPayloadInnerAdvancedPricesInner> advancedPrices = default(List<ProductAddBatchPayloadInnerAdvancedPricesInner>), decimal fixedCostShippingPrice = default(decimal), decimal buyitnowPrice = default(decimal), decimal reservePrice = default(decimal), decimal bestOffer = default(decimal), decimal quantity = default(decimal), bool manageStock = default(bool), int minOrderQuantity = default(int), int maxOrderQuantity = default(int), string productType = default(string), Object marketplaceItemProperties = default(Object), Object specifics = default(Object), bool isFreeShipping = default(bool), bool taxable = default(bool), string status = default(string), string condition = default(string), string conditionDescription = default(string), string visible = default(string), bool availableForView = default(bool), bool availableForSale = default(bool), bool isVirtual = default(bool), bool inStock = default(bool), string type = default(string), string listingType = default(string), string listingDuration = default(string), bool downloadable = default(bool), decimal weight = default(decimal), decimal length = default(decimal), decimal width = default(decimal), decimal height = default(decimal), string weightUnit = default(string), string dimensionsUnit = default(string), string storeId = default(string), string langId = default(string), string categoryId = default(string), string warehouseId = default(string), List<string> categoriesIds = default(List<string>), List<string> relatedProductsIds = default(List<string>), List<string> upSellProductsIds = default(List<string>), List<string> crossSellProductsIds = default(List<string>), List<string> storesIds = default(List<string>), string taxClassId = default(string), ProductAddBatchPayloadInnerSalesTax salesTax = default(ProductAddBatchPayloadInnerSalesTax), string metaTitle = default(string), string metaDescription = default(string), List<string> metaKeywords = default(List<string>), List<string> searchKeywords = default(List<string>), string harmonizedSystemCode = default(string), string url = default(string), string seoUrl = default(string), string externalProductLink = default(string), string manufacturer = default(string), string manufacturerId = default(string), string backorderStatus = default(string), List<ProductAddBatchPayloadInnerImagesInner> images = default(List<ProductAddBatchPayloadInnerImagesInner>), List<string> tags = default(List<string>), List<ProductAddFilesInner> files = default(List<ProductAddFilesInner>))
         {
             this.Name = name;
             this.Description = description;
@@ -137,6 +139,8 @@ namespace Org.OpenAPITools.Model
             this.BestOffer = bestOffer;
             this.Quantity = quantity;
             this.ManageStock = manageStock;
+            this.MinOrderQuantity = minOrderQuantity;
+            this.MaxOrderQuantity = maxOrderQuantity;
             this.ProductType = productType;
             this.MarketplaceItemProperties = marketplaceItemProperties;
             this.Specifics = specifics;
@@ -342,6 +346,18 @@ namespace Org.OpenAPITools.Model
         /// </summary>
         [DataMember(Name = "manage_stock", EmitDefaultValue = true)]
         public bool ManageStock { get; set; }
+
+        /// <summary>
+        /// Gets or Sets MinOrderQuantity
+        /// </summary>
+        [DataMember(Name = "min_order_quantity", EmitDefaultValue = false)]
+        public int MinOrderQuantity { get; set; }
+
+        /// <summary>
+        /// Gets or Sets MaxOrderQuantity
+        /// </summary>
+        [DataMember(Name = "max_order_quantity", EmitDefaultValue = false)]
+        public int MaxOrderQuantity { get; set; }
 
         /// <summary>
         /// Gets or Sets ProductType
@@ -665,6 +681,8 @@ namespace Org.OpenAPITools.Model
             sb.Append("  BestOffer: ").Append(BestOffer).Append("\n");
             sb.Append("  Quantity: ").Append(Quantity).Append("\n");
             sb.Append("  ManageStock: ").Append(ManageStock).Append("\n");
+            sb.Append("  MinOrderQuantity: ").Append(MinOrderQuantity).Append("\n");
+            sb.Append("  MaxOrderQuantity: ").Append(MaxOrderQuantity).Append("\n");
             sb.Append("  ProductType: ").Append(ProductType).Append("\n");
             sb.Append("  MarketplaceItemProperties: ").Append(MarketplaceItemProperties).Append("\n");
             sb.Append("  Specifics: ").Append(Specifics).Append("\n");

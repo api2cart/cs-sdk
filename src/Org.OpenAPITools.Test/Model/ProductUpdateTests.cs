@@ -902,15 +902,6 @@ namespace Org.OpenAPITools.Test.Model
         }
 
         /// <summary>
-        /// Test the property 'PersonalizationDetails'
-        /// </summary>
-        [Fact]
-        public void PersonalizationDetailsTest()
-        {
-            // TODO unit test for the property 'PersonalizationDetails'
-        }
-
-        /// <summary>
         /// Test the property 'PersonalizationQuestions'
         /// </summary>
         [Fact]

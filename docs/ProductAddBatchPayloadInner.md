@@ -30,6 +30,8 @@ Name | Type | Description | Notes
 **BestOffer** | **decimal** |  | [optional] 
 **Quantity** | **decimal** |  | [optional] 
 **ManageStock** | **bool** |  | [optional] 
+**MinOrderQuantity** | **int** |  | [optional] 
+**MaxOrderQuantity** | **int** |  | [optional] 
 **ProductType** | **string** |  | [optional] 
 **MarketplaceItemProperties** | **Object** |  | [optional] 
 **Specifics** | **Object** |  | [optional] 

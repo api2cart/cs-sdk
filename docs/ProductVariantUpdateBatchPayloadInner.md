@@ -41,6 +41,8 @@ Name | Type | Description | Notes
 **IsVirtual** | **bool** |  | [optional] 
 **Downloadable** | **bool** |  | [optional] 
 **ManageStock** | **bool** |  | [optional] 
+**MinOrderQuantity** | **int** |  | [optional] 
+**MaxOrderQuantity** | **int** |  | [optional] 
 **IsFreeShipping** | **bool** |  | [optional] 
 **SeoUrl** | **string** |  | [optional] 
 **MetaTitle** | **string** |  | [optional] 

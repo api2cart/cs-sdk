@@ -39,6 +39,8 @@ Name | Type | Description | Notes
 **DimensionsUnit** | **string** |  | [optional] 
 **WeightUnit** | **string** |  | [optional] 
 **ManageStock** | **bool** |  | [optional] 
+**MinOrderQuantity** | **int** |  | [optional] 
+**MaxOrderQuantity** | **int** |  | [optional] 
 **InStock** | **bool** |  | [optional] 
 **BackorderStatus** | **string** |  | [optional] 
 **IsFreeShipping** | **bool** |  | [optional] 
