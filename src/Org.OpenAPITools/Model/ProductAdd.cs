@@ -62,7 +62,7 @@ namespace Org.OpenAPITools.Model
         /// <param name="storesIds">Assign product to the stores that is specified by comma-separated stores&#39; id.</param>
         /// <param name="langId">Language id.</param>
         /// <param name="oldPrice">Defines product&#39;s old price.</param>
-        /// <param name="specialPrice">Defines product&#39;s special price that has to be added.</param>
+        /// <param name="specialPrice">Defines product&#39;s special price that has to be added.&lt;br/&gt;On Squarespace, 0 and a value that rounds to 0 at the precision of the store currency are skipped with a warning.</param>
         /// <param name="wholesalePrice">This parameter is deprecated. Please use the &lt;strong&gt;old_price&lt;/strong&gt; parameter instead..</param>
         /// <param name="costPrice">Defines new product&#39;s cost price.</param>
         /// <param name="fixedCostShippingPrice">Specifies product&#39;s fixed cost shipping price.</param>
@@ -550,9 +550,9 @@ namespace Org.OpenAPITools.Model
         public decimal OldPrice { get; set; }
 
         /// <summary>
-        /// Defines product&#39;s special price that has to be added
+        /// Defines product&#39;s special price that has to be added.&lt;br/&gt;On Squarespace, 0 and a value that rounds to 0 at the precision of the store currency are skipped with a warning
         /// </summary>
-        /// <value>Defines product&#39;s special price that has to be added</value>
+        /// <value>Defines product&#39;s special price that has to be added.&lt;br/&gt;On Squarespace, 0 and a value that rounds to 0 at the precision of the store currency are skipped with a warning</value>
         /*
         <example>56.9</example>
         */

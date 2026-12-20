@@ -298,6 +298,33 @@ namespace Org.OpenAPITools.Api
         /// <returns>ApiResponse of AttributeAdd200Response</returns>
         ApiResponse<AttributeAdd200Response> OrderInvoiceAddWithHttpInfo(OrderInvoiceAdd orderInvoiceAdd, int operationIndex = 0);
         /// <summary>
+        /// order.invoice.delete
+        /// </summary>
+        /// <remarks>
+        /// Delete an invoice of the order, the one order.invoice.list gives. Only what the store itself allows to delete is deleted: what the method deletes on a platform and when the store refuses it are given in the description of the method for that platform.
+        /// </remarks>
+        /// <exception cref="Org.OpenAPITools.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">Defines the invoice to delete, specified by the id order.invoice.list gives</param>
+        /// <param name="orderId">Defines the order of the invoice</param>
+        /// <param name="storeId">Defines the store of the invoice. When not specified, the invoice is deleted whatever store it belongs to (optional)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <returns>AttributeValueDelete200Response</returns>
+        AttributeValueDelete200Response OrderInvoiceDelete(string id, string orderId, string? storeId = default(string?), int operationIndex = 0);
+
+        /// <summary>
+        /// order.invoice.delete
+        /// </summary>
+        /// <remarks>
+        /// Delete an invoice of the order, the one order.invoice.list gives. Only what the store itself allows to delete is deleted: what the method deletes on a platform and when the store refuses it are given in the description of the method for that platform.
+        /// </remarks>
+        /// <exception cref="Org.OpenAPITools.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">Defines the invoice to delete, specified by the id order.invoice.list gives</param>
+        /// <param name="orderId">Defines the order of the invoice</param>
+        /// <param name="storeId">Defines the store of the invoice. When not specified, the invoice is deleted whatever store it belongs to (optional)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <returns>ApiResponse of AttributeValueDelete200Response</returns>
+        ApiResponse<AttributeValueDelete200Response> OrderInvoiceDeleteWithHttpInfo(string id, string orderId, string? storeId = default(string?), int operationIndex = 0);
+        /// <summary>
         /// order.invoice.list
         /// </summary>
         /// <remarks>
@@ -1233,6 +1260,35 @@ namespace Org.OpenAPITools.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (AttributeAdd200Response)</returns>
         System.Threading.Tasks.Task<ApiResponse<AttributeAdd200Response>> OrderInvoiceAddWithHttpInfoAsync(OrderInvoiceAdd orderInvoiceAdd, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        /// <summary>
+        /// order.invoice.delete
+        /// </summary>
+        /// <remarks>
+        /// Delete an invoice of the order, the one order.invoice.list gives. Only what the store itself allows to delete is deleted: what the method deletes on a platform and when the store refuses it are given in the description of the method for that platform.
+        /// </remarks>
+        /// <exception cref="Org.OpenAPITools.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">Defines the invoice to delete, specified by the id order.invoice.list gives</param>
+        /// <param name="orderId">Defines the order of the invoice</param>
+        /// <param name="storeId">Defines the store of the invoice. When not specified, the invoice is deleted whatever store it belongs to (optional)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of AttributeValueDelete200Response</returns>
+        System.Threading.Tasks.Task<AttributeValueDelete200Response> OrderInvoiceDeleteAsync(string id, string orderId, string? storeId = default(string?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+
+        /// <summary>
+        /// order.invoice.delete
+        /// </summary>
+        /// <remarks>
+        /// Delete an invoice of the order, the one order.invoice.list gives. Only what the store itself allows to delete is deleted: what the method deletes on a platform and when the store refuses it are given in the description of the method for that platform.
+        /// </remarks>
+        /// <exception cref="Org.OpenAPITools.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">Defines the invoice to delete, specified by the id order.invoice.list gives</param>
+        /// <param name="orderId">Defines the order of the invoice</param>
+        /// <param name="storeId">Defines the store of the invoice. When not specified, the invoice is deleted whatever store it belongs to (optional)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (AttributeValueDelete200Response)</returns>
+        System.Threading.Tasks.Task<ApiResponse<AttributeValueDelete200Response>> OrderInvoiceDeleteWithHttpInfoAsync(string id, string orderId, string? storeId = default(string?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
         /// <summary>
         /// order.invoice.list
         /// </summary>
@@ -3835,6 +3891,201 @@ namespace Org.OpenAPITools.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("OrderInvoiceAdd", localVarResponse);
+                if (_exception != null)
+                {
+                    throw _exception;
+                }
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// order.invoice.delete Delete an invoice of the order, the one order.invoice.list gives. Only what the store itself allows to delete is deleted: what the method deletes on a platform and when the store refuses it are given in the description of the method for that platform.
+        /// </summary>
+        /// <exception cref="Org.OpenAPITools.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">Defines the invoice to delete, specified by the id order.invoice.list gives</param>
+        /// <param name="orderId">Defines the order of the invoice</param>
+        /// <param name="storeId">Defines the store of the invoice. When not specified, the invoice is deleted whatever store it belongs to (optional)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <returns>AttributeValueDelete200Response</returns>
+        public AttributeValueDelete200Response OrderInvoiceDelete(string id, string orderId, string? storeId = default(string?), int operationIndex = 0)
+        {
+            Org.OpenAPITools.Client.ApiResponse<AttributeValueDelete200Response> localVarResponse = OrderInvoiceDeleteWithHttpInfo(id, orderId, storeId);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// order.invoice.delete Delete an invoice of the order, the one order.invoice.list gives. Only what the store itself allows to delete is deleted: what the method deletes on a platform and when the store refuses it are given in the description of the method for that platform.
+        /// </summary>
+        /// <exception cref="Org.OpenAPITools.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">Defines the invoice to delete, specified by the id order.invoice.list gives</param>
+        /// <param name="orderId">Defines the order of the invoice</param>
+        /// <param name="storeId">Defines the store of the invoice. When not specified, the invoice is deleted whatever store it belongs to (optional)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <returns>ApiResponse of AttributeValueDelete200Response</returns>
+        public Org.OpenAPITools.Client.ApiResponse<AttributeValueDelete200Response> OrderInvoiceDeleteWithHttpInfo(string id, string orderId, string? storeId = default(string?), int operationIndex = 0)
+        {
+            // verify the required parameter 'id' is set
+            if (id == null)
+            {
+                throw new Org.OpenAPITools.Client.ApiException(400, "Missing required parameter 'id' when calling OrderApi->OrderInvoiceDelete");
+            }
+
+            // verify the required parameter 'orderId' is set
+            if (orderId == null)
+            {
+                throw new Org.OpenAPITools.Client.ApiException(400, "Missing required parameter 'orderId' when calling OrderApi->OrderInvoiceDelete");
+            }
+
+            Org.OpenAPITools.Client.RequestOptions localVarRequestOptions = new Org.OpenAPITools.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = Org.OpenAPITools.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            var localVarMultipartFormData = localVarContentType == "multipart/form-data";
+            if (localVarContentType != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+            }
+
+            var localVarAccept = Org.OpenAPITools.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+            }
+
+            localVarRequestOptions.QueryParameters.Add(Org.OpenAPITools.Client.ClientUtils.ParameterToMultiMap("", "id", id));
+            localVarRequestOptions.QueryParameters.Add(Org.OpenAPITools.Client.ClientUtils.ParameterToMultiMap("", "order_id", orderId));
+            if (storeId != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(Org.OpenAPITools.Client.ClientUtils.ParameterToMultiMap("", "store_id", storeId));
+            }
+
+            localVarRequestOptions.Operation = "OrderApi.OrderInvoiceDelete";
+            localVarRequestOptions.OperationIndex = operationIndex;
+
+            // authentication (StoreKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("x-store-key")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-store-key", this.Configuration.GetApiKeyWithPrefix("x-store-key"));
+            }
+            // authentication (ApiKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("x-api-key")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", this.Configuration.GetApiKeyWithPrefix("x-api-key"));
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Delete<AttributeValueDelete200Response>("/order.invoice.delete.json", localVarRequestOptions, this.Configuration);
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("OrderInvoiceDelete", localVarResponse);
+                if (_exception != null)
+                {
+                    throw _exception;
+                }
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// order.invoice.delete Delete an invoice of the order, the one order.invoice.list gives. Only what the store itself allows to delete is deleted: what the method deletes on a platform and when the store refuses it are given in the description of the method for that platform.
+        /// </summary>
+        /// <exception cref="Org.OpenAPITools.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">Defines the invoice to delete, specified by the id order.invoice.list gives</param>
+        /// <param name="orderId">Defines the order of the invoice</param>
+        /// <param name="storeId">Defines the store of the invoice. When not specified, the invoice is deleted whatever store it belongs to (optional)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of AttributeValueDelete200Response</returns>
+        public async System.Threading.Tasks.Task<AttributeValueDelete200Response> OrderInvoiceDeleteAsync(string id, string orderId, string? storeId = default(string?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        {
+            Org.OpenAPITools.Client.ApiResponse<AttributeValueDelete200Response> localVarResponse = await OrderInvoiceDeleteWithHttpInfoAsync(id, orderId, storeId, operationIndex, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// order.invoice.delete Delete an invoice of the order, the one order.invoice.list gives. Only what the store itself allows to delete is deleted: what the method deletes on a platform and when the store refuses it are given in the description of the method for that platform.
+        /// </summary>
+        /// <exception cref="Org.OpenAPITools.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">Defines the invoice to delete, specified by the id order.invoice.list gives</param>
+        /// <param name="orderId">Defines the order of the invoice</param>
+        /// <param name="storeId">Defines the store of the invoice. When not specified, the invoice is deleted whatever store it belongs to (optional)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (AttributeValueDelete200Response)</returns>
+        public async System.Threading.Tasks.Task<Org.OpenAPITools.Client.ApiResponse<AttributeValueDelete200Response>> OrderInvoiceDeleteWithHttpInfoAsync(string id, string orderId, string? storeId = default(string?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        {
+            // verify the required parameter 'id' is set
+            if (id == null)
+            {
+                throw new Org.OpenAPITools.Client.ApiException(400, "Missing required parameter 'id' when calling OrderApi->OrderInvoiceDelete");
+            }
+
+            // verify the required parameter 'orderId' is set
+            if (orderId == null)
+            {
+                throw new Org.OpenAPITools.Client.ApiException(400, "Missing required parameter 'orderId' when calling OrderApi->OrderInvoiceDelete");
+            }
+
+
+            Org.OpenAPITools.Client.RequestOptions localVarRequestOptions = new Org.OpenAPITools.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = Org.OpenAPITools.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+            }
+
+            var localVarAccept = Org.OpenAPITools.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+            }
+
+            localVarRequestOptions.QueryParameters.Add(Org.OpenAPITools.Client.ClientUtils.ParameterToMultiMap("", "id", id));
+            localVarRequestOptions.QueryParameters.Add(Org.OpenAPITools.Client.ClientUtils.ParameterToMultiMap("", "order_id", orderId));
+            if (storeId != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(Org.OpenAPITools.Client.ClientUtils.ParameterToMultiMap("", "store_id", storeId));
+            }
+
+            localVarRequestOptions.Operation = "OrderApi.OrderInvoiceDelete";
+            localVarRequestOptions.OperationIndex = operationIndex;
+
+            // authentication (StoreKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("x-store-key")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-store-key", this.Configuration.GetApiKeyWithPrefix("x-store-key"));
+            }
+            // authentication (ApiKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("x-api-key")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", this.Configuration.GetApiKeyWithPrefix("x-api-key"));
+            }
+
+            // make the HTTP request
+            var localVarResponse = await this.AsynchronousClient.DeleteAsync<AttributeValueDelete200Response>("/order.invoice.delete.json", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("OrderInvoiceDelete", localVarResponse);
                 if (_exception != null)
                 {
                     throw _exception;

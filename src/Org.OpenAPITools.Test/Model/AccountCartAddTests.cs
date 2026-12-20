@@ -884,6 +884,15 @@ namespace Org.OpenAPITools.Test.Model
         }
 
         /// <summary>
+        /// Test the property 'ShopifyRefreshToken'
+        /// </summary>
+        [Fact]
+        public void ShopifyRefreshTokenTest()
+        {
+            // TODO unit test for the property 'ShopifyRefreshToken'
+        }
+
+        /// <summary>
         /// Test the property 'ShopifyApiKey'
         /// </summary>
         [Fact]

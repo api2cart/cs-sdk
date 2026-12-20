@@ -849,6 +849,18 @@ paths:
         schema:
           type: string
         style: form
+      - description: "Shopify refresh token of an expiring offline access token. API2Cart\
+          \ renews the token pair itself, so the pair must not be used or refreshed\
+          \ elsewhere once it is passed. When the app receives a new pair, pass it\
+          \ with account.config.update"
+        example: shprt_2f8b0c6e1d4a7f3b9e5c0a1d6b8f2e4c
+        explode: true
+        in: query
+        name: shopify_refresh_token
+        required: false
+        schema:
+          type: string
+        style: form
       - description: Shopify API Key
         example: bbca57d8ff3c3677128112c15556d9e3
         explode: true
@@ -9537,6 +9549,56 @@ paths:
       summary: order.invoice.add
       tags:
       - order
+  /order.invoice.delete.json:
+    delete:
+      description: "Delete an invoice of the order, the one order.invoice.list gives.\
+        \ Only what the store itself allows to delete is deleted: what the method\
+        \ deletes on a platform and when the store refuses it are given in the description\
+        \ of the method for that platform."
+      operationId: OrderInvoiceDelete
+      parameters:
+      - description: "Defines the invoice to delete, specified by the id order.invoice.list\
+          \ gives"
+        example: 10
+        explode: true
+        in: query
+        name: id
+        required: true
+        schema:
+          type: string
+        style: form
+      - description: Defines the order of the invoice
+        example: 25
+        explode: true
+        in: query
+        name: order_id
+        required: true
+        schema:
+          type: string
+        style: form
+      - description: "Defines the store of the invoice. When not specified, the invoice\
+          \ is deleted whatever store it belongs to"
+        example: "1"
+        explode: true
+        in: query
+        name: store_id
+        required: false
+        schema:
+          type: string
+        style: form
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AttributeValueDelete_200_response'
+          description: successful operation
+      security:
+      - ApiKeyAuth: []
+        StoreKeyAuth: []
+      summary: order.invoice.delete
+      tags:
+      - order
   /order.preestimate_shipping.list.json:
     post:
       description: Retrieve list of order preestimated shipping methods
@@ -15462,6 +15524,7 @@ components:
         neto_api_username: mylogin
         hybris_client_secret: secret_phrase_1
         nopcommerce_token: igse8e4rdmzkxdi937qe69d59en1imw
+        shopify_refresh_token: shprt_2f8b0c6e1d4a7f3b9e5c0a1d6b8f2e4c
         otto_client_secret: 9887a82a-2879-421e-a6wc-54e986b3458c
         etsy_token_secret: igse8e4rdmzkxdi937qe69d59en1imw
         americommerce_app_id: "1"
@@ -16069,6 +16132,14 @@ components:
           example: b5defe55db3f6836fb4e0e6624ff9577
           type: string
           name: shopify_client_id
+        shopify_refresh_token:
+          description: "Shopify refresh token of an expiring offline access token.\
+            \ API2Cart renews the token pair itself, so the pair must not be used\
+            \ or refreshed elsewhere once it is passed. When the app receives a new\
+            \ pair, pass it with account.config.update"
+          example: shprt_2f8b0c6e1d4a7f3b9e5c0a1d6b8f2e4c
+          type: string
+          name: shopify_refresh_token
         shopify_api_key:
           description: Shopify API Key
           example: bbca57d8ff3c3677128112c15556d9e3
@@ -39101,7 +39172,9 @@ components:
           type: number
           name: old_price
         special_price:
-          description: Defines product's special price that has to be added
+          description: "Defines product's special price that has to be added.<br/>On\
+            \ Squarespace, 0 and a value that rounds to 0 at the precision of the\
+            \ store currency are skipped with a warning"
           example: 56.9
           type: number
           name: special_price
@@ -42414,11 +42487,12 @@ components:
     Child:
       example:
         seo_url: seo_url
-        default_qty_in_pack: 4.145608029883936
+        max_quantity: 2.027123023002322
+        default_qty_in_pack: 7.386281948385884
         default_price: 1.4658129805029452
         additional_fields: "{}"
         in_stock: true
-        low_stock_threshold: 2.027123023002322
+        low_stock_threshold: 4.145608029883936
         full_description: full_description
         min_quantity: 3.616076749251911
         discounts:
@@ -42455,7 +42529,7 @@ components:
           custom_fields: "{}"
           option_id: option_id
           additional_fields: "{}"
-        height: 1.0246457001441578
+        height: 1.4894159098541704
         allow_backorders: true
         created_time:
           custom_fields: "{}"
@@ -42508,7 +42582,7 @@ components:
         meta_title: meta_title
         custom_fields: "{}"
         upc: upc
-        weight: 7.386281948385884
+        weight: 1.2315135367772556
         mpn: mpn
         meta_description: meta_description
         weight_unit: weight_unit
@@ -42581,12 +42655,12 @@ components:
           quantity_from: 5.962133916683182
           value: 1.4658129805029452
         tax_class_id: tax_class_id
-        length: 1.4894159098541704
+        length: 6.84685269835264
         list_price: 2.3021358869347655
         unit_price: 5.637376656633329
         url: url
         measure_unit: measure_unit
-        width: 1.2315135367772556
+        width: 1.0246457001441578
       properties:
         id:
           type: string
@@ -42690,6 +42764,9 @@ components:
         min_quantity:
           nullable: true
           type: number
+        max_quantity:
+          nullable: true
+          type: number
         low_stock_threshold:
           nullable: true
           type: number
@@ -42761,11 +42838,12 @@ components:
         result:
           children:
           - seo_url: seo_url
-            default_qty_in_pack: 4.145608029883936
+            max_quantity: 2.027123023002322
+            default_qty_in_pack: 7.386281948385884
             default_price: 1.4658129805029452
             additional_fields: "{}"
             in_stock: true
-            low_stock_threshold: 2.027123023002322
+            low_stock_threshold: 4.145608029883936
             full_description: full_description
             min_quantity: 3.616076749251911
             discounts:
@@ -42802,7 +42880,7 @@ components:
               custom_fields: "{}"
               option_id: option_id
               additional_fields: "{}"
-            height: 1.0246457001441578
+            height: 1.4894159098541704
             allow_backorders: true
             created_time:
               custom_fields: "{}"
@@ -42855,7 +42933,7 @@ components:
             meta_title: meta_title
             custom_fields: "{}"
             upc: upc
-            weight: 7.386281948385884
+            weight: 1.2315135367772556
             mpn: mpn
             meta_description: meta_description
             weight_unit: weight_unit
@@ -42928,18 +43006,19 @@ components:
               quantity_from: 5.962133916683182
               value: 1.4658129805029452
             tax_class_id: tax_class_id
-            length: 1.4894159098541704
+            length: 6.84685269835264
             list_price: 2.3021358869347655
             unit_price: 5.637376656633329
             url: url
             measure_unit: measure_unit
-            width: 1.2315135367772556
+            width: 1.0246457001441578
           - seo_url: seo_url
-            default_qty_in_pack: 4.145608029883936
+            max_quantity: 2.027123023002322
+            default_qty_in_pack: 7.386281948385884
             default_price: 1.4658129805029452
             additional_fields: "{}"
             in_stock: true
-            low_stock_threshold: 2.027123023002322
+            low_stock_threshold: 4.145608029883936
             full_description: full_description
             min_quantity: 3.616076749251911
             discounts:
@@ -42976,7 +43055,7 @@ components:
               custom_fields: "{}"
               option_id: option_id
               additional_fields: "{}"
-            height: 1.0246457001441578
+            height: 1.4894159098541704
             allow_backorders: true
             created_time:
               custom_fields: "{}"
@@ -43029,7 +43108,7 @@ components:
             meta_title: meta_title
             custom_fields: "{}"
             upc: upc
-            weight: 7.386281948385884
+            weight: 1.2315135367772556
             mpn: mpn
             meta_description: meta_description
             weight_unit: weight_unit
@@ -43102,12 +43181,12 @@ components:
               quantity_from: 5.962133916683182
               value: 1.4658129805029452
             tax_class_id: tax_class_id
-            length: 1.4894159098541704
+            length: 6.84685269835264
             list_price: 2.3021358869347655
             unit_price: 5.637376656633329
             url: url
             measure_unit: measure_unit
-            width: 1.2315135367772556
+            width: 1.0246457001441578
           total_count: 6
           custom_fields: "{}"
           additional_fields: "{}"
@@ -43141,11 +43220,12 @@ components:
       example:
         children:
         - seo_url: seo_url
-          default_qty_in_pack: 4.145608029883936
+          max_quantity: 2.027123023002322
+          default_qty_in_pack: 7.386281948385884
           default_price: 1.4658129805029452
           additional_fields: "{}"
           in_stock: true
-          low_stock_threshold: 2.027123023002322
+          low_stock_threshold: 4.145608029883936
           full_description: full_description
           min_quantity: 3.616076749251911
           discounts:
@@ -43182,7 +43262,7 @@ components:
             custom_fields: "{}"
             option_id: option_id
             additional_fields: "{}"
-          height: 1.0246457001441578
+          height: 1.4894159098541704
           allow_backorders: true
           created_time:
             custom_fields: "{}"
@@ -43235,7 +43315,7 @@ components:
           meta_title: meta_title
           custom_fields: "{}"
           upc: upc
-          weight: 7.386281948385884
+          weight: 1.2315135367772556
           mpn: mpn
           meta_description: meta_description
           weight_unit: weight_unit
@@ -43308,18 +43388,19 @@ components:
             quantity_from: 5.962133916683182
             value: 1.4658129805029452
           tax_class_id: tax_class_id
-          length: 1.4894159098541704
+          length: 6.84685269835264
           list_price: 2.3021358869347655
           unit_price: 5.637376656633329
           url: url
           measure_unit: measure_unit
-          width: 1.2315135367772556
+          width: 1.0246457001441578
         - seo_url: seo_url
-          default_qty_in_pack: 4.145608029883936
+          max_quantity: 2.027123023002322
+          default_qty_in_pack: 7.386281948385884
           default_price: 1.4658129805029452
           additional_fields: "{}"
           in_stock: true
-          low_stock_threshold: 2.027123023002322
+          low_stock_threshold: 4.145608029883936
           full_description: full_description
           min_quantity: 3.616076749251911
           discounts:
@@ -43356,7 +43437,7 @@ components:
             custom_fields: "{}"
             option_id: option_id
             additional_fields: "{}"
-          height: 1.0246457001441578
+          height: 1.4894159098541704
           allow_backorders: true
           created_time:
             custom_fields: "{}"
@@ -43409,7 +43490,7 @@ components:
           meta_title: meta_title
           custom_fields: "{}"
           upc: upc
-          weight: 7.386281948385884
+          weight: 1.2315135367772556
           mpn: mpn
           meta_description: meta_description
           weight_unit: weight_unit
@@ -43482,12 +43563,12 @@ components:
             quantity_from: 5.962133916683182
             value: 1.4658129805029452
           tax_class_id: tax_class_id
-          length: 1.4894159098541704
+          length: 6.84685269835264
           list_price: 2.3021358869347655
           unit_price: 5.637376656633329
           url: url
           measure_unit: measure_unit
-          width: 1.2315135367772556
+          width: 1.0246457001441578
         total_count: 6
         custom_fields: "{}"
         additional_fields: "{}"
@@ -43510,11 +43591,12 @@ components:
         result:
           children:
           - seo_url: seo_url
-            default_qty_in_pack: 4.145608029883936
+            max_quantity: 2.027123023002322
+            default_qty_in_pack: 7.386281948385884
             default_price: 1.4658129805029452
             additional_fields: "{}"
             in_stock: true
-            low_stock_threshold: 2.027123023002322
+            low_stock_threshold: 4.145608029883936
             full_description: full_description
             min_quantity: 3.616076749251911
             discounts:
@@ -43551,7 +43633,7 @@ components:
               custom_fields: "{}"
               option_id: option_id
               additional_fields: "{}"
-            height: 1.0246457001441578
+            height: 1.4894159098541704
             allow_backorders: true
             created_time:
               custom_fields: "{}"
@@ -43604,7 +43686,7 @@ components:
             meta_title: meta_title
             custom_fields: "{}"
             upc: upc
-            weight: 7.386281948385884
+            weight: 1.2315135367772556
             mpn: mpn
             meta_description: meta_description
             weight_unit: weight_unit
@@ -43677,18 +43759,19 @@ components:
               quantity_from: 5.962133916683182
               value: 1.4658129805029452
             tax_class_id: tax_class_id
-            length: 1.4894159098541704
+            length: 6.84685269835264
             list_price: 2.3021358869347655
             unit_price: 5.637376656633329
             url: url
             measure_unit: measure_unit
-            width: 1.2315135367772556
+            width: 1.0246457001441578
           - seo_url: seo_url
-            default_qty_in_pack: 4.145608029883936
+            max_quantity: 2.027123023002322
+            default_qty_in_pack: 7.386281948385884
             default_price: 1.4658129805029452
             additional_fields: "{}"
             in_stock: true
-            low_stock_threshold: 2.027123023002322
+            low_stock_threshold: 4.145608029883936
             full_description: full_description
             min_quantity: 3.616076749251911
             discounts:
@@ -43725,7 +43808,7 @@ components:
               custom_fields: "{}"
               option_id: option_id
               additional_fields: "{}"
-            height: 1.0246457001441578
+            height: 1.4894159098541704
             allow_backorders: true
             created_time:
               custom_fields: "{}"
@@ -43778,7 +43861,7 @@ components:
             meta_title: meta_title
             custom_fields: "{}"
             upc: upc
-            weight: 7.386281948385884
+            weight: 1.2315135367772556
             mpn: mpn
             meta_description: meta_description
             weight_unit: weight_unit
@@ -43851,12 +43934,12 @@ components:
               quantity_from: 5.962133916683182
               value: 1.4658129805029452
             tax_class_id: tax_class_id
-            length: 1.4894159098541704
+            length: 6.84685269835264
             list_price: 2.3021358869347655
             unit_price: 5.637376656633329
             url: url
             measure_unit: measure_unit
-            width: 1.2315135367772556
+            width: 1.0246457001441578
           custom_fields: "{}"
           additional_fields: "{}"
         custom_fields: "{}"
@@ -43882,11 +43965,12 @@ components:
       example:
         children:
         - seo_url: seo_url
-          default_qty_in_pack: 4.145608029883936
+          max_quantity: 2.027123023002322
+          default_qty_in_pack: 7.386281948385884
           default_price: 1.4658129805029452
           additional_fields: "{}"
           in_stock: true
-          low_stock_threshold: 2.027123023002322
+          low_stock_threshold: 4.145608029883936
           full_description: full_description
           min_quantity: 3.616076749251911
           discounts:
@@ -43923,7 +44007,7 @@ components:
             custom_fields: "{}"
             option_id: option_id
             additional_fields: "{}"
-          height: 1.0246457001441578
+          height: 1.4894159098541704
           allow_backorders: true
           created_time:
             custom_fields: "{}"
@@ -43976,7 +44060,7 @@ components:
           meta_title: meta_title
           custom_fields: "{}"
           upc: upc
-          weight: 7.386281948385884
+          weight: 1.2315135367772556
           mpn: mpn
           meta_description: meta_description
           weight_unit: weight_unit
@@ -44049,18 +44133,19 @@ components:
             quantity_from: 5.962133916683182
             value: 1.4658129805029452
           tax_class_id: tax_class_id
-          length: 1.4894159098541704
+          length: 6.84685269835264
           list_price: 2.3021358869347655
           unit_price: 5.637376656633329
           url: url
           measure_unit: measure_unit
-          width: 1.2315135367772556
+          width: 1.0246457001441578
         - seo_url: seo_url
-          default_qty_in_pack: 4.145608029883936
+          max_quantity: 2.027123023002322
+          default_qty_in_pack: 7.386281948385884
           default_price: 1.4658129805029452
           additional_fields: "{}"
           in_stock: true
-          low_stock_threshold: 2.027123023002322
+          low_stock_threshold: 4.145608029883936
           full_description: full_description
           min_quantity: 3.616076749251911
           discounts:
@@ -44097,7 +44182,7 @@ components:
             custom_fields: "{}"
             option_id: option_id
             additional_fields: "{}"
-          height: 1.0246457001441578
+          height: 1.4894159098541704
           allow_backorders: true
           created_time:
             custom_fields: "{}"
@@ -44150,7 +44235,7 @@ components:
           meta_title: meta_title
           custom_fields: "{}"
           upc: upc
-          weight: 7.386281948385884
+          weight: 1.2315135367772556
           mpn: mpn
           meta_description: meta_description
           weight_unit: weight_unit
@@ -44223,12 +44308,12 @@ components:
             quantity_from: 5.962133916683182
             value: 1.4658129805029452
           tax_class_id: tax_class_id
-          length: 1.4894159098541704
+          length: 6.84685269835264
           list_price: 2.3021358869347655
           unit_price: 5.637376656633329
           url: url
           measure_unit: measure_unit
-          width: 1.2315135367772556
+          width: 1.0246457001441578
         custom_fields: "{}"
         additional_fields: "{}"
       properties:
@@ -46368,7 +46453,10 @@ components:
           type: number
           name: price
         special_price:
-          description: Defines new product's variant special price
+          description: "Defines new product's variant special price.<br/>On Squarespace,\
+            \ 0 sets a sale price of 0 on a variant that is on sale and is skipped\
+            \ with a warning on a variant that is not on sale; null removes the special\
+            \ price"
           example: 56.9
           type: number
           name: special_price
@@ -52838,11 +52926,12 @@ components:
       example:
         result:
           seo_url: seo_url
-          default_qty_in_pack: 4.145608029883936
+          max_quantity: 2.027123023002322
+          default_qty_in_pack: 7.386281948385884
           default_price: 1.4658129805029452
           additional_fields: "{}"
           in_stock: true
-          low_stock_threshold: 2.027123023002322
+          low_stock_threshold: 4.145608029883936
           full_description: full_description
           min_quantity: 3.616076749251911
           discounts:
@@ -52879,7 +52968,7 @@ components:
             custom_fields: "{}"
             option_id: option_id
             additional_fields: "{}"
-          height: 1.0246457001441578
+          height: 1.4894159098541704
           allow_backorders: true
           created_time:
             custom_fields: "{}"
@@ -52932,7 +53021,7 @@ components:
           meta_title: meta_title
           custom_fields: "{}"
           upc: upc
-          weight: 7.386281948385884
+          weight: 1.2315135367772556
           mpn: mpn
           meta_description: meta_description
           weight_unit: weight_unit
@@ -53005,12 +53094,12 @@ components:
             quantity_from: 5.962133916683182
             value: 1.4658129805029452
           tax_class_id: tax_class_id
-          length: 1.4894159098541704
+          length: 6.84685269835264
           list_price: 2.3021358869347655
           unit_price: 5.637376656633329
           url: url
           measure_unit: measure_unit
-          width: 1.2315135367772556
+          width: 1.0246457001441578
         return_message: return_message
         return_code: 0
       properties:

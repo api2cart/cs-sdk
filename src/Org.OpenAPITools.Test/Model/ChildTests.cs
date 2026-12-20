@@ -362,6 +362,15 @@ namespace Org.OpenAPITools.Test.Model
         }
 
         /// <summary>
+        /// Test the property 'MaxQuantity'
+        /// </summary>
+        [Fact]
+        public void MaxQuantityTest()
+        {
+            // TODO unit test for the property 'MaxQuantity'
+        }
+
+        /// <summary>
         /// Test the property 'LowStockThreshold'
         /// </summary>
         [Fact]

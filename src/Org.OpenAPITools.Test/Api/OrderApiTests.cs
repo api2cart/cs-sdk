@@ -195,6 +195,20 @@ namespace Org.OpenAPITools.Test.Api
         }
 
         /// <summary>
+        /// Test OrderInvoiceDelete
+        /// </summary>
+        [Fact]
+        public void OrderInvoiceDeleteTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string id = null;
+            //string orderId = null;
+            //string? storeId = null;
+            //var response = instance.OrderInvoiceDelete(id, orderId, storeId);
+            //Assert.IsType<AttributeValueDelete200Response>(response);
+        }
+
+        /// <summary>
         /// Test OrderInvoiceList
         /// </summary>
         [Fact]

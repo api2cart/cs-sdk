@@ -12,6 +12,7 @@ All URIs are relative to *https://api.api2cart.local.com/v1.1*
 | [**OrderFulfillmentStatusList**](OrderApi.md#orderfulfillmentstatuslist) | **GET** /order.fulfillment_status.list.json | order.fulfillment_status.list |
 | [**OrderInfo**](OrderApi.md#orderinfo) | **GET** /order.info.json | order.info |
 | [**OrderInvoiceAdd**](OrderApi.md#orderinvoiceadd) | **POST** /order.invoice.add.json | order.invoice.add |
+| [**OrderInvoiceDelete**](OrderApi.md#orderinvoicedelete) | **DELETE** /order.invoice.delete.json | order.invoice.delete |
 | [**OrderInvoiceList**](OrderApi.md#orderinvoicelist) | **GET** /order.invoice.list.json | order.invoice.list |
 | [**OrderList**](OrderApi.md#orderlist) | **GET** /order.list.json | order.list |
 | [**OrderPreestimateShippingList**](OrderApi.md#orderpreestimateshippinglist) | **POST** /order.preestimate_shipping.list.json | order.preestimate_shipping.list |
@@ -905,6 +906,110 @@ catch (ApiException e)
 ### HTTP request headers
 
  - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | successful operation |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+<a id="orderinvoicedelete"></a>
+# **OrderInvoiceDelete**
+> AttributeValueDelete200Response OrderInvoiceDelete (string id, string orderId, string? storeId = null)
+
+order.invoice.delete
+
+Delete an invoice of the order, the one order.invoice.list gives. Only what the store itself allows to delete is deleted: what the method deletes on a platform and when the store refuses it are given in the description of the method for that platform.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using Org.OpenAPITools.Api;
+using Org.OpenAPITools.Client;
+using Org.OpenAPITools.Model;
+
+namespace Example
+{
+    public class OrderInvoiceDeleteExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://api.api2cart.local.com/v1.1";
+            // Configure API key authorization: StoreKeyAuth
+            config.AddApiKey("x-store-key", "YOUR_API_KEY");
+            // Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+            // config.AddApiKeyPrefix("x-store-key", "Bearer");
+            // Configure API key authorization: ApiKeyAuth
+            config.AddApiKey("x-api-key", "YOUR_API_KEY");
+            // Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+            // config.AddApiKeyPrefix("x-api-key", "Bearer");
+
+            var apiInstance = new OrderApi(config);
+            var id = 10;  // string | Defines the invoice to delete, specified by the id order.invoice.list gives
+            var orderId = 25;  // string | Defines the order of the invoice
+            var storeId = 1;  // string? | Defines the store of the invoice. When not specified, the invoice is deleted whatever store it belongs to (optional) 
+
+            try
+            {
+                // order.invoice.delete
+                AttributeValueDelete200Response result = apiInstance.OrderInvoiceDelete(id, orderId, storeId);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling OrderApi.OrderInvoiceDelete: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Using the OrderInvoiceDeleteWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    // order.invoice.delete
+    ApiResponse<AttributeValueDelete200Response> response = apiInstance.OrderInvoiceDeleteWithHttpInfo(id, orderId, storeId);
+    Debug.Write("Status Code: " + response.StatusCode);
+    Debug.Write("Response Headers: " + response.Headers);
+    Debug.Write("Response Body: " + response.Data);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exception when calling OrderApi.OrderInvoiceDeleteWithHttpInfo: " + e.Message);
+    Debug.Print("Status Code: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **id** | **string** | Defines the invoice to delete, specified by the id order.invoice.list gives |  |
+| **orderId** | **string** | Defines the order of the invoice |  |
+| **storeId** | **string?** | Defines the store of the invoice. When not specified, the invoice is deleted whatever store it belongs to | [optional]  |
+
+### Return type
+
+[**AttributeValueDelete200Response**](AttributeValueDelete200Response.md)
+
+### Authorization
+
+[StoreKeyAuth](../README.md#StoreKeyAuth), [ApiKeyAuth](../README.md#ApiKeyAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
  - **Accept**: application/json
 
 

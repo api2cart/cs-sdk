@@ -67,7 +67,7 @@ namespace Org.OpenAPITools.Model
         /// <param name="maxOrderQuantity">The maximum quantity an order can contain when purchasing the product..</param>
         /// <param name="pricesIncTax">Indicates whether prices include tax. (default to false).</param>
         /// <param name="price">Defines new product&#39;s variant price.</param>
-        /// <param name="specialPrice">Defines new product&#39;s variant special price.</param>
+        /// <param name="specialPrice">Defines new product&#39;s variant special price.&lt;br/&gt;On Squarespace, 0 sets a sale price of 0 on a variant that is on sale and is skipped with a warning on a variant that is not on sale; null removes the special price.</param>
         /// <param name="retailPrice">Defines new product&#39;s retail price.</param>
         /// <param name="oldPrice">Defines product&#39;s old price.</param>
         /// <param name="costPrice">Defines new product&#39;s cost price.</param>
@@ -483,9 +483,9 @@ namespace Org.OpenAPITools.Model
         public decimal Price { get; set; }
 
         /// <summary>
-        /// Defines new product&#39;s variant special price
+        /// Defines new product&#39;s variant special price.&lt;br/&gt;On Squarespace, 0 sets a sale price of 0 on a variant that is on sale and is skipped with a warning on a variant that is not on sale; null removes the special price
         /// </summary>
-        /// <value>Defines new product&#39;s variant special price</value>
+        /// <value>Defines new product&#39;s variant special price.&lt;br/&gt;On Squarespace, 0 sets a sale price of 0 on a variant that is on sale and is skipped with a warning on a variant that is not on sale; null removes the special price</value>
         /*
         <example>56.9</example>
         */
