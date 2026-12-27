@@ -44,7 +44,7 @@ namespace Org.OpenAPITools.Model
         /// <param name="pricesIncTax">Indicates whether prices include tax. (default to false).</param>
         /// <param name="price">Defines new product&#39;s price.</param>
         /// <param name="oldPrice">Defines product&#39;s old price.</param>
-        /// <param name="specialPrice">Defines new product&#39;s special price.&lt;br/&gt;On Squarespace, 0 sets a sale price of 0 on a product that is on sale and is skipped with a warning on a product that is not on sale; null removes the special price.</param>
+        /// <param name="specialPrice">Defines new product&#39;s special price.&lt;br/&gt;On Squarespace, 0 sets a sale price of 0 on a product that is on sale and is skipped with a warning on a product that is not on sale; null removes the special price&lt;br/&gt;On Shopify, null removes the special price: the old price becomes the price unless price is passed; with old_price, null is skipped with a warning.</param>
         /// <param name="spriceCreate">Defines the date of special price creation.</param>
         /// <param name="spriceExpire">Defines the term of special price offer duration.</param>
         /// <param name="costPrice">Defines new product&#39;s cost price.</param>
@@ -341,9 +341,9 @@ namespace Org.OpenAPITools.Model
         public decimal OldPrice { get; set; }
 
         /// <summary>
-        /// Defines new product&#39;s special price.&lt;br/&gt;On Squarespace, 0 sets a sale price of 0 on a product that is on sale and is skipped with a warning on a product that is not on sale; null removes the special price
+        /// Defines new product&#39;s special price.&lt;br/&gt;On Squarespace, 0 sets a sale price of 0 on a product that is on sale and is skipped with a warning on a product that is not on sale; null removes the special price&lt;br/&gt;On Shopify, null removes the special price: the old price becomes the price unless price is passed; with old_price, null is skipped with a warning
         /// </summary>
-        /// <value>Defines new product&#39;s special price.&lt;br/&gt;On Squarespace, 0 sets a sale price of 0 on a product that is on sale and is skipped with a warning on a product that is not on sale; null removes the special price</value>
+        /// <value>Defines new product&#39;s special price.&lt;br/&gt;On Squarespace, 0 sets a sale price of 0 on a product that is on sale and is skipped with a warning on a product that is not on sale; null removes the special price&lt;br/&gt;On Shopify, null removes the special price: the old price becomes the price unless price is passed; with old_price, null is skipped with a warning</value>
         /*
         <example>56.9</example>
         */

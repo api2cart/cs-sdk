@@ -230,6 +230,7 @@ namespace Org.OpenAPITools.Test.Api
             //string? createdTo = null;
             //string? modifiedFrom = null;
             //string? modifiedTo = null;
+            //string? groupIds = null;
             //bool? returnGlobal = null;
             //string? responseFields = null;
             //string? varParams = null;
@@ -237,7 +238,7 @@ namespace Org.OpenAPITools.Test.Api
             //string? reportRequestId = null;
             //bool? disableReportCache = null;
             //bool? useLatestApiVersion = null;
-            //var response = instance.ProductChildItemList(start, count, pageCursor, productId, productIds, sku, storeId, langId, currencyId, availSale, findValue, findWhere, createdFrom, createdTo, modifiedFrom, modifiedTo, returnGlobal, responseFields, varParams, exclude, reportRequestId, disableReportCache, useLatestApiVersion);
+            //var response = instance.ProductChildItemList(start, count, pageCursor, productId, productIds, sku, storeId, langId, currencyId, availSale, findValue, findWhere, createdFrom, createdTo, modifiedFrom, modifiedTo, groupIds, returnGlobal, responseFields, varParams, exclude, reportRequestId, disableReportCache, useLatestApiVersion);
             //Assert.IsType<ModelResponseProductChildItemList>(response);
         }
 

@@ -124,6 +124,7 @@ namespace Org.OpenAPITools.Test.Api
             //List<string>? financialStatusIds = null;
             //string? fulfillmentChannel = null;
             //string? fulfillmentStatus = null;
+            //string? returnStatus = null;
             //string? shippingMethod = null;
             //string? deliveryMethod = null;
             //string? tags = null;
@@ -134,7 +135,7 @@ namespace Org.OpenAPITools.Test.Api
             //string? modifiedTo = null;
             //bool? useLatestApiVersion = null;
             //string? vendorId = null;
-            //var response = instance.OrderCount(orderIds, ids, customerId, storeId, customerEmail, orderStatus, orderStatusIds, ebayOrderStatus, financialStatus, financialStatusIds, fulfillmentChannel, fulfillmentStatus, shippingMethod, deliveryMethod, tags, shipNodeType, createdFrom, createdTo, modifiedFrom, modifiedTo, useLatestApiVersion, vendorId);
+            //var response = instance.OrderCount(orderIds, ids, customerId, storeId, customerEmail, orderStatus, orderStatusIds, ebayOrderStatus, financialStatus, financialStatusIds, fulfillmentChannel, fulfillmentStatus, returnStatus, shippingMethod, deliveryMethod, tags, shipNodeType, createdFrom, createdTo, modifiedFrom, modifiedTo, useLatestApiVersion, vendorId);
             //Assert.IsType<ModelResponseOrderCount>(response);
         }
 

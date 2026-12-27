@@ -80,6 +80,8 @@ docs/CartMetaData.md
 docs/CartPickupLocation.md
 docs/CartPluginList200Response.md
 docs/CartPluginList200ResponseResult.md
+docs/CartProxyCall.md
+docs/CartProxyCallQueryInner.md
 docs/CartScriptAdd200Response.md
 docs/CartScriptAdd200ResponseResult.md
 docs/CartShippingMethod.md
@@ -140,6 +142,7 @@ docs/CustomerWishList.md
 docs/CustomerWishListItem.md
 docs/Discount.md
 docs/GiftCard.md
+docs/HttpHeader.md
 docs/Image.md
 docs/Info.md
 docs/Language.md
@@ -161,6 +164,7 @@ docs/ModelResponseCartGiftCardList.md
 docs/ModelResponseCartGiftcardCount.md
 docs/ModelResponseCartMetaDataList.md
 docs/ModelResponseCartMethods.md
+docs/ModelResponseCartProxyCall.md
 docs/ModelResponseCartScriptList.md
 docs/ModelResponseCartShippingZonesList.md
 docs/ModelResponseCategoryAssign.md
@@ -403,6 +407,7 @@ docs/ResponseCartGiftcardCountResult.md
 docs/ResponseCartGiftcardListResult.md
 docs/ResponseCartMetaDataListResult.md
 docs/ResponseCartMethodsResult.md
+docs/ResponseCartProxyCallResult.md
 docs/ResponseCartScriptListResult.md
 docs/ResponseCartShippingZonesListResult.md
 docs/ResponseCategoryAssignResult.md
@@ -567,6 +572,8 @@ src/Org.OpenAPITools.Test/Model/CartMetaDataTests.cs
 src/Org.OpenAPITools.Test/Model/CartPickupLocationTests.cs
 src/Org.OpenAPITools.Test/Model/CartPluginList200ResponseResultTests.cs
 src/Org.OpenAPITools.Test/Model/CartPluginList200ResponseTests.cs
+src/Org.OpenAPITools.Test/Model/CartProxyCallQueryInnerTests.cs
+src/Org.OpenAPITools.Test/Model/CartProxyCallTests.cs
 src/Org.OpenAPITools.Test/Model/CartScriptAdd200ResponseResultTests.cs
 src/Org.OpenAPITools.Test/Model/CartScriptAdd200ResponseTests.cs
 src/Org.OpenAPITools.Test/Model/CartShippingMethodRateTests.cs
@@ -626,6 +633,7 @@ src/Org.OpenAPITools.Test/Model/CustomerWishListItemTests.cs
 src/Org.OpenAPITools.Test/Model/CustomerWishListTests.cs
 src/Org.OpenAPITools.Test/Model/DiscountTests.cs
 src/Org.OpenAPITools.Test/Model/GiftCardTests.cs
+src/Org.OpenAPITools.Test/Model/HttpHeaderTests.cs
 src/Org.OpenAPITools.Test/Model/ImageTests.cs
 src/Org.OpenAPITools.Test/Model/InfoTests.cs
 src/Org.OpenAPITools.Test/Model/LanguageTests.cs
@@ -646,6 +654,7 @@ src/Org.OpenAPITools.Test/Model/ModelResponseCartGiftCardListTests.cs
 src/Org.OpenAPITools.Test/Model/ModelResponseCartGiftcardCountTests.cs
 src/Org.OpenAPITools.Test/Model/ModelResponseCartMetaDataListTests.cs
 src/Org.OpenAPITools.Test/Model/ModelResponseCartMethodsTests.cs
+src/Org.OpenAPITools.Test/Model/ModelResponseCartProxyCallTests.cs
 src/Org.OpenAPITools.Test/Model/ModelResponseCartScriptListTests.cs
 src/Org.OpenAPITools.Test/Model/ModelResponseCartShippingZonesListTests.cs
 src/Org.OpenAPITools.Test/Model/ModelResponseCategoryAssignTests.cs
@@ -886,6 +895,7 @@ src/Org.OpenAPITools.Test/Model/ResponseCartGiftcardCountResultTests.cs
 src/Org.OpenAPITools.Test/Model/ResponseCartGiftcardListResultTests.cs
 src/Org.OpenAPITools.Test/Model/ResponseCartMetaDataListResultTests.cs
 src/Org.OpenAPITools.Test/Model/ResponseCartMethodsResultTests.cs
+src/Org.OpenAPITools.Test/Model/ResponseCartProxyCallResultTests.cs
 src/Org.OpenAPITools.Test/Model/ResponseCartScriptListResultTests.cs
 src/Org.OpenAPITools.Test/Model/ResponseCartShippingZonesListResultTests.cs
 src/Org.OpenAPITools.Test/Model/ResponseCategoryAssignResultTests.cs
@@ -1064,6 +1074,8 @@ src/Org.OpenAPITools/Model/CartMetaData.cs
 src/Org.OpenAPITools/Model/CartPickupLocation.cs
 src/Org.OpenAPITools/Model/CartPluginList200Response.cs
 src/Org.OpenAPITools/Model/CartPluginList200ResponseResult.cs
+src/Org.OpenAPITools/Model/CartProxyCall.cs
+src/Org.OpenAPITools/Model/CartProxyCallQueryInner.cs
 src/Org.OpenAPITools/Model/CartScriptAdd200Response.cs
 src/Org.OpenAPITools/Model/CartScriptAdd200ResponseResult.cs
 src/Org.OpenAPITools/Model/CartShippingMethod.cs
@@ -1122,6 +1134,7 @@ src/Org.OpenAPITools/Model/CustomerWishList.cs
 src/Org.OpenAPITools/Model/CustomerWishListItem.cs
 src/Org.OpenAPITools/Model/Discount.cs
 src/Org.OpenAPITools/Model/GiftCard.cs
+src/Org.OpenAPITools/Model/HttpHeader.cs
 src/Org.OpenAPITools/Model/Image.cs
 src/Org.OpenAPITools/Model/Info.cs
 src/Org.OpenAPITools/Model/Language.cs
@@ -1142,6 +1155,7 @@ src/Org.OpenAPITools/Model/ModelResponseCartGiftCardList.cs
 src/Org.OpenAPITools/Model/ModelResponseCartGiftcardCount.cs
 src/Org.OpenAPITools/Model/ModelResponseCartMetaDataList.cs
 src/Org.OpenAPITools/Model/ModelResponseCartMethods.cs
+src/Org.OpenAPITools/Model/ModelResponseCartProxyCall.cs
 src/Org.OpenAPITools/Model/ModelResponseCartScriptList.cs
 src/Org.OpenAPITools/Model/ModelResponseCartShippingZonesList.cs
 src/Org.OpenAPITools/Model/ModelResponseCategoryAssign.cs
@@ -1382,6 +1396,7 @@ src/Org.OpenAPITools/Model/ResponseCartGiftcardCountResult.cs
 src/Org.OpenAPITools/Model/ResponseCartGiftcardListResult.cs
 src/Org.OpenAPITools/Model/ResponseCartMetaDataListResult.cs
 src/Org.OpenAPITools/Model/ResponseCartMethodsResult.cs
+src/Org.OpenAPITools/Model/ResponseCartProxyCallResult.cs
 src/Org.OpenAPITools/Model/ResponseCartScriptListResult.cs
 src/Org.OpenAPITools/Model/ResponseCartShippingZonesListResult.cs
 src/Org.OpenAPITools/Model/ResponseCategoryAssignResult.cs

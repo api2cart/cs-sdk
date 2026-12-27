@@ -363,7 +363,7 @@ catch (ApiException e)
 
 <a id="ordercount"></a>
 # **OrderCount**
-> ModelResponseOrderCount OrderCount (string? orderIds = null, string? ids = null, string? customerId = null, string? storeId = null, string? customerEmail = null, string? orderStatus = null, List<string>? orderStatusIds = null, string? ebayOrderStatus = null, string? financialStatus = null, List<string>? financialStatusIds = null, string? fulfillmentChannel = null, string? fulfillmentStatus = null, string? shippingMethod = null, string? deliveryMethod = null, string? tags = null, string? shipNodeType = null, string? createdFrom = null, string? createdTo = null, string? modifiedFrom = null, string? modifiedTo = null, bool? useLatestApiVersion = null, string? vendorId = null)
+> ModelResponseOrderCount OrderCount (string? orderIds = null, string? ids = null, string? customerId = null, string? storeId = null, string? customerEmail = null, string? orderStatus = null, List<string>? orderStatusIds = null, string? ebayOrderStatus = null, string? financialStatus = null, List<string>? financialStatusIds = null, string? fulfillmentChannel = null, string? fulfillmentStatus = null, string? returnStatus = null, string? shippingMethod = null, string? deliveryMethod = null, string? tags = null, string? shipNodeType = null, string? createdFrom = null, string? createdTo = null, string? modifiedFrom = null, string? modifiedTo = null, bool? useLatestApiVersion = null, string? vendorId = null)
 
 order.count
 
@@ -407,6 +407,7 @@ namespace Example
             var financialStatusIds = new List<string>?(); // List<string>? | Retrieves orders count specified by financial status ids (optional) 
             var fulfillmentChannel = local;  // string? | Retrieves order with a fulfillment channel (optional) 
             var fulfillmentStatus = fulfilled;  // string? | Create order with fulfillment status (optional) 
+            var returnStatus = returned;  // string? | Counts orders quantity specified by return status (optional) 
             var shippingMethod = flatrate_flatrate;  // string? | Retrieve entities according to shipping method (optional) 
             var deliveryMethod = local;  // string? | Retrieves order with delivery method (optional) 
             var tags = tag1,tag2;  // string? | Order tags (optional) 
@@ -421,7 +422,7 @@ namespace Example
             try
             {
                 // order.count
-                ModelResponseOrderCount result = apiInstance.OrderCount(orderIds, ids, customerId, storeId, customerEmail, orderStatus, orderStatusIds, ebayOrderStatus, financialStatus, financialStatusIds, fulfillmentChannel, fulfillmentStatus, shippingMethod, deliveryMethod, tags, shipNodeType, createdFrom, createdTo, modifiedFrom, modifiedTo, useLatestApiVersion, vendorId);
+                ModelResponseOrderCount result = apiInstance.OrderCount(orderIds, ids, customerId, storeId, customerEmail, orderStatus, orderStatusIds, ebayOrderStatus, financialStatus, financialStatusIds, fulfillmentChannel, fulfillmentStatus, returnStatus, shippingMethod, deliveryMethod, tags, shipNodeType, createdFrom, createdTo, modifiedFrom, modifiedTo, useLatestApiVersion, vendorId);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -442,7 +443,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // order.count
-    ApiResponse<ModelResponseOrderCount> response = apiInstance.OrderCountWithHttpInfo(orderIds, ids, customerId, storeId, customerEmail, orderStatus, orderStatusIds, ebayOrderStatus, financialStatus, financialStatusIds, fulfillmentChannel, fulfillmentStatus, shippingMethod, deliveryMethod, tags, shipNodeType, createdFrom, createdTo, modifiedFrom, modifiedTo, useLatestApiVersion, vendorId);
+    ApiResponse<ModelResponseOrderCount> response = apiInstance.OrderCountWithHttpInfo(orderIds, ids, customerId, storeId, customerEmail, orderStatus, orderStatusIds, ebayOrderStatus, financialStatus, financialStatusIds, fulfillmentChannel, fulfillmentStatus, returnStatus, shippingMethod, deliveryMethod, tags, shipNodeType, createdFrom, createdTo, modifiedFrom, modifiedTo, useLatestApiVersion, vendorId);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -471,6 +472,7 @@ catch (ApiException e)
 | **financialStatusIds** | [**List&lt;string&gt;?**](string.md) | Retrieves orders count specified by financial status ids | [optional]  |
 | **fulfillmentChannel** | **string?** | Retrieves order with a fulfillment channel | [optional]  |
 | **fulfillmentStatus** | **string?** | Create order with fulfillment status | [optional]  |
+| **returnStatus** | **string?** | Counts orders quantity specified by return status | [optional]  |
 | **shippingMethod** | **string?** | Retrieve entities according to shipping method | [optional]  |
 | **deliveryMethod** | **string?** | Retrieves order with delivery method | [optional]  |
 | **tags** | **string?** | Order tags | [optional]  |

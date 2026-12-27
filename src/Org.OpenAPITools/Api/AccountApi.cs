@@ -134,7 +134,7 @@ namespace Org.OpenAPITools.Api
         /// <param name="ebayAccessToken">Used to authenticate API requests. (optional)</param>
         /// <param name="ebayRefreshToken">Used to renew the access token. (optional)</param>
         /// <param name="ebayEnvironment">eBay environment (optional)</param>
-        /// <param name="ebaySiteId">eBay global ID (optional, default to 0)</param>
+        /// <param name="ebaySiteId">eBay global ID (optional)</param>
         /// <param name="ecwidAcessToken">Access token authorizing the app to access resources on behalf of a user (optional)</param>
         /// <param name="ecwidStoreId">Store Id (optional)</param>
         /// <param name="lazadaAppId">Lazada App ID (optional)</param>
@@ -327,7 +327,7 @@ namespace Org.OpenAPITools.Api
         /// <param name="ebayAccessToken">Used to authenticate API requests. (optional)</param>
         /// <param name="ebayRefreshToken">Used to renew the access token. (optional)</param>
         /// <param name="ebayEnvironment">eBay environment (optional)</param>
-        /// <param name="ebaySiteId">eBay global ID (optional, default to 0)</param>
+        /// <param name="ebaySiteId">eBay global ID (optional)</param>
         /// <param name="ecwidAcessToken">Access token authorizing the app to access resources on behalf of a user (optional)</param>
         /// <param name="ecwidStoreId">Store Id (optional)</param>
         /// <param name="lazadaAppId">Lazada App ID (optional)</param>
@@ -640,7 +640,7 @@ namespace Org.OpenAPITools.Api
         /// <param name="ebayAccessToken">Used to authenticate API requests. (optional)</param>
         /// <param name="ebayRefreshToken">Used to renew the access token. (optional)</param>
         /// <param name="ebayEnvironment">eBay environment (optional)</param>
-        /// <param name="ebaySiteId">eBay global ID (optional, default to 0)</param>
+        /// <param name="ebaySiteId">eBay global ID (optional)</param>
         /// <param name="ecwidAcessToken">Access token authorizing the app to access resources on behalf of a user (optional)</param>
         /// <param name="ecwidStoreId">Store Id (optional)</param>
         /// <param name="lazadaAppId">Lazada App ID (optional)</param>
@@ -834,7 +834,7 @@ namespace Org.OpenAPITools.Api
         /// <param name="ebayAccessToken">Used to authenticate API requests. (optional)</param>
         /// <param name="ebayRefreshToken">Used to renew the access token. (optional)</param>
         /// <param name="ebayEnvironment">eBay environment (optional)</param>
-        /// <param name="ebaySiteId">eBay global ID (optional, default to 0)</param>
+        /// <param name="ebaySiteId">eBay global ID (optional)</param>
         /// <param name="ecwidAcessToken">Access token authorizing the app to access resources on behalf of a user (optional)</param>
         /// <param name="ecwidStoreId">Store Id (optional)</param>
         /// <param name="lazadaAppId">Lazada App ID (optional)</param>
@@ -1576,7 +1576,7 @@ namespace Org.OpenAPITools.Api
         /// <param name="ebayAccessToken">Used to authenticate API requests. (optional)</param>
         /// <param name="ebayRefreshToken">Used to renew the access token. (optional)</param>
         /// <param name="ebayEnvironment">eBay environment (optional)</param>
-        /// <param name="ebaySiteId">eBay global ID (optional, default to 0)</param>
+        /// <param name="ebaySiteId">eBay global ID (optional)</param>
         /// <param name="ecwidAcessToken">Access token authorizing the app to access resources on behalf of a user (optional)</param>
         /// <param name="ecwidStoreId">Store Id (optional)</param>
         /// <param name="lazadaAppId">Lazada App ID (optional)</param>
@@ -1770,7 +1770,7 @@ namespace Org.OpenAPITools.Api
         /// <param name="ebayAccessToken">Used to authenticate API requests. (optional)</param>
         /// <param name="ebayRefreshToken">Used to renew the access token. (optional)</param>
         /// <param name="ebayEnvironment">eBay environment (optional)</param>
-        /// <param name="ebaySiteId">eBay global ID (optional, default to 0)</param>
+        /// <param name="ebaySiteId">eBay global ID (optional)</param>
         /// <param name="ecwidAcessToken">Access token authorizing the app to access resources on behalf of a user (optional)</param>
         /// <param name="ecwidStoreId">Store Id (optional)</param>
         /// <param name="lazadaAppId">Lazada App ID (optional)</param>
@@ -2740,7 +2740,7 @@ namespace Org.OpenAPITools.Api
         /// <param name="ebayAccessToken">Used to authenticate API requests. (optional)</param>
         /// <param name="ebayRefreshToken">Used to renew the access token. (optional)</param>
         /// <param name="ebayEnvironment">eBay environment (optional)</param>
-        /// <param name="ebaySiteId">eBay global ID (optional, default to 0)</param>
+        /// <param name="ebaySiteId">eBay global ID (optional)</param>
         /// <param name="ecwidAcessToken">Access token authorizing the app to access resources on behalf of a user (optional)</param>
         /// <param name="ecwidStoreId">Store Id (optional)</param>
         /// <param name="lazadaAppId">Lazada App ID (optional)</param>
@@ -2935,7 +2935,7 @@ namespace Org.OpenAPITools.Api
         /// <param name="ebayAccessToken">Used to authenticate API requests. (optional)</param>
         /// <param name="ebayRefreshToken">Used to renew the access token. (optional)</param>
         /// <param name="ebayEnvironment">eBay environment (optional)</param>
-        /// <param name="ebaySiteId">eBay global ID (optional, default to 0)</param>
+        /// <param name="ebaySiteId">eBay global ID (optional)</param>
         /// <param name="ecwidAcessToken">Access token authorizing the app to access resources on behalf of a user (optional)</param>
         /// <param name="ecwidStoreId">Store Id (optional)</param>
         /// <param name="lazadaAppId">Lazada App ID (optional)</param>

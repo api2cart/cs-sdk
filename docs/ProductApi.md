@@ -967,7 +967,7 @@ catch (ApiException e)
 
 <a id="productchilditemlist"></a>
 # **ProductChildItemList**
-> ModelResponseProductChildItemList ProductChildItemList (int? start = null, int? count = null, string? pageCursor = null, string? productId = null, string? productIds = null, string? sku = null, string? storeId = null, string? langId = null, string? currencyId = null, bool? availSale = null, string? findValue = null, string? findWhere = null, string? createdFrom = null, string? createdTo = null, string? modifiedFrom = null, string? modifiedTo = null, bool? returnGlobal = null, string? responseFields = null, string? varParams = null, string? exclude = null, string? reportRequestId = null, bool? disableReportCache = null, bool? useLatestApiVersion = null)
+> ModelResponseProductChildItemList ProductChildItemList (int? start = null, int? count = null, string? pageCursor = null, string? productId = null, string? productIds = null, string? sku = null, string? storeId = null, string? langId = null, string? currencyId = null, bool? availSale = null, string? findValue = null, string? findWhere = null, string? createdFrom = null, string? createdTo = null, string? modifiedFrom = null, string? modifiedTo = null, string? groupIds = null, bool? returnGlobal = null, string? responseFields = null, string? varParams = null, string? exclude = null, string? reportRequestId = null, bool? disableReportCache = null, bool? useLatestApiVersion = null)
 
 product.child_item.list
 
@@ -1015,6 +1015,7 @@ namespace Example
             var createdTo = 2100-08-29 13:45:52;  // string? | Retrieve entities to their creation date (optional) 
             var modifiedFrom = 2010-07-29 13:45:52;  // string? | Retrieve entities from their modification date (optional) 
             var modifiedTo = 2100-08-29 13:45:52;  // string? | Retrieve entities to their modification date (optional) 
+            var groupIds = 1,2,3;  // string? | Retrieves the prices of price lists in advanced_price only for the customer groups specified by their ids; 0 stands for the price lists assigned to no group. Filters only the items of advanced_price, not the child items themselves (optional) 
             var returnGlobal = false;  // bool? | Determines the type of products to be returned. If set to 'true', only global products will be returned; if set to 'false', only local products will be returned. (optional)  (default to false)
             var responseFields = {result{children{id,parent_id,sku,upc,images,combination}}};  // string? | Set this parameter to choose which entity fields to retrieve. Use comma-separated field names in curly braces, nested to match the response structure, e.g. {result{product{id,name}}}. The wildcard * returns every field at a level: {*} gives the whole response, {result{product{*}}} all product fields. (optional) 
             var varParams = id,model,price,images;  // string? | Important! Parameter deprecated, use response_fields instead. Set this parameter in order to choose which entity fields you want to retrieve (optional)  (default to "force_all")
@@ -1026,7 +1027,7 @@ namespace Example
             try
             {
                 // product.child_item.list
-                ModelResponseProductChildItemList result = apiInstance.ProductChildItemList(start, count, pageCursor, productId, productIds, sku, storeId, langId, currencyId, availSale, findValue, findWhere, createdFrom, createdTo, modifiedFrom, modifiedTo, returnGlobal, responseFields, varParams, exclude, reportRequestId, disableReportCache, useLatestApiVersion);
+                ModelResponseProductChildItemList result = apiInstance.ProductChildItemList(start, count, pageCursor, productId, productIds, sku, storeId, langId, currencyId, availSale, findValue, findWhere, createdFrom, createdTo, modifiedFrom, modifiedTo, groupIds, returnGlobal, responseFields, varParams, exclude, reportRequestId, disableReportCache, useLatestApiVersion);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -1047,7 +1048,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // product.child_item.list
-    ApiResponse<ModelResponseProductChildItemList> response = apiInstance.ProductChildItemListWithHttpInfo(start, count, pageCursor, productId, productIds, sku, storeId, langId, currencyId, availSale, findValue, findWhere, createdFrom, createdTo, modifiedFrom, modifiedTo, returnGlobal, responseFields, varParams, exclude, reportRequestId, disableReportCache, useLatestApiVersion);
+    ApiResponse<ModelResponseProductChildItemList> response = apiInstance.ProductChildItemListWithHttpInfo(start, count, pageCursor, productId, productIds, sku, storeId, langId, currencyId, availSale, findValue, findWhere, createdFrom, createdTo, modifiedFrom, modifiedTo, groupIds, returnGlobal, responseFields, varParams, exclude, reportRequestId, disableReportCache, useLatestApiVersion);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -1080,6 +1081,7 @@ catch (ApiException e)
 | **createdTo** | **string?** | Retrieve entities to their creation date | [optional]  |
 | **modifiedFrom** | **string?** | Retrieve entities from their modification date | [optional]  |
 | **modifiedTo** | **string?** | Retrieve entities to their modification date | [optional]  |
+| **groupIds** | **string?** | Retrieves the prices of price lists in advanced_price only for the customer groups specified by their ids; 0 stands for the price lists assigned to no group. Filters only the items of advanced_price, not the child items themselves | [optional]  |
 | **returnGlobal** | **bool?** | Determines the type of products to be returned. If set to &#39;true&#39;, only global products will be returned; if set to &#39;false&#39;, only local products will be returned. | [optional] [default to false] |
 | **responseFields** | **string?** | Set this parameter to choose which entity fields to retrieve. Use comma-separated field names in curly braces, nested to match the response structure, e.g. {result{product{id,name}}}. The wildcard * returns every field at a level: {*} gives the whole response, {result{product{*}}} all product fields. | [optional]  |
 | **varParams** | **string?** | Important! Parameter deprecated, use response_fields instead. Set this parameter in order to choose which entity fields you want to retrieve | [optional] [default to &quot;force_all&quot;] |

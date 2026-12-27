@@ -594,6 +594,29 @@ namespace Org.OpenAPITools.Api
         /// <returns>ApiResponse of CartPluginList200Response</returns>
         ApiResponse<CartPluginList200Response> CartPluginListWithHttpInfo(int? start = default(int?), int? count = default(int?), string? storeId = default(string?), int operationIndex = 0);
         /// <summary>
+        /// cart.proxy_call
+        /// </summary>
+        /// <remarks>
+        /// Send a request to the API of the platform through API2Cart, which adds the store address and the credentials of the connection. The response of the platform is returned: its HTTP status, its body as it came and the following headers, with their names in lower case: &lt;code&gt;content-type&lt;/code&gt;, &lt;code&gt;content-language&lt;/code&gt;, &lt;code&gt;date&lt;/code&gt;, &lt;code&gt;link&lt;/code&gt;, &lt;code&gt;location&lt;/code&gt;, &lt;code&gt;retry-after&lt;/code&gt;. A response body larger than 10485760 bytes or not in UTF-8 is not returned. The request may be up to 60000 bytes. The method is available to the accounts whose plan includes the &#39;Proxy Call&#39; feature; to activate it, please contact our support team. When &lt;code&gt;idempotency_key&lt;/code&gt; is sent, the response of the platform is kept for it whatever the status, except for &lt;code&gt;401&lt;/code&gt;, &lt;code&gt;429&lt;/code&gt;: with these the platform did not process the request, so a request repeated with the same key is sent to the platform again.
+        /// </remarks>
+        /// <exception cref="Org.OpenAPITools.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="cartProxyCall"></param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <returns>ModelResponseCartProxyCall</returns>
+        ModelResponseCartProxyCall CartProxyCall(CartProxyCall cartProxyCall, int operationIndex = 0);
+
+        /// <summary>
+        /// cart.proxy_call
+        /// </summary>
+        /// <remarks>
+        /// Send a request to the API of the platform through API2Cart, which adds the store address and the credentials of the connection. The response of the platform is returned: its HTTP status, its body as it came and the following headers, with their names in lower case: &lt;code&gt;content-type&lt;/code&gt;, &lt;code&gt;content-language&lt;/code&gt;, &lt;code&gt;date&lt;/code&gt;, &lt;code&gt;link&lt;/code&gt;, &lt;code&gt;location&lt;/code&gt;, &lt;code&gt;retry-after&lt;/code&gt;. A response body larger than 10485760 bytes or not in UTF-8 is not returned. The request may be up to 60000 bytes. The method is available to the accounts whose plan includes the &#39;Proxy Call&#39; feature; to activate it, please contact our support team. When &lt;code&gt;idempotency_key&lt;/code&gt; is sent, the response of the platform is kept for it whatever the status, except for &lt;code&gt;401&lt;/code&gt;, &lt;code&gt;429&lt;/code&gt;: with these the platform did not process the request, so a request repeated with the same key is sent to the platform again.
+        /// </remarks>
+        /// <exception cref="Org.OpenAPITools.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="cartProxyCall"></param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <returns>ApiResponse of ModelResponseCartProxyCall</returns>
+        ApiResponse<ModelResponseCartProxyCall> CartProxyCallWithHttpInfo(CartProxyCall cartProxyCall, int operationIndex = 0);
+        /// <summary>
         /// cart.script.add
         /// </summary>
         /// <remarks>
@@ -1369,6 +1392,31 @@ namespace Org.OpenAPITools.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (CartPluginList200Response)</returns>
         System.Threading.Tasks.Task<ApiResponse<CartPluginList200Response>> CartPluginListWithHttpInfoAsync(int? start = default(int?), int? count = default(int?), string? storeId = default(string?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        /// <summary>
+        /// cart.proxy_call
+        /// </summary>
+        /// <remarks>
+        /// Send a request to the API of the platform through API2Cart, which adds the store address and the credentials of the connection. The response of the platform is returned: its HTTP status, its body as it came and the following headers, with their names in lower case: &lt;code&gt;content-type&lt;/code&gt;, &lt;code&gt;content-language&lt;/code&gt;, &lt;code&gt;date&lt;/code&gt;, &lt;code&gt;link&lt;/code&gt;, &lt;code&gt;location&lt;/code&gt;, &lt;code&gt;retry-after&lt;/code&gt;. A response body larger than 10485760 bytes or not in UTF-8 is not returned. The request may be up to 60000 bytes. The method is available to the accounts whose plan includes the &#39;Proxy Call&#39; feature; to activate it, please contact our support team. When &lt;code&gt;idempotency_key&lt;/code&gt; is sent, the response of the platform is kept for it whatever the status, except for &lt;code&gt;401&lt;/code&gt;, &lt;code&gt;429&lt;/code&gt;: with these the platform did not process the request, so a request repeated with the same key is sent to the platform again.
+        /// </remarks>
+        /// <exception cref="Org.OpenAPITools.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="cartProxyCall"></param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ModelResponseCartProxyCall</returns>
+        System.Threading.Tasks.Task<ModelResponseCartProxyCall> CartProxyCallAsync(CartProxyCall cartProxyCall, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+
+        /// <summary>
+        /// cart.proxy_call
+        /// </summary>
+        /// <remarks>
+        /// Send a request to the API of the platform through API2Cart, which adds the store address and the credentials of the connection. The response of the platform is returned: its HTTP status, its body as it came and the following headers, with their names in lower case: &lt;code&gt;content-type&lt;/code&gt;, &lt;code&gt;content-language&lt;/code&gt;, &lt;code&gt;date&lt;/code&gt;, &lt;code&gt;link&lt;/code&gt;, &lt;code&gt;location&lt;/code&gt;, &lt;code&gt;retry-after&lt;/code&gt;. A response body larger than 10485760 bytes or not in UTF-8 is not returned. The request may be up to 60000 bytes. The method is available to the accounts whose plan includes the &#39;Proxy Call&#39; feature; to activate it, please contact our support team. When &lt;code&gt;idempotency_key&lt;/code&gt; is sent, the response of the platform is kept for it whatever the status, except for &lt;code&gt;401&lt;/code&gt;, &lt;code&gt;429&lt;/code&gt;: with these the platform did not process the request, so a request repeated with the same key is sent to the platform again.
+        /// </remarks>
+        /// <exception cref="Org.OpenAPITools.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="cartProxyCall"></param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ModelResponseCartProxyCall)</returns>
+        System.Threading.Tasks.Task<ApiResponse<ModelResponseCartProxyCall>> CartProxyCallWithHttpInfoAsync(CartProxyCall cartProxyCall, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
         /// <summary>
         /// cart.script.add
         /// </summary>
@@ -5521,6 +5569,173 @@ namespace Org.OpenAPITools.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("CartPluginList", localVarResponse);
+                if (_exception != null)
+                {
+                    throw _exception;
+                }
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// cart.proxy_call Send a request to the API of the platform through API2Cart, which adds the store address and the credentials of the connection. The response of the platform is returned: its HTTP status, its body as it came and the following headers, with their names in lower case: &lt;code&gt;content-type&lt;/code&gt;, &lt;code&gt;content-language&lt;/code&gt;, &lt;code&gt;date&lt;/code&gt;, &lt;code&gt;link&lt;/code&gt;, &lt;code&gt;location&lt;/code&gt;, &lt;code&gt;retry-after&lt;/code&gt;. A response body larger than 10485760 bytes or not in UTF-8 is not returned. The request may be up to 60000 bytes. The method is available to the accounts whose plan includes the &#39;Proxy Call&#39; feature; to activate it, please contact our support team. When &lt;code&gt;idempotency_key&lt;/code&gt; is sent, the response of the platform is kept for it whatever the status, except for &lt;code&gt;401&lt;/code&gt;, &lt;code&gt;429&lt;/code&gt;: with these the platform did not process the request, so a request repeated with the same key is sent to the platform again.
+        /// </summary>
+        /// <exception cref="Org.OpenAPITools.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="cartProxyCall"></param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <returns>ModelResponseCartProxyCall</returns>
+        public ModelResponseCartProxyCall CartProxyCall(CartProxyCall cartProxyCall, int operationIndex = 0)
+        {
+            Org.OpenAPITools.Client.ApiResponse<ModelResponseCartProxyCall> localVarResponse = CartProxyCallWithHttpInfo(cartProxyCall);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// cart.proxy_call Send a request to the API of the platform through API2Cart, which adds the store address and the credentials of the connection. The response of the platform is returned: its HTTP status, its body as it came and the following headers, with their names in lower case: &lt;code&gt;content-type&lt;/code&gt;, &lt;code&gt;content-language&lt;/code&gt;, &lt;code&gt;date&lt;/code&gt;, &lt;code&gt;link&lt;/code&gt;, &lt;code&gt;location&lt;/code&gt;, &lt;code&gt;retry-after&lt;/code&gt;. A response body larger than 10485760 bytes or not in UTF-8 is not returned. The request may be up to 60000 bytes. The method is available to the accounts whose plan includes the &#39;Proxy Call&#39; feature; to activate it, please contact our support team. When &lt;code&gt;idempotency_key&lt;/code&gt; is sent, the response of the platform is kept for it whatever the status, except for &lt;code&gt;401&lt;/code&gt;, &lt;code&gt;429&lt;/code&gt;: with these the platform did not process the request, so a request repeated with the same key is sent to the platform again.
+        /// </summary>
+        /// <exception cref="Org.OpenAPITools.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="cartProxyCall"></param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <returns>ApiResponse of ModelResponseCartProxyCall</returns>
+        public Org.OpenAPITools.Client.ApiResponse<ModelResponseCartProxyCall> CartProxyCallWithHttpInfo(CartProxyCall cartProxyCall, int operationIndex = 0)
+        {
+            // verify the required parameter 'cartProxyCall' is set
+            if (cartProxyCall == null)
+            {
+                throw new Org.OpenAPITools.Client.ApiException(400, "Missing required parameter 'cartProxyCall' when calling CartApi->CartProxyCall");
+            }
+
+            Org.OpenAPITools.Client.RequestOptions localVarRequestOptions = new Org.OpenAPITools.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = Org.OpenAPITools.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            var localVarMultipartFormData = localVarContentType == "multipart/form-data";
+            if (localVarContentType != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+            }
+
+            var localVarAccept = Org.OpenAPITools.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+            }
+
+            localVarRequestOptions.Data = cartProxyCall;
+
+            localVarRequestOptions.Operation = "CartApi.CartProxyCall";
+            localVarRequestOptions.OperationIndex = operationIndex;
+
+            // authentication (StoreKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("x-store-key")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-store-key", this.Configuration.GetApiKeyWithPrefix("x-store-key"));
+            }
+            // authentication (ApiKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("x-api-key")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", this.Configuration.GetApiKeyWithPrefix("x-api-key"));
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<ModelResponseCartProxyCall>("/cart.proxy_call.json", localVarRequestOptions, this.Configuration);
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("CartProxyCall", localVarResponse);
+                if (_exception != null)
+                {
+                    throw _exception;
+                }
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// cart.proxy_call Send a request to the API of the platform through API2Cart, which adds the store address and the credentials of the connection. The response of the platform is returned: its HTTP status, its body as it came and the following headers, with their names in lower case: &lt;code&gt;content-type&lt;/code&gt;, &lt;code&gt;content-language&lt;/code&gt;, &lt;code&gt;date&lt;/code&gt;, &lt;code&gt;link&lt;/code&gt;, &lt;code&gt;location&lt;/code&gt;, &lt;code&gt;retry-after&lt;/code&gt;. A response body larger than 10485760 bytes or not in UTF-8 is not returned. The request may be up to 60000 bytes. The method is available to the accounts whose plan includes the &#39;Proxy Call&#39; feature; to activate it, please contact our support team. When &lt;code&gt;idempotency_key&lt;/code&gt; is sent, the response of the platform is kept for it whatever the status, except for &lt;code&gt;401&lt;/code&gt;, &lt;code&gt;429&lt;/code&gt;: with these the platform did not process the request, so a request repeated with the same key is sent to the platform again.
+        /// </summary>
+        /// <exception cref="Org.OpenAPITools.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="cartProxyCall"></param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ModelResponseCartProxyCall</returns>
+        public async System.Threading.Tasks.Task<ModelResponseCartProxyCall> CartProxyCallAsync(CartProxyCall cartProxyCall, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        {
+            Org.OpenAPITools.Client.ApiResponse<ModelResponseCartProxyCall> localVarResponse = await CartProxyCallWithHttpInfoAsync(cartProxyCall, operationIndex, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// cart.proxy_call Send a request to the API of the platform through API2Cart, which adds the store address and the credentials of the connection. The response of the platform is returned: its HTTP status, its body as it came and the following headers, with their names in lower case: &lt;code&gt;content-type&lt;/code&gt;, &lt;code&gt;content-language&lt;/code&gt;, &lt;code&gt;date&lt;/code&gt;, &lt;code&gt;link&lt;/code&gt;, &lt;code&gt;location&lt;/code&gt;, &lt;code&gt;retry-after&lt;/code&gt;. A response body larger than 10485760 bytes or not in UTF-8 is not returned. The request may be up to 60000 bytes. The method is available to the accounts whose plan includes the &#39;Proxy Call&#39; feature; to activate it, please contact our support team. When &lt;code&gt;idempotency_key&lt;/code&gt; is sent, the response of the platform is kept for it whatever the status, except for &lt;code&gt;401&lt;/code&gt;, &lt;code&gt;429&lt;/code&gt;: with these the platform did not process the request, so a request repeated with the same key is sent to the platform again.
+        /// </summary>
+        /// <exception cref="Org.OpenAPITools.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="cartProxyCall"></param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ModelResponseCartProxyCall)</returns>
+        public async System.Threading.Tasks.Task<Org.OpenAPITools.Client.ApiResponse<ModelResponseCartProxyCall>> CartProxyCallWithHttpInfoAsync(CartProxyCall cartProxyCall, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        {
+            // verify the required parameter 'cartProxyCall' is set
+            if (cartProxyCall == null)
+            {
+                throw new Org.OpenAPITools.Client.ApiException(400, "Missing required parameter 'cartProxyCall' when calling CartApi->CartProxyCall");
+            }
+
+
+            Org.OpenAPITools.Client.RequestOptions localVarRequestOptions = new Org.OpenAPITools.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = Org.OpenAPITools.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+            }
+
+            var localVarAccept = Org.OpenAPITools.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+            }
+
+            localVarRequestOptions.Data = cartProxyCall;
+
+            localVarRequestOptions.Operation = "CartApi.CartProxyCall";
+            localVarRequestOptions.OperationIndex = operationIndex;
+
+            // authentication (StoreKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("x-store-key")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-store-key", this.Configuration.GetApiKeyWithPrefix("x-store-key"));
+            }
+            // authentication (ApiKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("x-api-key")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("x-api-key", this.Configuration.GetApiKeyWithPrefix("x-api-key"));
+            }
+
+            // make the HTTP request
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ModelResponseCartProxyCall>("/cart.proxy_call.json", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("CartProxyCall", localVarResponse);
                 if (_exception != null)
                 {
                     throw _exception;

@@ -650,6 +650,15 @@ namespace Org.OpenAPITools.Test.Model
         }
 
         /// <summary>
+        /// Test the property 'ImageContent'
+        /// </summary>
+        [Fact]
+        public void ImageContentTest()
+        {
+            // TODO unit test for the property 'ImageContent'
+        }
+
+        /// <summary>
         /// Test the property 'AdditionalImageUrls'
         /// </summary>
         [Fact]

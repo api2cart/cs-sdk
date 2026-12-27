@@ -348,6 +348,18 @@ namespace Org.OpenAPITools.Test.Api
         }
 
         /// <summary>
+        /// Test CartProxyCall
+        /// </summary>
+        [Fact]
+        public void CartProxyCallTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //CartProxyCall cartProxyCall = null;
+            //var response = instance.CartProxyCall(cartProxyCall);
+            //Assert.IsType<ModelResponseCartProxyCall>(response);
+        }
+
+        /// <summary>
         /// Test CartScriptAdd
         /// </summary>
         [Fact]

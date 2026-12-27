@@ -22,6 +22,7 @@ All URIs are relative to *https://api.api2cart.local.com/v1.1*
 | [**CartMetaDataUnset**](CartApi.md#cartmetadataunset) | **DELETE** /cart.meta_data.unset.json | cart.meta_data.unset |
 | [**CartMethods**](CartApi.md#cartmethods) | **GET** /cart.methods.json | cart.methods |
 | [**CartPluginList**](CartApi.md#cartpluginlist) | **GET** /cart.plugin.list.json | cart.plugin.list |
+| [**CartProxyCall**](CartApi.md#cartproxycall) | **POST** /cart.proxy_call.json | cart.proxy_call |
 | [**CartScriptAdd**](CartApi.md#cartscriptadd) | **POST** /cart.script.add.json | cart.script.add |
 | [**CartScriptDelete**](CartApi.md#cartscriptdelete) | **DELETE** /cart.script.delete.json | cart.script.delete |
 | [**CartScriptList**](CartApi.md#cartscriptlist) | **GET** /cart.script.list.json | cart.script.list |
@@ -1964,6 +1965,106 @@ catch (ApiException e)
 ### HTTP request headers
 
  - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | successful operation |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+<a id="cartproxycall"></a>
+# **CartProxyCall**
+> ModelResponseCartProxyCall CartProxyCall (CartProxyCall cartProxyCall)
+
+cart.proxy_call
+
+Send a request to the API of the platform through API2Cart, which adds the store address and the credentials of the connection. The response of the platform is returned: its HTTP status, its body as it came and the following headers, with their names in lower case: <code>content-type</code>, <code>content-language</code>, <code>date</code>, <code>link</code>, <code>location</code>, <code>retry-after</code>. A response body larger than 10485760 bytes or not in UTF-8 is not returned. The request may be up to 60000 bytes. The method is available to the accounts whose plan includes the 'Proxy Call' feature; to activate it, please contact our support team. When <code>idempotency_key</code> is sent, the response of the platform is kept for it whatever the status, except for <code>401</code>, <code>429</code>: with these the platform did not process the request, so a request repeated with the same key is sent to the platform again.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using Org.OpenAPITools.Api;
+using Org.OpenAPITools.Client;
+using Org.OpenAPITools.Model;
+
+namespace Example
+{
+    public class CartProxyCallExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://api.api2cart.local.com/v1.1";
+            // Configure API key authorization: StoreKeyAuth
+            config.AddApiKey("x-store-key", "YOUR_API_KEY");
+            // Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+            // config.AddApiKeyPrefix("x-store-key", "Bearer");
+            // Configure API key authorization: ApiKeyAuth
+            config.AddApiKey("x-api-key", "YOUR_API_KEY");
+            // Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+            // config.AddApiKeyPrefix("x-api-key", "Bearer");
+
+            var apiInstance = new CartApi(config);
+            var cartProxyCall = new CartProxyCall(); // CartProxyCall | 
+
+            try
+            {
+                // cart.proxy_call
+                ModelResponseCartProxyCall result = apiInstance.CartProxyCall(cartProxyCall);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling CartApi.CartProxyCall: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Using the CartProxyCallWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    // cart.proxy_call
+    ApiResponse<ModelResponseCartProxyCall> response = apiInstance.CartProxyCallWithHttpInfo(cartProxyCall);
+    Debug.Write("Status Code: " + response.StatusCode);
+    Debug.Write("Response Headers: " + response.Headers);
+    Debug.Write("Response Body: " + response.Data);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exception when calling CartApi.CartProxyCallWithHttpInfo: " + e.Message);
+    Debug.Print("Status Code: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **cartProxyCall** | [**CartProxyCall**](CartProxyCall.md) |  |  |
+
+### Return type
+
+[**ModelResponseCartProxyCall**](ModelResponseCartProxyCall.md)
+
+### Authorization
+
+[StoreKeyAuth](../README.md#StoreKeyAuth), [ApiKeyAuth](../README.md#ApiKeyAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 

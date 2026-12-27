@@ -143,6 +143,7 @@ namespace Org.OpenAPITools.Api
         /// <param name="financialStatusIds">Retrieves orders count specified by financial status ids (optional)</param>
         /// <param name="fulfillmentChannel">Retrieves order with a fulfillment channel (optional)</param>
         /// <param name="fulfillmentStatus">Create order with fulfillment status (optional)</param>
+        /// <param name="returnStatus">Counts orders quantity specified by return status (optional)</param>
         /// <param name="shippingMethod">Retrieve entities according to shipping method (optional)</param>
         /// <param name="deliveryMethod">Retrieves order with delivery method (optional)</param>
         /// <param name="tags">Order tags (optional)</param>
@@ -155,7 +156,7 @@ namespace Org.OpenAPITools.Api
         /// <param name="vendorId">Counts orders specified by vendor id (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ModelResponseOrderCount</returns>
-        ModelResponseOrderCount OrderCount(string? orderIds = default(string?), string? ids = default(string?), string? customerId = default(string?), string? storeId = default(string?), string? customerEmail = default(string?), string? orderStatus = default(string?), List<string>? orderStatusIds = default(List<string>?), string? ebayOrderStatus = default(string?), string? financialStatus = default(string?), List<string>? financialStatusIds = default(List<string>?), string? fulfillmentChannel = default(string?), string? fulfillmentStatus = default(string?), string? shippingMethod = default(string?), string? deliveryMethod = default(string?), string? tags = default(string?), string? shipNodeType = default(string?), string? createdFrom = default(string?), string? createdTo = default(string?), string? modifiedFrom = default(string?), string? modifiedTo = default(string?), bool? useLatestApiVersion = default(bool?), string? vendorId = default(string?), int operationIndex = 0);
+        ModelResponseOrderCount OrderCount(string? orderIds = default(string?), string? ids = default(string?), string? customerId = default(string?), string? storeId = default(string?), string? customerEmail = default(string?), string? orderStatus = default(string?), List<string>? orderStatusIds = default(List<string>?), string? ebayOrderStatus = default(string?), string? financialStatus = default(string?), List<string>? financialStatusIds = default(List<string>?), string? fulfillmentChannel = default(string?), string? fulfillmentStatus = default(string?), string? returnStatus = default(string?), string? shippingMethod = default(string?), string? deliveryMethod = default(string?), string? tags = default(string?), string? shipNodeType = default(string?), string? createdFrom = default(string?), string? createdTo = default(string?), string? modifiedFrom = default(string?), string? modifiedTo = default(string?), bool? useLatestApiVersion = default(bool?), string? vendorId = default(string?), int operationIndex = 0);
 
         /// <summary>
         /// order.count
@@ -176,6 +177,7 @@ namespace Org.OpenAPITools.Api
         /// <param name="financialStatusIds">Retrieves orders count specified by financial status ids (optional)</param>
         /// <param name="fulfillmentChannel">Retrieves order with a fulfillment channel (optional)</param>
         /// <param name="fulfillmentStatus">Create order with fulfillment status (optional)</param>
+        /// <param name="returnStatus">Counts orders quantity specified by return status (optional)</param>
         /// <param name="shippingMethod">Retrieve entities according to shipping method (optional)</param>
         /// <param name="deliveryMethod">Retrieves order with delivery method (optional)</param>
         /// <param name="tags">Order tags (optional)</param>
@@ -188,7 +190,7 @@ namespace Org.OpenAPITools.Api
         /// <param name="vendorId">Counts orders specified by vendor id (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of ModelResponseOrderCount</returns>
-        ApiResponse<ModelResponseOrderCount> OrderCountWithHttpInfo(string? orderIds = default(string?), string? ids = default(string?), string? customerId = default(string?), string? storeId = default(string?), string? customerEmail = default(string?), string? orderStatus = default(string?), List<string>? orderStatusIds = default(List<string>?), string? ebayOrderStatus = default(string?), string? financialStatus = default(string?), List<string>? financialStatusIds = default(List<string>?), string? fulfillmentChannel = default(string?), string? fulfillmentStatus = default(string?), string? shippingMethod = default(string?), string? deliveryMethod = default(string?), string? tags = default(string?), string? shipNodeType = default(string?), string? createdFrom = default(string?), string? createdTo = default(string?), string? modifiedFrom = default(string?), string? modifiedTo = default(string?), bool? useLatestApiVersion = default(bool?), string? vendorId = default(string?), int operationIndex = 0);
+        ApiResponse<ModelResponseOrderCount> OrderCountWithHttpInfo(string? orderIds = default(string?), string? ids = default(string?), string? customerId = default(string?), string? storeId = default(string?), string? customerEmail = default(string?), string? orderStatus = default(string?), List<string>? orderStatusIds = default(List<string>?), string? ebayOrderStatus = default(string?), string? financialStatus = default(string?), List<string>? financialStatusIds = default(List<string>?), string? fulfillmentChannel = default(string?), string? fulfillmentStatus = default(string?), string? returnStatus = default(string?), string? shippingMethod = default(string?), string? deliveryMethod = default(string?), string? tags = default(string?), string? shipNodeType = default(string?), string? createdFrom = default(string?), string? createdTo = default(string?), string? modifiedFrom = default(string?), string? modifiedTo = default(string?), bool? useLatestApiVersion = default(bool?), string? vendorId = default(string?), int operationIndex = 0);
         /// <summary>
         /// order.financial_status.list
         /// </summary>
@@ -1096,6 +1098,7 @@ namespace Org.OpenAPITools.Api
         /// <param name="financialStatusIds">Retrieves orders count specified by financial status ids (optional)</param>
         /// <param name="fulfillmentChannel">Retrieves order with a fulfillment channel (optional)</param>
         /// <param name="fulfillmentStatus">Create order with fulfillment status (optional)</param>
+        /// <param name="returnStatus">Counts orders quantity specified by return status (optional)</param>
         /// <param name="shippingMethod">Retrieve entities according to shipping method (optional)</param>
         /// <param name="deliveryMethod">Retrieves order with delivery method (optional)</param>
         /// <param name="tags">Order tags (optional)</param>
@@ -1109,7 +1112,7 @@ namespace Org.OpenAPITools.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ModelResponseOrderCount</returns>
-        System.Threading.Tasks.Task<ModelResponseOrderCount> OrderCountAsync(string? orderIds = default(string?), string? ids = default(string?), string? customerId = default(string?), string? storeId = default(string?), string? customerEmail = default(string?), string? orderStatus = default(string?), List<string>? orderStatusIds = default(List<string>?), string? ebayOrderStatus = default(string?), string? financialStatus = default(string?), List<string>? financialStatusIds = default(List<string>?), string? fulfillmentChannel = default(string?), string? fulfillmentStatus = default(string?), string? shippingMethod = default(string?), string? deliveryMethod = default(string?), string? tags = default(string?), string? shipNodeType = default(string?), string? createdFrom = default(string?), string? createdTo = default(string?), string? modifiedFrom = default(string?), string? modifiedTo = default(string?), bool? useLatestApiVersion = default(bool?), string? vendorId = default(string?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ModelResponseOrderCount> OrderCountAsync(string? orderIds = default(string?), string? ids = default(string?), string? customerId = default(string?), string? storeId = default(string?), string? customerEmail = default(string?), string? orderStatus = default(string?), List<string>? orderStatusIds = default(List<string>?), string? ebayOrderStatus = default(string?), string? financialStatus = default(string?), List<string>? financialStatusIds = default(List<string>?), string? fulfillmentChannel = default(string?), string? fulfillmentStatus = default(string?), string? returnStatus = default(string?), string? shippingMethod = default(string?), string? deliveryMethod = default(string?), string? tags = default(string?), string? shipNodeType = default(string?), string? createdFrom = default(string?), string? createdTo = default(string?), string? modifiedFrom = default(string?), string? modifiedTo = default(string?), bool? useLatestApiVersion = default(bool?), string? vendorId = default(string?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
 
         /// <summary>
         /// order.count
@@ -1130,6 +1133,7 @@ namespace Org.OpenAPITools.Api
         /// <param name="financialStatusIds">Retrieves orders count specified by financial status ids (optional)</param>
         /// <param name="fulfillmentChannel">Retrieves order with a fulfillment channel (optional)</param>
         /// <param name="fulfillmentStatus">Create order with fulfillment status (optional)</param>
+        /// <param name="returnStatus">Counts orders quantity specified by return status (optional)</param>
         /// <param name="shippingMethod">Retrieve entities according to shipping method (optional)</param>
         /// <param name="deliveryMethod">Retrieves order with delivery method (optional)</param>
         /// <param name="tags">Order tags (optional)</param>
@@ -1143,7 +1147,7 @@ namespace Org.OpenAPITools.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ModelResponseOrderCount)</returns>
-        System.Threading.Tasks.Task<ApiResponse<ModelResponseOrderCount>> OrderCountWithHttpInfoAsync(string? orderIds = default(string?), string? ids = default(string?), string? customerId = default(string?), string? storeId = default(string?), string? customerEmail = default(string?), string? orderStatus = default(string?), List<string>? orderStatusIds = default(List<string>?), string? ebayOrderStatus = default(string?), string? financialStatus = default(string?), List<string>? financialStatusIds = default(List<string>?), string? fulfillmentChannel = default(string?), string? fulfillmentStatus = default(string?), string? shippingMethod = default(string?), string? deliveryMethod = default(string?), string? tags = default(string?), string? shipNodeType = default(string?), string? createdFrom = default(string?), string? createdTo = default(string?), string? modifiedFrom = default(string?), string? modifiedTo = default(string?), bool? useLatestApiVersion = default(bool?), string? vendorId = default(string?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<ModelResponseOrderCount>> OrderCountWithHttpInfoAsync(string? orderIds = default(string?), string? ids = default(string?), string? customerId = default(string?), string? storeId = default(string?), string? customerEmail = default(string?), string? orderStatus = default(string?), List<string>? orderStatusIds = default(List<string>?), string? ebayOrderStatus = default(string?), string? financialStatus = default(string?), List<string>? financialStatusIds = default(List<string>?), string? fulfillmentChannel = default(string?), string? fulfillmentStatus = default(string?), string? returnStatus = default(string?), string? shippingMethod = default(string?), string? deliveryMethod = default(string?), string? tags = default(string?), string? shipNodeType = default(string?), string? createdFrom = default(string?), string? createdTo = default(string?), string? modifiedFrom = default(string?), string? modifiedTo = default(string?), bool? useLatestApiVersion = default(bool?), string? vendorId = default(string?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
         /// <summary>
         /// order.financial_status.list
         /// </summary>
@@ -2765,6 +2769,7 @@ namespace Org.OpenAPITools.Api
         /// <param name="financialStatusIds">Retrieves orders count specified by financial status ids (optional)</param>
         /// <param name="fulfillmentChannel">Retrieves order with a fulfillment channel (optional)</param>
         /// <param name="fulfillmentStatus">Create order with fulfillment status (optional)</param>
+        /// <param name="returnStatus">Counts orders quantity specified by return status (optional)</param>
         /// <param name="shippingMethod">Retrieve entities according to shipping method (optional)</param>
         /// <param name="deliveryMethod">Retrieves order with delivery method (optional)</param>
         /// <param name="tags">Order tags (optional)</param>
@@ -2777,9 +2782,9 @@ namespace Org.OpenAPITools.Api
         /// <param name="vendorId">Counts orders specified by vendor id (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ModelResponseOrderCount</returns>
-        public ModelResponseOrderCount OrderCount(string? orderIds = default(string?), string? ids = default(string?), string? customerId = default(string?), string? storeId = default(string?), string? customerEmail = default(string?), string? orderStatus = default(string?), List<string>? orderStatusIds = default(List<string>?), string? ebayOrderStatus = default(string?), string? financialStatus = default(string?), List<string>? financialStatusIds = default(List<string>?), string? fulfillmentChannel = default(string?), string? fulfillmentStatus = default(string?), string? shippingMethod = default(string?), string? deliveryMethod = default(string?), string? tags = default(string?), string? shipNodeType = default(string?), string? createdFrom = default(string?), string? createdTo = default(string?), string? modifiedFrom = default(string?), string? modifiedTo = default(string?), bool? useLatestApiVersion = default(bool?), string? vendorId = default(string?), int operationIndex = 0)
+        public ModelResponseOrderCount OrderCount(string? orderIds = default(string?), string? ids = default(string?), string? customerId = default(string?), string? storeId = default(string?), string? customerEmail = default(string?), string? orderStatus = default(string?), List<string>? orderStatusIds = default(List<string>?), string? ebayOrderStatus = default(string?), string? financialStatus = default(string?), List<string>? financialStatusIds = default(List<string>?), string? fulfillmentChannel = default(string?), string? fulfillmentStatus = default(string?), string? returnStatus = default(string?), string? shippingMethod = default(string?), string? deliveryMethod = default(string?), string? tags = default(string?), string? shipNodeType = default(string?), string? createdFrom = default(string?), string? createdTo = default(string?), string? modifiedFrom = default(string?), string? modifiedTo = default(string?), bool? useLatestApiVersion = default(bool?), string? vendorId = default(string?), int operationIndex = 0)
         {
-            Org.OpenAPITools.Client.ApiResponse<ModelResponseOrderCount> localVarResponse = OrderCountWithHttpInfo(orderIds, ids, customerId, storeId, customerEmail, orderStatus, orderStatusIds, ebayOrderStatus, financialStatus, financialStatusIds, fulfillmentChannel, fulfillmentStatus, shippingMethod, deliveryMethod, tags, shipNodeType, createdFrom, createdTo, modifiedFrom, modifiedTo, useLatestApiVersion, vendorId);
+            Org.OpenAPITools.Client.ApiResponse<ModelResponseOrderCount> localVarResponse = OrderCountWithHttpInfo(orderIds, ids, customerId, storeId, customerEmail, orderStatus, orderStatusIds, ebayOrderStatus, financialStatus, financialStatusIds, fulfillmentChannel, fulfillmentStatus, returnStatus, shippingMethod, deliveryMethod, tags, shipNodeType, createdFrom, createdTo, modifiedFrom, modifiedTo, useLatestApiVersion, vendorId);
             return localVarResponse.Data;
         }
 
@@ -2799,6 +2804,7 @@ namespace Org.OpenAPITools.Api
         /// <param name="financialStatusIds">Retrieves orders count specified by financial status ids (optional)</param>
         /// <param name="fulfillmentChannel">Retrieves order with a fulfillment channel (optional)</param>
         /// <param name="fulfillmentStatus">Create order with fulfillment status (optional)</param>
+        /// <param name="returnStatus">Counts orders quantity specified by return status (optional)</param>
         /// <param name="shippingMethod">Retrieve entities according to shipping method (optional)</param>
         /// <param name="deliveryMethod">Retrieves order with delivery method (optional)</param>
         /// <param name="tags">Order tags (optional)</param>
@@ -2811,7 +2817,7 @@ namespace Org.OpenAPITools.Api
         /// <param name="vendorId">Counts orders specified by vendor id (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of ModelResponseOrderCount</returns>
-        public Org.OpenAPITools.Client.ApiResponse<ModelResponseOrderCount> OrderCountWithHttpInfo(string? orderIds = default(string?), string? ids = default(string?), string? customerId = default(string?), string? storeId = default(string?), string? customerEmail = default(string?), string? orderStatus = default(string?), List<string>? orderStatusIds = default(List<string>?), string? ebayOrderStatus = default(string?), string? financialStatus = default(string?), List<string>? financialStatusIds = default(List<string>?), string? fulfillmentChannel = default(string?), string? fulfillmentStatus = default(string?), string? shippingMethod = default(string?), string? deliveryMethod = default(string?), string? tags = default(string?), string? shipNodeType = default(string?), string? createdFrom = default(string?), string? createdTo = default(string?), string? modifiedFrom = default(string?), string? modifiedTo = default(string?), bool? useLatestApiVersion = default(bool?), string? vendorId = default(string?), int operationIndex = 0)
+        public Org.OpenAPITools.Client.ApiResponse<ModelResponseOrderCount> OrderCountWithHttpInfo(string? orderIds = default(string?), string? ids = default(string?), string? customerId = default(string?), string? storeId = default(string?), string? customerEmail = default(string?), string? orderStatus = default(string?), List<string>? orderStatusIds = default(List<string>?), string? ebayOrderStatus = default(string?), string? financialStatus = default(string?), List<string>? financialStatusIds = default(List<string>?), string? fulfillmentChannel = default(string?), string? fulfillmentStatus = default(string?), string? returnStatus = default(string?), string? shippingMethod = default(string?), string? deliveryMethod = default(string?), string? tags = default(string?), string? shipNodeType = default(string?), string? createdFrom = default(string?), string? createdTo = default(string?), string? modifiedFrom = default(string?), string? modifiedTo = default(string?), bool? useLatestApiVersion = default(bool?), string? vendorId = default(string?), int operationIndex = 0)
         {
             Org.OpenAPITools.Client.RequestOptions localVarRequestOptions = new Org.OpenAPITools.Client.RequestOptions();
 
@@ -2883,6 +2889,10 @@ namespace Org.OpenAPITools.Api
             if (fulfillmentStatus != null)
             {
                 localVarRequestOptions.QueryParameters.Add(Org.OpenAPITools.Client.ClientUtils.ParameterToMultiMap("", "fulfillment_status", fulfillmentStatus));
+            }
+            if (returnStatus != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(Org.OpenAPITools.Client.ClientUtils.ParameterToMultiMap("", "return_status", returnStatus));
             }
             if (shippingMethod != null)
             {
@@ -2969,6 +2979,7 @@ namespace Org.OpenAPITools.Api
         /// <param name="financialStatusIds">Retrieves orders count specified by financial status ids (optional)</param>
         /// <param name="fulfillmentChannel">Retrieves order with a fulfillment channel (optional)</param>
         /// <param name="fulfillmentStatus">Create order with fulfillment status (optional)</param>
+        /// <param name="returnStatus">Counts orders quantity specified by return status (optional)</param>
         /// <param name="shippingMethod">Retrieve entities according to shipping method (optional)</param>
         /// <param name="deliveryMethod">Retrieves order with delivery method (optional)</param>
         /// <param name="tags">Order tags (optional)</param>
@@ -2982,9 +2993,9 @@ namespace Org.OpenAPITools.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ModelResponseOrderCount</returns>
-        public async System.Threading.Tasks.Task<ModelResponseOrderCount> OrderCountAsync(string? orderIds = default(string?), string? ids = default(string?), string? customerId = default(string?), string? storeId = default(string?), string? customerEmail = default(string?), string? orderStatus = default(string?), List<string>? orderStatusIds = default(List<string>?), string? ebayOrderStatus = default(string?), string? financialStatus = default(string?), List<string>? financialStatusIds = default(List<string>?), string? fulfillmentChannel = default(string?), string? fulfillmentStatus = default(string?), string? shippingMethod = default(string?), string? deliveryMethod = default(string?), string? tags = default(string?), string? shipNodeType = default(string?), string? createdFrom = default(string?), string? createdTo = default(string?), string? modifiedFrom = default(string?), string? modifiedTo = default(string?), bool? useLatestApiVersion = default(bool?), string? vendorId = default(string?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ModelResponseOrderCount> OrderCountAsync(string? orderIds = default(string?), string? ids = default(string?), string? customerId = default(string?), string? storeId = default(string?), string? customerEmail = default(string?), string? orderStatus = default(string?), List<string>? orderStatusIds = default(List<string>?), string? ebayOrderStatus = default(string?), string? financialStatus = default(string?), List<string>? financialStatusIds = default(List<string>?), string? fulfillmentChannel = default(string?), string? fulfillmentStatus = default(string?), string? returnStatus = default(string?), string? shippingMethod = default(string?), string? deliveryMethod = default(string?), string? tags = default(string?), string? shipNodeType = default(string?), string? createdFrom = default(string?), string? createdTo = default(string?), string? modifiedFrom = default(string?), string? modifiedTo = default(string?), bool? useLatestApiVersion = default(bool?), string? vendorId = default(string?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
-            Org.OpenAPITools.Client.ApiResponse<ModelResponseOrderCount> localVarResponse = await OrderCountWithHttpInfoAsync(orderIds, ids, customerId, storeId, customerEmail, orderStatus, orderStatusIds, ebayOrderStatus, financialStatus, financialStatusIds, fulfillmentChannel, fulfillmentStatus, shippingMethod, deliveryMethod, tags, shipNodeType, createdFrom, createdTo, modifiedFrom, modifiedTo, useLatestApiVersion, vendorId, operationIndex, cancellationToken).ConfigureAwait(false);
+            Org.OpenAPITools.Client.ApiResponse<ModelResponseOrderCount> localVarResponse = await OrderCountWithHttpInfoAsync(orderIds, ids, customerId, storeId, customerEmail, orderStatus, orderStatusIds, ebayOrderStatus, financialStatus, financialStatusIds, fulfillmentChannel, fulfillmentStatus, returnStatus, shippingMethod, deliveryMethod, tags, shipNodeType, createdFrom, createdTo, modifiedFrom, modifiedTo, useLatestApiVersion, vendorId, operationIndex, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -3004,6 +3015,7 @@ namespace Org.OpenAPITools.Api
         /// <param name="financialStatusIds">Retrieves orders count specified by financial status ids (optional)</param>
         /// <param name="fulfillmentChannel">Retrieves order with a fulfillment channel (optional)</param>
         /// <param name="fulfillmentStatus">Create order with fulfillment status (optional)</param>
+        /// <param name="returnStatus">Counts orders quantity specified by return status (optional)</param>
         /// <param name="shippingMethod">Retrieve entities according to shipping method (optional)</param>
         /// <param name="deliveryMethod">Retrieves order with delivery method (optional)</param>
         /// <param name="tags">Order tags (optional)</param>
@@ -3017,7 +3029,7 @@ namespace Org.OpenAPITools.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ModelResponseOrderCount)</returns>
-        public async System.Threading.Tasks.Task<Org.OpenAPITools.Client.ApiResponse<ModelResponseOrderCount>> OrderCountWithHttpInfoAsync(string? orderIds = default(string?), string? ids = default(string?), string? customerId = default(string?), string? storeId = default(string?), string? customerEmail = default(string?), string? orderStatus = default(string?), List<string>? orderStatusIds = default(List<string>?), string? ebayOrderStatus = default(string?), string? financialStatus = default(string?), List<string>? financialStatusIds = default(List<string>?), string? fulfillmentChannel = default(string?), string? fulfillmentStatus = default(string?), string? shippingMethod = default(string?), string? deliveryMethod = default(string?), string? tags = default(string?), string? shipNodeType = default(string?), string? createdFrom = default(string?), string? createdTo = default(string?), string? modifiedFrom = default(string?), string? modifiedTo = default(string?), bool? useLatestApiVersion = default(bool?), string? vendorId = default(string?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<Org.OpenAPITools.Client.ApiResponse<ModelResponseOrderCount>> OrderCountWithHttpInfoAsync(string? orderIds = default(string?), string? ids = default(string?), string? customerId = default(string?), string? storeId = default(string?), string? customerEmail = default(string?), string? orderStatus = default(string?), List<string>? orderStatusIds = default(List<string>?), string? ebayOrderStatus = default(string?), string? financialStatus = default(string?), List<string>? financialStatusIds = default(List<string>?), string? fulfillmentChannel = default(string?), string? fulfillmentStatus = default(string?), string? returnStatus = default(string?), string? shippingMethod = default(string?), string? deliveryMethod = default(string?), string? tags = default(string?), string? shipNodeType = default(string?), string? createdFrom = default(string?), string? createdTo = default(string?), string? modifiedFrom = default(string?), string? modifiedTo = default(string?), bool? useLatestApiVersion = default(bool?), string? vendorId = default(string?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
 
             Org.OpenAPITools.Client.RequestOptions localVarRequestOptions = new Org.OpenAPITools.Client.RequestOptions();
@@ -3089,6 +3101,10 @@ namespace Org.OpenAPITools.Api
             if (fulfillmentStatus != null)
             {
                 localVarRequestOptions.QueryParameters.Add(Org.OpenAPITools.Client.ClientUtils.ParameterToMultiMap("", "fulfillment_status", fulfillmentStatus));
+            }
+            if (returnStatus != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(Org.OpenAPITools.Client.ClientUtils.ParameterToMultiMap("", "return_status", returnStatus));
             }
             if (shippingMethod != null)
             {

@@ -626,7 +626,6 @@ paths:
         name: ebay_site_id
         required: false
         schema:
-          default: 0
           type: integer
         style: form
       - description: Access token authorizing the app to access resources on behalf
@@ -4218,6 +4217,41 @@ paths:
       - ApiKeyAuth: []
         StoreKeyAuth: []
       summary: cart.methods
+      tags:
+      - cart
+  /cart.proxy_call.json:
+    post:
+      description: "Send a request to the API of the platform through API2Cart, which\
+        \ adds the store address and the credentials of the connection. The response\
+        \ of the platform is returned: its HTTP status, its body as it came and the\
+        \ following headers, with their names in lower case: <code>content-type</code>,\
+        \ <code>content-language</code>, <code>date</code>, <code>link</code>, <code>location</code>,\
+        \ <code>retry-after</code>. A response body larger than 10485760 bytes or\
+        \ not in UTF-8 is not returned. The request may be up to 60000 bytes. The\
+        \ method is available to the accounts whose plan includes the 'Proxy Call'\
+        \ feature; to activate it, please contact our support team. When <code>idempotency_key</code>\
+        \ is sent, the response of the platform is kept for it whatever the status,\
+        \ except for <code>401</code>, <code>429</code>: with these the platform did\
+        \ not process the request, so a request repeated with the same key is sent\
+        \ to the platform again."
+      operationId: CartProxyCall
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CartProxyCall'
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Model_Response_Cart_ProxyCall'
+          description: successful operation
+      security:
+      - ApiKeyAuth: []
+        StoreKeyAuth: []
+      summary: cart.proxy_call
       tags:
       - cart
   /cart.delete.json:
@@ -8422,6 +8456,15 @@ paths:
         schema:
           type: string
         style: form
+      - description: Counts orders quantity specified by return status
+        example: returned
+        explode: true
+        in: query
+        name: return_status
+        required: false
+        schema:
+          type: string
+        style: form
       - description: Retrieve entities according to shipping method
         example: flatrate_flatrate
         explode: true
@@ -12219,6 +12262,18 @@ paths:
         explode: true
         in: query
         name: modified_to
+        required: false
+        schema:
+          type: string
+        style: form
+      - description: "Retrieves the prices of price lists in advanced_price only for\
+          \ the customer groups specified by their ids; 0 stands for the price lists\
+          \ assigned to no group. Filters only the items of advanced_price, not the\
+          \ child items themselves"
+        example: "1,2,3"
+        explode: true
+        in: query
+        name: group_ids
         required: false
         schema:
           type: string
@@ -19469,6 +19524,141 @@ components:
         custom_fields:
           nullable: true
           type: object
+    Model_Response_Cart_ProxyCall:
+      example:
+        result:
+          headers:
+          - custom_fields: "{}"
+            name: name
+            additional_fields: "{}"
+            value: value
+          - custom_fields: "{}"
+            name: name
+            additional_fields: "{}"
+            value: value
+          custom_fields: "{}"
+          additional_fields: "{}"
+          body: body
+          status: 6
+        custom_fields: "{}"
+        return_message: return_message
+        additional_fields: "{}"
+        return_code: 0
+      properties:
+        return_code:
+          nullable: true
+          type: integer
+        return_message:
+          nullable: true
+          type: string
+        result:
+          $ref: '#/components/schemas/Response_Cart_ProxyCall_Result'
+        additional_fields:
+          nullable: true
+          type: object
+        custom_fields:
+          nullable: true
+          type: object
+    Response_Cart_ProxyCall_Result:
+      example:
+        headers:
+        - custom_fields: "{}"
+          name: name
+          additional_fields: "{}"
+          value: value
+        - custom_fields: "{}"
+          name: name
+          additional_fields: "{}"
+          value: value
+        custom_fields: "{}"
+        additional_fields: "{}"
+        body: body
+        status: 6
+      properties:
+        status:
+          type: integer
+        headers:
+          items:
+            $ref: '#/components/schemas/HttpHeader'
+          type: array
+        body:
+          type: string
+        additional_fields:
+          nullable: true
+          type: object
+        custom_fields:
+          nullable: true
+          type: object
+    HttpHeader:
+      example:
+        custom_fields: "{}"
+        name: name
+        additional_fields: "{}"
+        value: value
+      properties:
+        name:
+          type: string
+        value:
+          type: string
+        additional_fields:
+          nullable: true
+          type: object
+        custom_fields:
+          nullable: true
+          type: object
+    CartProxyCall:
+      example:
+        path: path
+        http_method: GET
+        query:
+        - name: name
+          value: value
+        - name: name
+          value: value
+        idempotency_key: idempotency_key
+        body: body
+        platform_api_version: platform_api_version
+      properties:
+        http_method:
+          description: HTTP method of the request to the platform.
+          enum:
+          - GET
+          - POST
+          - PUT
+          - DELETE
+          type: string
+        path:
+          description: "Path of the resource, relative to the root of the API of the\
+            \ platform. The store address and the credentials of the connection are\
+            \ added by API2Cart."
+          maxLength: 512
+          pattern: "^[A-Za-z0-9_-]+(\\/[A-Za-z0-9_-]+)*(\\.[A-Za-z0-9]+)?$(?!\\n)"
+          type: string
+        query:
+          description: "Query string parameters of the request to the platform, in\
+            \ the order they are sent. API2Cart encodes the names and the values;\
+            \ the query string they make may be up to 8000 bytes."
+          items:
+            $ref: '#/components/schemas/CartProxyCall_query_inner'
+          type: array
+        body:
+          description: "Body of the request to the platform, as a string."
+          type: string
+        platform_api_version:
+          description: "Version of the API of the platform the request is sent to.\
+            \ By default, the version the integration works with."
+          maxLength: 20
+          pattern: "^[A-Za-z0-9._-]+$(?!\\n)"
+          type: string
+        idempotency_key:
+          description: A unique identifier associated with a specific request. Repeated
+            requests with the same <strong>idempotency_key</strong> return a cached
+            response without re-executing the business logic. <strong>Please note
+            that the cache lifetime is 15 minutes.</strong>
+          type: string
+      required:
+      - http_method
+      - path
     Model_Response_Cart_CatalogPriceRules_Count:
       example:
         result:
@@ -38839,6 +39029,7 @@ components:
           price: 6.027456183070403
         up_sell_products_ids: "4,5"
         meta_keywords: "category,test"
+        image_content: /9j/4AAQSkZ...gD/2Q==
         manufacturer: Samsung
         ean: "5901234123457"
         category_id: 6
@@ -39406,6 +39597,12 @@ components:
           example: abibas.png
           type: string
           name: image_name
+        image_content:
+          description: "Content (body) of the image file encoded in base64, an alternative\
+            \ to image_url. Can't be used together with image_url"
+          example: /9j/4AAQSkZ...gD/2Q==
+          type: string
+          name: image_content
         additional_image_urls:
           description: Image Url
           items:
@@ -40790,7 +40987,9 @@ components:
           description: "Defines new product's special price.<br/>On Squarespace, 0\
             \ sets a sale price of 0 on a product that is on sale and is skipped with\
             \ a warning on a product that is not on sale; null removes the special\
-            \ price"
+            \ price<br/>On Shopify, null removes the special price: the old price\
+            \ becomes the price unless price is passed; with old_price, null is skipped\
+            \ with a warning"
           example: 56.9
           type: number
           name: special_price
@@ -46456,7 +46655,9 @@ components:
           description: "Defines new product's variant special price.<br/>On Squarespace,\
             \ 0 sets a sale price of 0 on a variant that is on sale and is skipped\
             \ with a warning on a variant that is not on sale; null removes the special\
-            \ price"
+            \ price<br/>On Shopify, null removes the special price: the old price\
+            \ becomes the price unless price is passed; with old_price, null is skipped\
+            \ with a warning"
           example: 56.9
           type: number
           name: special_price
@@ -53542,6 +53743,18 @@ components:
       - storeIds
       - uid
       - url
+    CartProxyCall_query_inner:
+      example:
+        name: name
+        value: value
+      properties:
+        name:
+          type: string
+        value:
+          type: string
+      required:
+      - name
+      - value
     CategoryAddBatch_payload_inner_images_inner:
       example:
         image_name: image_name

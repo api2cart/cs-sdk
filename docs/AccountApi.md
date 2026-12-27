@@ -290,7 +290,7 @@ namespace Example
             var ebayAccessToken = v^1.1#i ... AjRV4yNjA=;  // string? | Used to authenticate API requests. (optional) 
             var ebayRefreshToken = v^1.1#i ... rAewqVasdA=;  // string? | Used to renew the access token. (optional) 
             var ebayEnvironment = sandbox;  // string? | eBay environment (optional) 
-            var ebaySiteId = 101;  // int? | eBay global ID (optional)  (default to 0)
+            var ebaySiteId = 101;  // int? | eBay global ID (optional) 
             var ecwidAcessToken = igse8e4rdmzkxdi937qe69d59en1imw;  // string? | Access token authorizing the app to access resources on behalf of a user (optional) 
             var ecwidStoreId = 1;  // string? | Store Id (optional) 
             var lazadaAppId = 112577;  // string? | Lazada App ID (optional) 
@@ -519,7 +519,7 @@ catch (ApiException e)
 | **ebayAccessToken** | **string?** | Used to authenticate API requests. | [optional]  |
 | **ebayRefreshToken** | **string?** | Used to renew the access token. | [optional]  |
 | **ebayEnvironment** | **string?** | eBay environment | [optional]  |
-| **ebaySiteId** | **int?** | eBay global ID | [optional] [default to 0] |
+| **ebaySiteId** | **int?** | eBay global ID | [optional]  |
 | **ecwidAcessToken** | **string?** | Access token authorizing the app to access resources on behalf of a user | [optional]  |
 | **ecwidStoreId** | **string?** | Store Id | [optional]  |
 | **lazadaAppId** | **string?** | Lazada App ID | [optional]  |
